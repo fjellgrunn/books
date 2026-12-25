@@ -1,6 +1,8 @@
 # Fjell Field Library
 
-**Timothy O'Brien** · Published by **Discursive** · Second edition
+**Timothy O'Brien** · Published by **Discursive** · Third edition · Five 50-page books
+
+Start with a question, give a coding agent a small slice of evidence and make its answer testable. Every volume opens with an introduction and develops one set of concepts through 45 practical lessons. Read the introductions in order or pick a [reading path](docs/playbooks.md) for the task in front of you.
 
 [Try the lookup in your browser](https://getfjell.com/library/html/quickstart.html#task-1). Entry `0` holds `1250` cents in account A and `900` in account B. You need both the account and the entry number to find the right amount.
 
@@ -8,16 +10,31 @@
 
 | Book | What you'll do | Download |
 | --- | --- | --- |
-| [Fjell Quick Start](https://getfjell.com/library/html/quickstart.html#task-1) | Run a lookup in your language. | [PDF](output/pdf/fjell-quickstart.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-quickstart.epub) |
-| [Fjell Basics](https://getfjell.com/library/html/overview.html#task-1) | Use the same key in a JSON document and a SQL table. | [PDF](output/pdf/fjell-overview.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-overview.epub) |
-| [Fjell for Node.js](https://getfjell.com/library/html/node.html#task-1) | Select response fields and handle a duplicate file write. | [PDF](output/pdf/fjell-node.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-node.epub) |
-| [Fjell for Python](https://getfjell.com/library/html/python.html#task-1) | Create, edit and delete records. Save a report in DuckDB. | [PDF](output/pdf/fjell-python.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-python.epub) |
-| [Fjell for Rust](https://getfjell.com/library/html/rust.html#task-1) | Try the same update in memory and in a SQLite transaction. | [PDF](output/pdf/fjell-rust.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-rust.epub) |
+| [Fjell Quick Start](https://getfjell.com/library/html/quickstart.html#introduction) | Ask Claude Code or ChatGPT for a scoped batch reader. Challenge the result with twelve values and a trace of actual reads. | [PDF](output/pdf/fjell-quickstart.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-quickstart.epub) |
+| [Fjell Basics](https://getfjell.com/library/html/overview.html#introduction) | Take a team roster from normalized rows to documents, caches and an API. Rehearse a reversible transfer. | [PDF](output/pdf/fjell-overview.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-overview.epub) |
+| [Fjell for Node.js](https://getfjell.com/library/html/node.html#introduction) | Test a shared GET failure, scope a cache and check what a browser receives. | [PDF](output/pdf/fjell-node.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-node.epub) |
+| [Fjell for Python](https://getfjell.com/library/html/python.html#introduction) | Separate policy from storage. Race two edits and reproduce a DuckDB report. | [PDF](output/pdf/fjell-python.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-python.epub) |
+| [Fjell for Rust](https://getfjell.com/library/html/rust.html#introduction) | Use traits to test stale writers and partial copies. Trace a real PostgreSQL, REST, GraphQL and React stack. | [PDF](output/pdf/fjell-rust.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-rust.epub) |
+
+## Give your agent a starting point
+
+In a local coding tool, point at [AGENTS.md](AGENTS.md). For a chat without project access, attach one guide, the relevant public declaration and a small fixture. The web reader has **Copy prompt** buttons. The following commands use Python 3.11+ and the standard library from the checkout root.
+
+```sh
+python3 scripts/lookup.py agents --include-text
+python3 scripts/brief.py
+python3 scripts/brief.py rust-lib-sql --section api
+python3 scripts/brief.py python-lib
+```
+
+The [edition snapshot](docs/context/index.json) pairs 17 direct Fjell dependencies with their guide files and hashes. The helper checks versions and pinned revisions before returning a prompt. For a different dependency or version use the [component guide reader](https://github.com/fjellgrunn/agent-guides) and inspect the installed manifest.
+
+> Read the matching component guide and the caller. Give me one reason to use this component and one reason to skip it. Before changing code, propose a test that would fail if two teams shared the same registration by mistake. Name the exact command and the smallest input. Distinguish predicted behavior from what you verified.
 
 ## Run the first example
 
 ```sh
-git clone -b v0.2.0 https://github.com/fjellgrunn/books
+git clone -b v0.3.0 https://github.com/fjellgrunn/books
 cd books
 ```
 
@@ -68,7 +85,7 @@ From the checkout root, `python3 examples/python/tables.py` runs the [JSON and S
 
 [Optional exercises](docs/advanced.md) include the original roster, HTTP, two-writer and cross-language examples. All fixtures are synthetic.
 
-[All downloads](https://github.com/fjellgrunn/books/releases/tag/v0.2.0) · [First edition](https://github.com/fjellgrunn/books/releases/tag/v0.1.0) · [Reading paths for agents](docs/playbooks.md)
+[All downloads](https://github.com/fjellgrunn/books/releases/tag/v0.3.0) · [Second edition](https://github.com/fjellgrunn/books/releases/tag/v0.2.0) · [First edition](https://github.com/fjellgrunn/books/releases/tag/v0.1.0) · [Reading paths for agents](docs/playbooks.md)
 
 
 ## Rebuild the books

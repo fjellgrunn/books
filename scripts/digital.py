@@ -30,9 +30,11 @@ from library import (
 READER = ROOT / "assets" / "reader"
 WEB = OUT / "html"
 LABELS = {
-    "text": "Output",
+    "text": "Example",
     "output": "Output",
     "sh": "Terminal",
+    "sh-rust": "Rust terminal",
+    "sh-python": "Python terminal",
     "json": "JSON",
     "sql": "SQL",
 }
@@ -58,7 +60,7 @@ def format_text(s, pages, epub):
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", quote(s))
 
     def link(m):
-        page = pages[int(m[1]) - 3]
+        page = pages[int(m[1]) - 4]
         return anchor(page.id + ".xhtml" if epub else "#" + page.id, page.title)
 
     return re.sub(r"\b[Pp]age ([4-7])\b", link, text).replace(
@@ -85,7 +87,17 @@ def render_block(b, pages, epub):
         return f'<figure class="listing"><figcaption>{caption}</figcaption><pre><code>{quote(code)}</code></pre></figure>'
     if kind == "note":
         title, body = values
-        return f'<div class="note"><strong>{inline(title)}</strong><p>{inline(body)}</p></div>'
+        attr = (
+            ' data-prompt=""'
+            if not epub
+            and re.search(
+                r"agent|paste|prompt|claude|chatgpt|brief|fresh chat",
+                title,
+                re.IGNORECASE,
+            )
+            else ""
+        )
+        return f'<div class="note"{attr}><strong>{inline(title)}</strong><p>{inline(body)}</p></div>'
     if kind == "art":
         name, alt, caption = values
         img = f"assets/{name}.jpg"
@@ -114,10 +126,18 @@ def render_block(b, pages, epub):
 
 def sources(book):
     entries = "".join(f"<li>{anchor(url, label)}</li>" for label, url in book.links)
+    entries += (
+        "<li>"
+        + anchor(
+            "https://github.com/fjellgrunn/agent-guides",
+            "Component guide reader and agent prompts",
+        )
+        + "</li>"
+    )
     repo = anchor(REPO + "/tree/" + VERSION, "books repository at " + VERSION)
     return f"""<p>All examples use synthetic data. Use the {repo} for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
 <ul class="links">{entries}</ul>
-<p class="credit">{quote(AUTHOR)} · Published by {PUBLISHER} · Second edition, 2026</p>"""
+<p class="credit">{quote(AUTHOR)} · Published by {PUBLISHER} · Third edition, 2026</p>"""
 
 
 def make_assets():
@@ -157,12 +177,12 @@ def make_assets():
 def render_web(book, pages):
     toc = []
     content = []
-    for i, p in enumerate(pages, 1):
+    for i, p in enumerate(pages):
         toc.append(
-            f'<li><a href="#{p.id}"><span>{i:02}</span> {quote(p.title)}</a></li>'
+            f'<li><a href="#{p.id}"><span>{str(i).zfill(2) if i else "i"}</span> {quote(p.title)}</a></li>'
         )
         body = "\n".join(render_block(b, pages, False) for b in p.blocks)
-        if i == 1 and book.id in {"overview", "quickstart"}:
+        if p.id == "task-1" and book.id in {"overview", "quickstart"}:
             demo = (READER / "lookup.html").read_text()
             if book.id == "quickstart":
                 demo += (
@@ -175,7 +195,7 @@ def render_web(book, pages):
             if b[0] == "art":
                 shutil.copyfile(ART / f"{b[1]}.jpg", WEB / "assets" / f"{b[1]}.jpg")
         content.append(f'''<section id="{p.id}" aria-labelledby="title-{i}" tabindex="-1">
-<p class="kicker">{i:02} / {quote(p.section)}</p>
+<p class="kicker">{(str(i).zfill(2) + " / ") if i else ""}{quote(p.section)}</p>
 <h2 id="title-{i}">{quote(p.title)}</h2>
 {body}
 <a class="return" href="#contents">Back to contents ↑</a></section>''')
@@ -217,7 +237,7 @@ def render_web(book, pages):
 <script defer src="assets/reader.js"></script>{script}
 </head>
 <body class="{book.id}" id="top">
-<a href="#task-1" class="skip">Skip to first chapter</a>
+<a href="#introduction" class="skip">Skip to introduction</a>
 <header class="mast"><div class="frame">
 <a class="brand" href="{GUIDE}"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
 <a class="back" href="{GUIDE}books.html">All books</a>
@@ -231,12 +251,14 @@ def render_web(book, pages):
 <h1>{quote(book.title)}</h1>
 <p class="subtitle">{quote(book.subtitle)}</p>
 <p class="author">By <strong>{quote(AUTHOR)}</strong> · Published by <strong>{PUBLISHER}</strong></p>
-<div class="actions"><a class="read" href="#task-1">Open first example ↓</a>
+<div class="actions"><a class="read" href="#introduction">Start reading ↓</a>
+<a class="example" href="#task-1">First example ↓</a>
 <a href="../pdf/{book.name}.pdf?v={EDITION}" download="">PDF ↓</a>
 <a href="../epub/{book.name}.epub?v={EDITION}" download="">EPUB ↓</a></div></div></div></div>
 <div class="frame spread">
 <nav id="contents" aria-labelledby="toc-label">
 <h2 id="toc-label">Contents</h2>
+<a class="quick" href="#introduction">Read introduction ↓</a>
 <ol>{"".join(toc)}</ol>
 <a href="#top" class="up">Back to cover ↑</a>
 </nav>
@@ -282,7 +304,7 @@ def render_epub(book, pages):
     title = f"""<section epub:type="titlepage"><p class="over">{SERIES} / {book.number} / {quote(book.area)}</p>
 <h1>{quote(book.title)}</h1><p class="subtitle">{quote(book.subtitle)}</p>
 <p>By {quote(AUTHOR)}</p>
-<p>Second edition · Published by {PUBLISHER} · 2026</p>
+<p>Third edition · Published by {PUBLISHER} · 2026</p>
 <p>{quote(book.intro)}</p></section>"""
     entries = [(p.id + ".xhtml", p.title) for p in pages] + [
         ("sources.xhtml", "Sources and further reading")
@@ -292,16 +314,16 @@ def render_epub(book, pages):
 <nav epub:type="landmarks" hidden="hidden"><h2>Reading order</h2><ol>
 <li><a epub:type="cover" href="cover.xhtml">Cover</a></li>
 <li><a epub:type="toc" href="nav.xhtml">Contents</a></li>
-<li><a epub:type="bodymatter" href="task-1.xhtml">Start reading</a></li>
+<li><a epub:type="bodymatter" href="introduction.xhtml">Start reading</a></li>
 </ol></nav>"""
     spine = [
         ("cover", "Cover", cover),
         ("title", book.title, title),
         ("nav", "Contents", nav),
     ]
-    for i, p in enumerate(pages, 1):
+    for i, p in enumerate(pages):
         body = "\n".join(render_block(b, pages, True) for b in p.blocks)
-        chapter = f"""<section epub:type="chapter"><p class="over">{i:02} / {quote(p.section)}</p>
+        chapter = f"""<section epub:type="chapter"><p class="over">{(str(i).zfill(2) + " / ") if i else ""}{quote(p.section)}</p>
 <h1>{quote(p.title)}</h1>
 {body}</section>"""
         spine.append((p.id, p.title, chapter))
@@ -400,7 +422,7 @@ def reading_list():
         pages = chapters(book)
         base = f"html/{book.id}.html"
         sections = []
-        for i, p in enumerate(pages, 1):
+        for i, p in enumerate(pages):
             links = [
                 {"title": b[2], "url": source_link(b), "sha256": sha(b[1].encode())}
                 for b in p.blocks
@@ -412,7 +434,7 @@ def reading_list():
                     "title": p.title,
                     "part": p.section,
                     "href": base + "#" + p.id,
-                    "page": i + 2,
+                    "page": i + 4,
                     "excerpts": links,
                 }
             )
@@ -438,7 +460,7 @@ def reading_list():
                 "focus": book.area,
                 "subtitle": book.subtitle,
                 "summary": book.intro,
-                "pages": len(pages) + 3,
+                "pages": len(pages) + 4,
                 "files": files,
                 "chapters": sections,
             }

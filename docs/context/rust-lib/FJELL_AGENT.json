@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-lib",
+  "title": "Domain library",
+  "role": "lib",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-lib",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.",
+    "skip": "A pure projection over an already authorized record can stay a function.",
+    "boundary": "A post-write failure can occur after persistence. Decide how the caller reconciles that state before attempting another mutation."
+  },
+  "integration": {
+    "surface": [
+      "MemoryStore",
+      "Library"
+    ],
+    "approach": "Start with MemoryStore and import the needed reader and store traits from the same revision of fjell-core. Wrap it in a Library for policy and compare the underlying record after a rejected write.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Put a policy on a write. Use one permitted amount change and one request outside the writable scope. Count calls below the policy.",
+    "accept": "The permitted request reaches storage once and the result has the original full address.",
+    "reject": "Deny an otherwise well-formed request. No write or success notification may escape. Overlap requests for A and B to expose shared context.",
+    "report": "Report ordering, storage-call counts and the authoritative value after each attempt."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-lib",
+    "revision": "a312afbd9ae31ae1521e5e6417519af0c1c408ea",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "9943812be335cf201814a5b5d36f2aac6d75f2f0beb4862a395e5ce1211620d8",
+    "url": "https://github.com/fjellgrunn/rust-lib/blob/a312afbd9ae31ae1521e5e6417519af0c1c408ea/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-registry",
+    "rust-lib-sql",
+    "rust-lib-fs"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

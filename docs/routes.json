@@ -3,60 +3,223 @@
     "question": "When does a shared key help?",
     "why": "A table, a document and your API may all have to find the same entry. One local number can identify several records.",
     "probe": "List where you read the record. If one database constraint already solves the problem, stop before adding dependencies.",
-    "chapters": ["overview/1", "overview/5"]
+    "chapters": [
+      "overview/1",
+      "overview/5"
+    ]
   },
   "identity": {
     "question": "What are Item, PItem and CItem?",
     "why": "An account has its own ID. An entry needs the account ID and the entry number together.",
     "probe": "Look up entry 0 in account A and then B. Check for 1250 and 900 cents. Entry 1 in A should be missing.",
-    "chapters": ["overview/1", "overview/2", "python/2", "rust/2"]
+    "chapters": [
+      "overview/1",
+      "overview/2",
+      "python/2",
+      "rust/2"
+    ]
   },
   "migration": {
     "question": "How do I move a document into SQL and read it back?",
     "why": "A composite key distinguishes entries that share a number. Keeping the complete document also preserves its timestamps.",
     "probe": "Run tables.py. Compare each document before and after the read. Require both amounts and a duplicate rejection.",
-    "chapters": ["overview/3", "overview/4", "overview/6"]
+    "chapters": [
+      "overview/3",
+      "overview/4",
+      "overview/6"
+    ]
   },
   "relay": {
     "question": "Can Node.js, Python and Rust read the same file?",
     "why": "The three programs all read the same two accounts and two entries. Each uses a different library to look up a value.",
     "probe": "Run the first command sequence for each language you use. Every program should print 1250, 900 and missing in that order.",
-    "chapters": ["quickstart/1", "quickstart/2", "quickstart/3", "quickstart/4"]
+    "chapters": [
+      "quickstart/1",
+      "quickstart/2",
+      "quickstart/3",
+      "quickstart/4"
+    ]
   },
   "create": {
     "question": "What happens if I create the same record twice?",
     "why": "A second create must preserve the stored amount. A duplicate alone cannot tell you which request wrote the record.",
     "probe": "Try creating a new amount at A/0. Check for the duplicate error and read back the original 1250 cents.",
-    "chapters": ["node/6", "node/7", "python/4", "rust/4"]
+    "chapters": [
+      "node/6",
+      "node/7",
+      "python/4",
+      "rust/4"
+    ]
   },
   "api": {
     "question": "How do I return only the amount?",
     "why": "The caller needs the amount. The stored record also has a memo. A view limits the fields in the response.",
     "probe": "Grant access to A only. Check that the response contains just cents, then request B and require no result.",
-    "chapters": ["node/4", "node/5", "python/8"]
+    "chapters": [
+      "node/4",
+      "node/5",
+      "python/8"
+    ]
   },
   "cache": {
     "question": "What belongs in a cache key?",
     "why": "Both accounts have an entry 0. A cached response also depends on which fields the caller can see.",
     "probe": "In your app, warm a read for A/0. Request B/0 with access to A only. After editing A/0, verify that a new read gets the changed amount.",
-    "chapters": ["overview/5", "node/4", "node/5"]
+    "chapters": [
+      "overview/24",
+      "overview/25",
+      "node/25",
+      "node/32"
+    ]
   },
   "concurrency": {
     "question": "How do I keep a stale write from undoing a change?",
     "why": "The store must compare the value you read with the value it has now before saving a replacement.",
     "probe": "Save 1300, then try another write based on 1250. Require a conflict. For two SQLite connections, run the Rust race test.",
-    "chapters": ["python/5", "rust/5", "rust/7"]
+    "chapters": [
+      "python/5",
+      "python/23",
+      "rust/5",
+      "rust/25",
+      "rust/26"
+    ]
   },
   "report": {
     "question": "How do I read the amount before a change?",
     "why": "A named snapshot preserves the earlier value while the current record can still change.",
     "probe": "Run history.py with DuckDB. Check for 1250 before and 1300 after in A. Both versions of B should return 900.",
-    "chapters": ["python/7", "python/8"]
+    "chapters": [
+      "python/7",
+      "python/31",
+      "python/32",
+      "python/34"
+    ]
   },
   "frontend": {
     "question": "What value should a screen display?",
     "why": "A screen can show the current amount or a saved report. Choose the version and return only the fields needed.",
     "probe": "Display a zero amount and an absent record separately. Check that the memo stays out of the response.",
-    "chapters": ["python/8", "node/4", "node/5"]
+    "chapters": [
+      "python/8",
+      "node/28",
+      "node/38",
+      "python/41"
+    ]
+  },
+  "agents": {
+    "question": "What should I give Claude Code or ChatGPT?",
+    "why": "The same task needs different evidence when the tool has no terminal or repository access.",
+    "probe": "Ask for a prediction about entry zero and one failure case before editing. Check both on synthetic data.",
+    "chapters": [
+      "quickstart/0",
+      "quickstart/9",
+      "quickstart/11",
+      "quickstart/12",
+      "quickstart/13"
+    ]
+  },
+  "discovery": {
+    "question": "Where are the agent files for my installed component?",
+    "why": "Matching the source pin prevents a guide for a different build from dictating the patch.",
+    "probe": "Read the contract, find the public declaration and name a reason to skip the dependency.",
+    "chapters": [
+      "overview/31",
+      "quickstart/17",
+      "node/9",
+      "python/10",
+      "rust/8"
+    ]
+  },
+  "batch": {
+    "question": "Can an ordered batch preserve zero and avoid unauthorized reads?",
+    "why": "Identical responses can hide different storage calls.",
+    "probe": "Run two grants against the same four requests. Compare the amount vectors and the complete call logs, then inject a failed read.",
+    "chapters": [
+      "quickstart/30",
+      "quickstart/34",
+      "node/45",
+      "python/43",
+      "rust/45"
+    ]
+  },
+  "roster": {
+    "question": "How do I distinguish a current registration from a historical appearance?",
+    "why": "Team, season and match have different lifetimes. A player reference alone cannot recover historical facts.",
+    "probe": "Correct Harbor to 17. Verify Summit and the recorded match remain at 7. Recheck the player references.",
+    "chapters": [
+      "overview/9",
+      "overview/12",
+      "python/21",
+      "rust/19",
+      "rust/21"
+    ]
+  },
+  "portability": {
+    "question": "How do I prove SQL and documents preserve complete keys?",
+    "why": "A row count can match even if a local number was associated with another team.",
+    "probe": "Run examples/roster.py and reconstruct the parent locations. Compare types, order and every reference.",
+    "chapters": [
+      "overview/13",
+      "overview/14",
+      "overview/17",
+      "python/36",
+      "python/38"
+    ]
+  },
+  "transfer": {
+    "question": "Can a failed copy leave a write behind?",
+    "why": "An authoritative reread can conflict after a successful destination create.",
+    "probe": "Run the Rust transfer binary. Check inside the transaction, roll it back, replay an identical copy and reject divergent content.",
+    "chapters": [
+      "overview/40",
+      "python/25",
+      "rust/27",
+      "rust/29",
+      "rust/30"
+    ]
+  },
+  "service": {
+    "question": "How can I compare REST, GraphQL and a React view?",
+    "why": "A common operation can expose different error shapes and a browser can retain a stale form.",
+    "probe": "Use the isolated ledger project. Check an old revision through both transports and read back the winning value.",
+    "chapters": [
+      "rust/35",
+      "rust/36",
+      "rust/37",
+      "rust/38"
+    ]
+  },
+  "review": {
+    "question": "How can another agent independently review this work?",
+    "why": "A proposed answer can look correct without verifiable evidence.",
+    "probe": "Give the reviewer a narrow diff, input and command. Require one falsifiable counterexample and list checks that did not run.",
+    "chapters": [
+      "quickstart/39",
+      "overview/37",
+      "overview/39",
+      "rust/43"
+    ]
+  },
+  "sharing": {
+    "question": "What happens after a shared GET fails?",
+    "why": "Two callers can observe one failure while cleanup creates another rejected promise.",
+    "probe": "Use the Node sharing example in strict rejection mode. Require two observed failures, a fresh successful retry and a separate scope.",
+    "chapters": [
+      "node/30",
+      "node/31",
+      "node/32",
+      "node/35"
+    ]
+  },
+  "reproducibility": {
+    "question": "Why did a working example fail in the application?",
+    "why": "A lockfile records a resolution while each runtime can load a different source or feature set.",
+    "probe": "Capture the installed path or revision first. Compare an actual consumer with the checkout before proposing a dependency change.",
+    "chapters": [
+      "quickstart/19",
+      "node/12",
+      "python/11",
+      "rust/9"
+    ]
   }
 }

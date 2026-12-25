@@ -2,49 +2,57 @@
   "series": "Fjell Field Library",
   "author": "Timothy O'Brien",
   "publisher": "Discursive",
-  "edition": 2,
+  "edition": 3,
   "language": "en",
   "published": "2026-12-25",
-  "source": "https://github.com/fjellgrunn/books/tree/v0.2.0",
+  "source": "https://github.com/fjellgrunn/books/tree/v0.3.0",
   "volumes": [
     {
       "id": "overview",
-      "identifier": "urn:uuid:ad479c70-045e-5fd3-9165-225c2efa1667",
+      "identifier": "urn:uuid:2f032933-fff2-5a25-ba3a-130ccaee2e08",
       "title": "Fjell Basics",
       "number": "01",
       "focus": "Overview",
-      "subtitle": "Keys, records and storage",
-      "summary": "An account and an entry number identify one record. Use that same key to find the record in JSON, SQL or a cache.",
-      "pages": 9,
+      "subtitle": "Design data contracts with a coding agent",
+      "summary": "Follow one record from SQL to a browser. Decide which promises travel with the data and give an agent a test for each.",
+      "pages": 50,
       "files": {
         "html": {
           "href": "html/overview.html",
-          "bytes": 17670,
-          "sha256": "2c98dc08199afe4f76f994d94982fd766af9b5529b609688a641cb190d22fa7a"
+          "bytes": 73762,
+          "sha256": "9810c51177e36f35fb5bfc41e4f9e49638e7c99518a432c759dbde9ae352c3f9"
         },
         "pdf": {
           "href": "pdf/fjell-overview.pdf",
-          "bytes": 554707,
-          "sha256": "bdc41dfdc07f6503bbcd7a43de2464ca7e89d4f5dfec7709085d47f9bdd5f03d"
+          "bytes": 680593,
+          "sha256": "9fafb7d46fac6fb46b81d5632381995c66f460676027b2288f311972aa7d1d51"
         },
         "epub": {
           "href": "epub/fjell-overview.epub",
-          "bytes": 804627,
-          "sha256": "7a3063f97491e6d45fe79161be2eb3e740d3f256ee9cbe656395d8abbb1c8727"
+          "bytes": 846005,
+          "sha256": "2f294cdd0a07ec8bd63827803305a460380e4119c3af34dc960904576720205d"
         },
         "jpg": {
           "href": "cover/overview.jpg",
-          "bytes": 412748,
-          "sha256": "d708f4b6cf2e30c17f5279303231f7c0d27bd00eead04259ddb74909c9b29bd3"
+          "bytes": 415818,
+          "sha256": "d26188d89e68a6758076f41f0d1fdf75b5a88061063eb01b2c86892c5396e575"
         }
       },
       "chapters": [
         {
+          "number": 0,
+          "title": "What an agent needs to know",
+          "part": "Introduction",
+          "href": "html/overview.html#introduction",
+          "page": 4,
+          "excerpts": []
+        },
+        {
           "number": 1,
           "title": "What is an Item?",
-          "part": "Keys",
+          "part": "First read",
           "href": "html/overview.html#task-1",
-          "page": 3,
+          "page": 5,
           "excerpts": []
         },
         {
@@ -52,7 +60,7 @@
           "title": "Read a key",
           "part": "Structure",
           "href": "html/overview.html#task-2",
-          "page": 4,
+          "page": 6,
           "excerpts": []
         },
         {
@@ -60,16 +68,16 @@
           "title": "Use the same key in SQL",
           "part": "Storage",
           "href": "html/overview.html#task-3",
-          "page": 5,
+          "page": 7,
           "excerpts": [
             {
               "title": "examples/python/tables.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L12-L19",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/tables.py#L12-L19",
               "sha256": "d8d006f60b8e4612b0ba7278621bdf830d4a8ca07e26232361fed93dfad6c1fd"
             },
             {
               "title": "examples/python/tables.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L24-L29",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/tables.py#L24-L29",
               "sha256": "6d60d097e2df47024ee0927b684bf2cf6919eb92d09075d657cd801cf8acb807"
             }
           ]
@@ -79,16 +87,16 @@
           "title": "Read the document back",
           "part": "Retrieval",
           "href": "html/overview.html#task-4",
-          "page": 6,
+          "page": 8,
           "excerpts": [
             {
               "title": "examples/python/tables.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L49-L55",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/tables.py#L49-L55",
               "sha256": "4313f1715e9957b4805f45a54109fd1b8fdde0fe8b406282e45be544c6869195"
             },
             {
               "title": "examples/python/tables.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L67-L71",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/tables.py#L67-L71",
               "sha256": "ec9635c59ec953652eb3778ca419639e6de932dc739ba0fe80a53375e9b364dd"
             }
           ]
@@ -98,7 +106,7 @@
           "title": "Create, read, update, delete",
           "part": "Operations",
           "href": "html/overview.html#task-5",
-          "page": 7,
+          "page": 9,
           "excerpts": []
         },
         {
@@ -106,49 +114,399 @@
           "title": "Run the SQLite example",
           "part": "Try it",
           "href": "html/overview.html#task-6",
-          "page": 8,
+          "page": 10,
           "excerpts": []
+        },
+        {
+          "number": 7,
+          "title": "What stays the same?",
+          "part": "Identity",
+          "href": "html/overview.html#task-7",
+          "page": 11,
+          "excerpts": []
+        },
+        {
+          "number": 8,
+          "title": "Choose a primary Item",
+          "part": "Identity",
+          "href": "html/overview.html#task-8",
+          "page": 12,
+          "excerpts": []
+        },
+        {
+          "number": 9,
+          "title": "Give a membership a home",
+          "part": "Identity",
+          "href": "html/overview.html#task-9",
+          "page": 13,
+          "excerpts": []
+        },
+        {
+          "number": 10,
+          "title": "Order the parents",
+          "part": "Identity",
+          "href": "html/overview.html#task-10",
+          "page": 14,
+          "excerpts": [
+            {
+              "title": "examples/roster.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/roster.py#L37-L45",
+              "sha256": "720d9579239e449701b98a93acd2a7b72dcf2e1ff2214f44decbfcbf0fd204c2"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Trace a transfer",
+          "part": "Identity",
+          "href": "html/overview.html#task-11",
+          "page": 15,
+          "excerpts": []
+        },
+        {
+          "number": 12,
+          "title": "Separate keys from references",
+          "part": "Identity",
+          "href": "html/overview.html#task-12",
+          "page": 16,
+          "excerpts": []
+        },
+        {
+          "number": 13,
+          "title": "Put the key in columns",
+          "part": "Mapping",
+          "href": "html/overview.html#task-13",
+          "page": 17,
+          "excerpts": []
+        },
+        {
+          "number": 14,
+          "title": "Design the document shape",
+          "part": "Mapping",
+          "href": "html/overview.html#task-14",
+          "page": 18,
+          "excerpts": []
+        },
+        {
+          "number": 15,
+          "title": "Get the types across",
+          "part": "Mapping",
+          "href": "html/overview.html#task-15",
+          "page": 19,
+          "excerpts": []
+        },
+        {
+          "number": 16,
+          "title": "Compare structured keys",
+          "part": "Mapping",
+          "href": "html/overview.html#task-16",
+          "page": 20,
+          "excerpts": [
+            {
+              "title": "examples/roster.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/roster.py#L64-L64",
+              "sha256": "4408adcfb2c6409c2d1e21339a72ecc5c301e32ea555638e9754230d321b56a5"
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "title": "Verify a round trip",
+          "part": "Mapping",
+          "href": "html/overview.html#task-17",
+          "page": 21,
+          "excerpts": []
+        },
+        {
+          "number": 18,
+          "title": "Catch a convincing wrong answer",
+          "part": "Mapping",
+          "href": "html/overview.html#task-18",
+          "page": 22,
+          "excerpts": [
+            {
+              "title": "examples/roster.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/roster.py#L95-L100",
+              "sha256": "ed07d493ef7ccec0ab0bab8029da16ac6605f294a4139ce8b64b11ca30da0cab"
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "title": "Decide who owns a fact",
+          "part": "Storage choices",
+          "href": "html/overview.html#task-19",
+          "page": 23,
+          "excerpts": []
+        },
+        {
+          "number": 20,
+          "title": "Translate the operation",
+          "part": "Storage choices",
+          "href": "html/overview.html#task-20",
+          "page": 24,
+          "excerpts": []
+        },
+        {
+          "number": 21,
+          "title": "Compare write outcomes",
+          "part": "Storage choices",
+          "href": "html/overview.html#task-21",
+          "page": 25,
+          "excerpts": []
+        },
+        {
+          "number": 22,
+          "title": "Require the revision you read",
+          "part": "Storage choices",
+          "href": "html/overview.html#task-22",
+          "page": 26,
+          "excerpts": []
+        },
+        {
+          "number": 23,
+          "title": "Decide what deletion means",
+          "part": "Storage choices",
+          "href": "html/overview.html#task-23",
+          "page": 27,
+          "excerpts": []
+        },
+        {
+          "number": 24,
+          "title": "Protect a warm cache",
+          "part": "Reading data",
+          "href": "html/overview.html#task-24",
+          "page": 28,
+          "excerpts": [
+            {
+              "title": "examples/roster.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/roster.py#L135-L141",
+              "sha256": "3b588eec52c4c4627ad8c758c5af0ebb28910a6899fc15e93fc771f6a031d71e"
+            }
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Invalidate a family of answers",
+          "part": "Reading data",
+          "href": "html/overview.html#task-25",
+          "page": 29,
+          "excerpts": []
+        },
+        {
+          "number": 26,
+          "title": "Make a page reproducible",
+          "part": "Reading data",
+          "href": "html/overview.html#task-26",
+          "page": 30,
+          "excerpts": []
+        },
+        {
+          "number": 27,
+          "title": "Budget the graph traversal",
+          "part": "Reading data",
+          "href": "html/overview.html#task-27",
+          "page": 31,
+          "excerpts": []
+        },
+        {
+          "number": 28,
+          "title": "Keep the public view small",
+          "part": "Reading data",
+          "href": "html/overview.html#task-28",
+          "page": 32,
+          "excerpts": []
+        },
+        {
+          "number": 29,
+          "title": "Explain a missing result",
+          "part": "Reading data",
+          "href": "html/overview.html#task-29",
+          "page": 33,
+          "excerpts": []
+        },
+        {
+          "number": 30,
+          "title": "Start with a decision",
+          "part": "Selecting components",
+          "href": "html/overview.html#task-30",
+          "page": 34,
+          "excerpts": []
+        },
+        {
+          "number": 31,
+          "title": "Read the six files",
+          "part": "Selecting components",
+          "href": "html/overview.html#task-31",
+          "page": 35,
+          "excerpts": []
+        },
+        {
+          "number": 32,
+          "title": "Read a claim against its source",
+          "part": "Selecting components",
+          "href": "html/overview.html#task-32",
+          "page": 36,
+          "excerpts": []
+        },
+        {
+          "number": 33,
+          "title": "Pick a language deliberately",
+          "part": "Selecting components",
+          "href": "html/overview.html#task-33",
+          "page": 37,
+          "excerpts": []
+        },
+        {
+          "number": 34,
+          "title": "Limit the agent's context",
+          "part": "Selecting components",
+          "href": "html/overview.html#task-34",
+          "page": 38,
+          "excerpts": []
+        },
+        {
+          "number": 35,
+          "title": "Use the local guide reader",
+          "part": "Selecting components",
+          "href": "html/overview.html#task-35",
+          "page": 39,
+          "excerpts": []
+        },
+        {
+          "number": 36,
+          "title": "Write a brief that can fail",
+          "part": "Working with agents",
+          "href": "html/overview.html#task-36",
+          "page": 40,
+          "excerpts": []
+        },
+        {
+          "number": 37,
+          "title": "Review the proposed test",
+          "part": "Working with agents",
+          "href": "html/overview.html#task-37",
+          "page": 41,
+          "excerpts": []
+        },
+        {
+          "number": 38,
+          "title": "Distinguish an example from proof",
+          "part": "Working with agents",
+          "href": "html/overview.html#task-38",
+          "page": 42,
+          "excerpts": []
+        },
+        {
+          "number": 39,
+          "title": "Handle a disagreement",
+          "part": "Working with agents",
+          "href": "html/overview.html#task-39",
+          "page": 43,
+          "excerpts": []
+        },
+        {
+          "number": 40,
+          "title": "Rehearse on a bounded export",
+          "part": "Migration",
+          "href": "html/overview.html#task-40",
+          "page": 44,
+          "excerpts": []
+        },
+        {
+          "number": 41,
+          "title": "Resume after interruption",
+          "part": "Migration",
+          "href": "html/overview.html#task-41",
+          "page": 45,
+          "excerpts": []
+        },
+        {
+          "number": 42,
+          "title": "Compare the answers users see",
+          "part": "Migration",
+          "href": "html/overview.html#task-42",
+          "page": 46,
+          "excerpts": []
+        },
+        {
+          "number": 43,
+          "title": "Plan a reversible handoff",
+          "part": "Migration",
+          "href": "html/overview.html#task-43",
+          "page": 47,
+          "excerpts": []
+        },
+        {
+          "number": 44,
+          "title": "Design a second reader",
+          "part": "Field exercise",
+          "href": "html/overview.html#task-44",
+          "page": 48,
+          "excerpts": []
+        },
+        {
+          "number": 45,
+          "title": "Filter before grouping",
+          "part": "Worked answer",
+          "href": "html/overview.html#task-45",
+          "page": 49,
+          "excerpts": [
+            {
+              "title": "examples/roster_answer.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/roster_answer.py#L11-L20",
+              "sha256": "7b947434669ec3a2d394063896bad09047c486fbdc3858ee05eaa5386e668323"
+            }
+          ]
         }
       ]
     },
     {
       "id": "quickstart",
-      "identifier": "urn:uuid:da462ae1-4ce5-571d-bbfb-cd40d74e090b",
+      "identifier": "urn:uuid:76432ce4-56e8-5fcd-b135-86cc96dcae6d",
       "title": "Fjell Quick Start",
       "number": "02",
       "focus": "Quick Start",
-      "subtitle": "Read one record in the language you use",
-      "summary": "Read entry 0 in account A and expect 1250 cents. Change the account to B and expect 900. Try it online or pick one language below.",
-      "pages": 7,
+      "subtitle": "Your first verified change with a coding agent",
+      "summary": "Run one lookup, ask Claude Code or ChatGPT for a small change and prove it worked. Pick any one of the three languages.",
+      "pages": 50,
       "files": {
         "html": {
           "href": "html/quickstart.html",
-          "bytes": 14615,
-          "sha256": "f409aa1197e377e3d239ecaf62ce95aab27bdb028a1982433f8626b48087c512"
+          "bytes": 71965,
+          "sha256": "117bae0774c347c39b720c2b4fb03917bfd6629201d3121451e4ae37ee67cc19"
         },
         "pdf": {
           "href": "pdf/fjell-quickstart.pdf",
-          "bytes": 785837,
-          "sha256": "8a43582d1e6c915c07840ba535af83de238b5f1156753e29a5563d4203bab9f4"
+          "bytes": 917319,
+          "sha256": "04efbd5066a099b9bb2f425694d54f572540dd23e13fcc7bbfd0acbdb8665405"
         },
         "epub": {
           "href": "epub/fjell-quickstart.epub",
-          "bytes": 618243,
-          "sha256": "f46f0bd887909dc7f0591ddaea10b9ff2b50cd09d501ff5b5671cb0d25984388"
+          "bytes": 658029,
+          "sha256": "d7429949e18e68e82c7e1873b916aa3189078d91ed4c444889e84e5ed0315689"
         },
         "jpg": {
           "href": "cover/quickstart.jpg",
-          "bytes": 357713,
-          "sha256": "7934f57d71b115ce0d7b3110cc33a1892d801293760cd43fd43315a9684daa82"
+          "bytes": 358085,
+          "sha256": "4bad0079c1f933c47ac8e3920b00683dccfda33d185e04f2bb042a0cfa7840cc"
         }
       },
       "chapters": [
+        {
+          "number": 0,
+          "title": "Your first verifiable change",
+          "part": "Introduction",
+          "href": "html/quickstart.html#introduction",
+          "page": 4,
+          "excerpts": []
+        },
         {
           "number": 1,
           "title": "Get one amount",
           "part": "First read",
           "href": "html/quickstart.html#task-1",
-          "page": 3,
+          "page": 5,
           "excerpts": []
         },
         {
@@ -156,11 +514,11 @@
           "title": "Run with Node.js",
           "part": "TypeScript",
           "href": "html/quickstart.html#task-2",
-          "page": 4,
+          "page": 6,
           "excerpts": [
             {
               "title": "examples/node/first.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/first.ts#L7-L11",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/first.ts#L7-L11",
               "sha256": "cf8405fe51c083e2cfc52530aa7a875fff953471070a789cd5d4903df009ec28"
             }
           ]
@@ -170,11 +528,11 @@
           "title": "Run with Python",
           "part": "Python",
           "href": "html/quickstart.html#task-3",
-          "page": 5,
+          "page": 7,
           "excerpts": [
             {
               "title": "examples/python/first.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L32-L35",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L32-L35",
               "sha256": "0c5d05fb4cf039a9a96c4e84285eccb27c3733e8ef0bc845d54d1d8176b87422"
             }
           ]
@@ -184,12 +542,346 @@
           "title": "Run with Cargo",
           "part": "Rust",
           "href": "html/quickstart.html#task-4",
-          "page": 6,
+          "page": 8,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/first.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L30-L32",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/first.rs#L30-L32",
               "sha256": "bdd2f8a3bf7b67df3c175820a4bd0a9e2634f74b8211c3ccb7c0fb68ea75ed1b"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "What just happened?",
+          "part": "First read",
+          "href": "html/quickstart.html#task-5",
+          "page": 9,
+          "excerpts": []
+        },
+        {
+          "number": 6,
+          "title": "Find the starting folder",
+          "part": "First read",
+          "href": "html/quickstart.html#task-6",
+          "page": 10,
+          "excerpts": []
+        },
+        {
+          "number": 7,
+          "title": "Save the baseline",
+          "part": "First read",
+          "href": "html/quickstart.html#task-7",
+          "page": 11,
+          "excerpts": []
+        },
+        {
+          "number": 8,
+          "title": "Change a single input",
+          "part": "First read",
+          "href": "html/quickstart.html#task-8",
+          "page": 12,
+          "excerpts": []
+        },
+        {
+          "number": 9,
+          "title": "Decide who will run the code",
+          "part": "First read",
+          "href": "html/quickstart.html#task-9",
+          "page": 13,
+          "excerpts": []
+        },
+        {
+          "number": 10,
+          "title": "Ask one answerable question",
+          "part": "A useful brief",
+          "href": "html/quickstart.html#task-10",
+          "page": 14,
+          "excerpts": []
+        },
+        {
+          "number": 11,
+          "title": "Work with Claude Code",
+          "part": "A useful brief",
+          "href": "html/quickstart.html#task-11",
+          "page": 15,
+          "excerpts": []
+        },
+        {
+          "number": 12,
+          "title": "Work with ChatGPT",
+          "part": "A useful brief",
+          "href": "html/quickstart.html#task-12",
+          "page": 16,
+          "excerpts": []
+        },
+        {
+          "number": 13,
+          "title": "Start a second conversation",
+          "part": "A useful brief",
+          "href": "html/quickstart.html#task-13",
+          "page": 17,
+          "excerpts": []
+        },
+        {
+          "number": 14,
+          "title": "Decide whether Fjell helps",
+          "part": "A useful brief",
+          "href": "html/quickstart.html#task-14",
+          "page": 18,
+          "excerpts": []
+        },
+        {
+          "number": 15,
+          "title": "Start with the files you have",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-15",
+          "page": 19,
+          "excerpts": []
+        },
+        {
+          "number": 16,
+          "title": "Turn a guide into a question",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-16",
+          "page": 20,
+          "excerpts": []
+        },
+        {
+          "number": 17,
+          "title": "Inspect the contract",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-17",
+          "page": 21,
+          "excerpts": []
+        },
+        {
+          "number": 18,
+          "title": "Follow a public name",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-18",
+          "page": 22,
+          "excerpts": []
+        },
+        {
+          "number": 19,
+          "title": "Match a version to a task",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-19",
+          "page": 23,
+          "excerpts": []
+        },
+        {
+          "number": 20,
+          "title": "Check an installed copy",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-20",
+          "page": 24,
+          "excerpts": []
+        },
+        {
+          "number": 21,
+          "title": "Read the checks before running",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-21",
+          "page": 25,
+          "excerpts": []
+        },
+        {
+          "number": 22,
+          "title": "Use a playbook selectively",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-22",
+          "page": 26,
+          "excerpts": []
+        },
+        {
+          "number": 23,
+          "title": "Find a chapter by intent",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-23",
+          "page": 27,
+          "excerpts": []
+        },
+        {
+          "number": 24,
+          "title": "Keep a small project note",
+          "part": "Find the guide",
+          "href": "html/quickstart.html#task-24",
+          "page": 28,
+          "excerpts": []
+        },
+        {
+          "number": 25,
+          "title": "Read several entries at once",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-25",
+          "page": 29,
+          "excerpts": []
+        },
+        {
+          "number": 26,
+          "title": "Choose the disclosure rule",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-26",
+          "page": 30,
+          "excerpts": []
+        },
+        {
+          "number": 27,
+          "title": "Preserve positions",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-27",
+          "page": 31,
+          "excerpts": []
+        },
+        {
+          "number": 28,
+          "title": "Test zero twice",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-28",
+          "page": 32,
+          "excerpts": []
+        },
+        {
+          "number": 29,
+          "title": "Define the input boundary",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-29",
+          "page": 33,
+          "excerpts": []
+        },
+        {
+          "number": 30,
+          "title": "Hand over a bounded task",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-30",
+          "page": 34,
+          "excerpts": []
+        },
+        {
+          "number": 31,
+          "title": "Ask for a test first",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-31",
+          "page": 35,
+          "excerpts": []
+        },
+        {
+          "number": 32,
+          "title": "Allow a better implementation",
+          "part": "Plan the change",
+          "href": "html/quickstart.html#task-32",
+          "page": 36,
+          "excerpts": []
+        },
+        {
+          "number": 33,
+          "title": "Execute the supplied answer",
+          "part": "Run the change",
+          "href": "html/quickstart.html#task-33",
+          "page": 37,
+          "excerpts": []
+        },
+        {
+          "number": 34,
+          "title": "Compare three cases",
+          "part": "Run the change",
+          "href": "html/quickstart.html#task-34",
+          "page": 38,
+          "excerpts": []
+        },
+        {
+          "number": 35,
+          "title": "Make the checker fail",
+          "part": "Run the change",
+          "href": "html/quickstart.html#task-35",
+          "page": 39,
+          "excerpts": []
+        },
+        {
+          "number": 36,
+          "title": "Check the actual calls",
+          "part": "Run the change",
+          "href": "html/quickstart.html#task-36",
+          "page": 40,
+          "excerpts": []
+        },
+        {
+          "number": 37,
+          "title": "Resist the easy fix",
+          "part": "Run the change",
+          "href": "html/quickstart.html#task-37",
+          "page": 41,
+          "excerpts": []
+        },
+        {
+          "number": 38,
+          "title": "Diagnose a failed setup",
+          "part": "Run the change",
+          "href": "html/quickstart.html#task-38",
+          "page": 42,
+          "excerpts": []
+        },
+        {
+          "number": 39,
+          "title": "Read a small diff",
+          "part": "Review the result",
+          "href": "html/quickstart.html#task-39",
+          "page": 43,
+          "excerpts": []
+        },
+        {
+          "number": 40,
+          "title": "Compare a second implementation",
+          "part": "Review the result",
+          "href": "html/quickstart.html#task-40",
+          "page": 44,
+          "excerpts": []
+        },
+        {
+          "number": 41,
+          "title": "Keep a reproducible receipt",
+          "part": "Review the result",
+          "href": "html/quickstart.html#task-41",
+          "page": 45,
+          "excerpts": []
+        },
+        {
+          "number": 42,
+          "title": "Choose the next library",
+          "part": "Review the result",
+          "href": "html/quickstart.html#task-42",
+          "page": 46,
+          "excerpts": []
+        },
+        {
+          "number": 43,
+          "title": "Move into your application",
+          "part": "Review the result",
+          "href": "html/quickstart.html#task-43",
+          "page": 47,
+          "excerpts": []
+        },
+        {
+          "number": 44,
+          "title": "Review a proposed answer",
+          "part": "Field exercise",
+          "href": "html/quickstart.html#task-44",
+          "page": 48,
+          "excerpts": []
+        },
+        {
+          "number": 45,
+          "title": "Look beyond equality",
+          "part": "Worked answer",
+          "href": "html/quickstart.html#task-45",
+          "page": 49,
+          "excerpts": [
+            {
+              "title": "examples/check_answer.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/check_answer.py#L27-L36",
+              "sha256": "00935fb27d5ad0bdd468b44e460125fba687010fab5a6486eea628205e9f8704"
             }
           ]
         }
@@ -197,46 +889,54 @@
     },
     {
       "id": "node",
-      "identifier": "urn:uuid:0d8158ba-2043-5e0c-ac14-a7ea3dd568c1",
+      "identifier": "urn:uuid:0d3af2b0-03bd-53dc-b666-b1e39cfbb8cf",
       "title": "Fjell for Node.js",
       "number": "03",
       "focus": "Node.js",
-      "subtitle": "Read, filter and save records in TypeScript",
-      "summary": "Read two amounts by key. Return just the amount a caller may see. Save the entries to files and check a duplicate create.",
-      "pages": 10,
+      "subtitle": "Build and test a TypeScript API with an agent",
+      "summary": "Trace a request through TypeScript, a file store and a client cache. Give a coding agent precise work at each boundary.",
+      "pages": 50,
       "files": {
         "html": {
           "href": "html/node.html",
-          "bytes": 19643,
-          "sha256": "6366a4f020468503e5e565aeb4acd0419619ab23fdee556e711e3e3d08a41796"
+          "bytes": 75530,
+          "sha256": "5dcecde14c89965128617d9e6f1a18a9ca5ebe7b420053470d8fddaef676aae1"
         },
         "pdf": {
           "href": "pdf/fjell-node.pdf",
-          "bytes": 746210,
-          "sha256": "718ea42d74353b4dd66fa30f90a75858d30c340a35ad7993a5ec857e5c7363df"
+          "bytes": 870916,
+          "sha256": "5f31bc65a2365d1a9cd93398c8c8d3d69b5df9f442d7bcf82e99f725cb5de6dc"
         },
         "epub": {
           "href": "epub/fjell-node.epub",
-          "bytes": 589587,
-          "sha256": "0bcaa823a83c6cd3d4fd116b9eb7d72dea6fe046718528a1314f84467d9e8096"
+          "bytes": 627653,
+          "sha256": "696603ab55bc3d34dcc583714a365b6312b4c874a8eea4f69e3abbbd22b8926a"
         },
         "jpg": {
           "href": "cover/node.jpg",
-          "bytes": 323648,
-          "sha256": "2417d2b27b7cb5c44cc7ac219f1fd54220586989c4f4d9ffce0a17db9c10f29d"
+          "bytes": 323497,
+          "sha256": "b2903832d514569dc73190d39bac48a3b873e760b42fca75b61f34f3d5decfa9"
         }
       },
       "chapters": [
         {
+          "number": 0,
+          "title": "Follow a request through Node",
+          "part": "Introduction",
+          "href": "html/node.html#introduction",
+          "page": 4,
+          "excerpts": []
+        },
+        {
           "number": 1,
           "title": "Read an entry",
-          "part": "Start",
+          "part": "First read",
           "href": "html/node.html#task-1",
-          "page": 3,
+          "page": 5,
           "excerpts": [
             {
               "title": "examples/node/first.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/first.ts#L7-L11",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/first.ts#L7-L11",
               "sha256": "cf8405fe51c083e2cfc52530aa7a875fff953471070a789cd5d4903df009ec28"
             }
           ]
@@ -246,16 +946,16 @@
           "title": "Build a key",
           "part": "Identity",
           "href": "html/node.html#task-2",
-          "page": 4,
+          "page": 6,
           "excerpts": [
             {
               "title": "examples/node/lookup.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/lookup.ts#L12-L21",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/lookup.ts#L12-L21",
               "sha256": "58f8f39fe48cac12af68c2f4111907458182f9db1a608606d005bc718433a2b5"
             },
             {
               "title": "examples/node/first.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/first.ts#L43-L45",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/first.ts#L43-L45",
               "sha256": "1011c95cd288e4064cde5ec75707e709fbfa34a498ee5e91178bb84483027f48"
             }
           ]
@@ -265,16 +965,16 @@
           "title": "Index the records",
           "part": "Lookup",
           "href": "html/node.html#task-3",
-          "page": 5,
+          "page": 7,
           "excerpts": [
             {
               "title": "examples/node/lookup.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/lookup.ts#L26-L30",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/lookup.ts#L26-L30",
               "sha256": "6dbb91fa57511e10c333893d42dbb9df3148eafc7d91edc6930e2246199fbb09"
             },
             {
               "title": "examples/node/lookup.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/lookup.ts#L34-L37",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/lookup.ts#L34-L37",
               "sha256": "400347e382ff8504469f371860284d75950ba007411bc86ecd20c1f7ec20d60b"
             }
           ]
@@ -284,16 +984,16 @@
           "title": "Return only the amount",
           "part": "API",
           "href": "html/node.html#task-4",
-          "page": 6,
+          "page": 8,
           "excerpts": [
             {
               "title": "examples/node/lookup.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/lookup.ts#L42-L44",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/lookup.ts#L42-L44",
               "sha256": "9c4bcb069c0b7f7d0eafc3e299a4f5c96fa1a65ac5411fb84a305fc1ca72095f"
             },
             {
               "title": "examples/node/first.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/first.ts#L24-L33",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/first.ts#L24-L33",
               "sha256": "92bcf0e02cbb87dd9ce0e8b1a13014aa5beae84de396414c492c1c6693b7388b"
             }
           ]
@@ -303,16 +1003,16 @@
           "title": "Check the response",
           "part": "Tests",
           "href": "html/node.html#task-5",
-          "page": 7,
+          "page": 9,
           "excerpts": [
             {
               "title": "examples/node/first.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/first.ts#L15-L20",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/first.ts#L15-L20",
               "sha256": "f85354dcab9cdf123eefbb09be0df3152270234535b03b7290a43e84c4e69281"
             },
             {
               "title": "examples/node/first.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/first.ts#L37-L39",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/first.ts#L37-L39",
               "sha256": "6c31d111ae02d81142b37a29de4e938ec53df0ce0b179dd532e56d7dc1b79ef0"
             }
           ]
@@ -322,16 +1022,16 @@
           "title": "Save one entry per account",
           "part": "Files",
           "href": "html/node.html#task-6",
-          "page": 8,
+          "page": 10,
           "excerpts": [
             {
               "title": "examples/node/storage.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/storage.ts#L10-L15",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/storage.ts#L10-L15",
               "sha256": "31a7cf35d96b06298bb8ace89cee51661fafb60f1d4bdab29b1f26cef0f7cacd"
             },
             {
               "title": "examples/node/storage.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/storage.ts#L35-L40",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/storage.ts#L35-L40",
               "sha256": "336e9cb08a3aa9180d1c02977e3fc033ee4c86be6d33d952c9c96861dda62e83"
             }
           ]
@@ -341,17 +1041,405 @@
           "title": "Protect the first write",
           "part": "Retry",
           "href": "html/node.html#task-7",
-          "page": 9,
+          "page": 11,
           "excerpts": [
             {
               "title": "examples/node/storage.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/storage.ts#L44-L49",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/storage.ts#L44-L49",
               "sha256": "e9dfc7f9b67357419533bb81425038a97ac5ea793b56dec794241bb019a6cf75"
             },
             {
               "title": "examples/node/storage.ts",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/node/storage.ts#L53-L61",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/storage.ts#L53-L61",
               "sha256": "35a8d599641577f95629f73a34c6b61d33b3f5ca29800cb46b6820c516d1615f"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Give your agent a small map",
+          "part": "Read the project",
+          "href": "html/node.html#task-8",
+          "page": 12,
+          "excerpts": []
+        },
+        {
+          "number": 9,
+          "title": "Resolve the package you use",
+          "part": "Read the project",
+          "href": "html/node.html#task-9",
+          "page": 13,
+          "excerpts": []
+        },
+        {
+          "number": 10,
+          "title": "Find the right guidance",
+          "part": "Read the project",
+          "href": "html/node.html#task-10",
+          "page": 14,
+          "excerpts": []
+        },
+        {
+          "number": 11,
+          "title": "Keep ESM imports honest",
+          "part": "Read the project",
+          "href": "html/node.html#task-11",
+          "page": 15,
+          "excerpts": []
+        },
+        {
+          "number": 12,
+          "title": "Recognize duplicate types",
+          "part": "Read the project",
+          "href": "html/node.html#task-12",
+          "page": 16,
+          "excerpts": []
+        },
+        {
+          "number": 13,
+          "title": "Know what a type cannot check",
+          "part": "Validate the boundary",
+          "href": "html/node.html#task-13",
+          "page": 17,
+          "excerpts": []
+        },
+        {
+          "number": 14,
+          "title": "Parse the route once",
+          "part": "Validate the boundary",
+          "href": "html/node.html#task-14",
+          "page": 18,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L196-L202",
+              "sha256": "5192fff05e21ff440e9a289c2f3c56e7269931b5459fac3bb4aa3c7ce75d67f9"
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "title": "Construct the coordinate",
+          "part": "Validate the boundary",
+          "href": "html/node.html#task-15",
+          "page": 19,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L53-L67",
+              "sha256": "c7e5854af5577c630d54d97f9b4e4fd52ca7e84051a12f963982fbceb2ff1d64"
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "title": "Handle dates on the way in",
+          "part": "Validate the boundary",
+          "href": "html/node.html#task-16",
+          "page": 20,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L71-L82",
+              "sha256": "c0bea67db8cef8b28abdea3aa1b1bc48e92670fec1256c54502b4b28a3cac68b"
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "title": "Choose an external view",
+          "part": "Validate the boundary",
+          "href": "html/node.html#task-17",
+          "page": 21,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L109-L118",
+              "sha256": "42411b01f2c5f63e46d40e035650c67863d71ee083be5d5f888e58f8f6f1df33"
+            }
+          ]
+        },
+        {
+          "number": 18,
+          "title": "Configure a contained store",
+          "part": "Persistence",
+          "href": "html/node.html#task-18",
+          "page": 22,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L123-L137",
+              "sha256": "b594e2c8824a9ba051ef75c91a2ba0c1a5304cb3d78f65524914e9881fcd02d8"
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "title": "Inspect the file that was written",
+          "part": "Persistence",
+          "href": "html/node.html#task-19",
+          "page": 23,
+          "excerpts": []
+        },
+        {
+          "number": 20,
+          "title": "Check the rejected write",
+          "part": "Persistence",
+          "href": "html/node.html#task-20",
+          "page": 24,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L146-L155",
+              "sha256": "31eb0c558afdd65867aed96bb2d63f57ef1ddb7eea2dc81f9b055cc60c0d6d61"
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "title": "Make two writers overlap",
+          "part": "Persistence",
+          "href": "html/node.html#task-21",
+          "page": 25,
+          "excerpts": []
+        },
+        {
+          "number": 22,
+          "title": "Choose how to retry",
+          "part": "Persistence",
+          "href": "html/node.html#task-22",
+          "page": 26,
+          "excerpts": []
+        },
+        {
+          "number": 23,
+          "title": "Run the local HTTP exercise",
+          "part": "Service",
+          "href": "html/node.html#task-23",
+          "page": 27,
+          "excerpts": []
+        },
+        {
+          "number": 24,
+          "title": "Check status and body together",
+          "part": "Service",
+          "href": "html/node.html#task-24",
+          "page": 28,
+          "excerpts": []
+        },
+        {
+          "number": 25,
+          "title": "Put permission before reuse",
+          "part": "Service",
+          "href": "html/node.html#task-25",
+          "page": 29,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L164-L177",
+              "sha256": "e4d10f583246f04b222ccd067c32e473d526e45c18efc997029303f55f7cde4c"
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Count reads with a purpose",
+          "part": "Service",
+          "href": "html/node.html#task-26",
+          "page": 30,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L240-L253",
+              "sha256": "9ebfaace37798fe6f0796060df5cdea6b2687c917d7daa692f041e06a66889c3"
+            }
+          ]
+        },
+        {
+          "number": 27,
+          "title": "Invalidate after a write",
+          "part": "Service",
+          "href": "html/node.html#task-27",
+          "page": 31,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L257-L264",
+              "sha256": "c6dc8ade74502822cf0dbbcade2038078cf3ba1a1d04013c8117f2a86f42442e"
+            }
+          ]
+        },
+        {
+          "number": 28,
+          "title": "Inspect the browser boundary",
+          "part": "Service",
+          "href": "html/node.html#task-28",
+          "page": 32,
+          "excerpts": []
+        },
+        {
+          "number": 29,
+          "title": "Close the server cleanly",
+          "part": "Service",
+          "href": "html/node.html#task-29",
+          "page": 33,
+          "excerpts": [
+            {
+              "title": "examples/node/request.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/request.ts#L286-L293",
+              "sha256": "35e736ca6466e372f0dc3e42432104cfe79be20f1c3b09616e6b6cde4a4dfffe"
+            }
+          ]
+        },
+        {
+          "number": 30,
+          "title": "Share work for one key",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-30",
+          "page": 34,
+          "excerpts": [
+            {
+              "title": "examples/node/sharing.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/sharing.ts#L14-L29",
+              "sha256": "ec94e0b55f90072f1a80936e91f2e984da8e63e3f4114fc3e6658e6b7378c208"
+            }
+          ]
+        },
+        {
+          "number": 31,
+          "title": "Understand the extra promise",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-31",
+          "page": 35,
+          "excerpts": []
+        },
+        {
+          "number": 32,
+          "title": "Reproduce a failed shared read",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-32",
+          "page": 36,
+          "excerpts": [
+            {
+              "title": "examples/node/sharing.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/sharing.ts#L46-L56",
+              "sha256": "c1058e99aaa740c843cc2ad40a7571978ef07b9a18f223bb11033ed2eec16d37"
+            }
+          ]
+        },
+        {
+          "number": 33,
+          "title": "Decide when to use Fjell Cache",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-33",
+          "page": 37,
+          "excerpts": []
+        },
+        {
+          "number": 34,
+          "title": "Handle a late response",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-34",
+          "page": 38,
+          "excerpts": []
+        },
+        {
+          "number": 35,
+          "title": "Separate waiting from ownership",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-35",
+          "page": 39,
+          "excerpts": []
+        },
+        {
+          "number": 36,
+          "title": "Let a short process finish",
+          "part": "Asynchronous reads",
+          "href": "html/node.html#task-36",
+          "page": 40,
+          "excerpts": []
+        },
+        {
+          "number": 37,
+          "title": "Encode one segment at a time",
+          "part": "Connect the client",
+          "href": "html/node.html#task-37",
+          "page": 41,
+          "excerpts": []
+        },
+        {
+          "number": 38,
+          "title": "Define the component's state",
+          "part": "Connect the client",
+          "href": "html/node.html#task-38",
+          "page": 42,
+          "excerpts": []
+        },
+        {
+          "number": 39,
+          "title": "Inspect a provider",
+          "part": "Connect the client",
+          "href": "html/node.html#task-39",
+          "page": 43,
+          "excerpts": []
+        },
+        {
+          "number": 40,
+          "title": "Keep diagnostics useful",
+          "part": "Connect the client",
+          "href": "html/node.html#task-40",
+          "page": 44,
+          "excerpts": []
+        },
+        {
+          "number": 41,
+          "title": "Run a clean consumer",
+          "part": "Review",
+          "href": "html/node.html#task-41",
+          "page": 45,
+          "excerpts": []
+        },
+        {
+          "number": 42,
+          "title": "Choose a stronger test",
+          "part": "Review",
+          "href": "html/node.html#task-42",
+          "page": 46,
+          "excerpts": []
+        },
+        {
+          "number": 43,
+          "title": "Prepare a handoff",
+          "part": "Review",
+          "href": "html/node.html#task-43",
+          "page": 47,
+          "excerpts": []
+        },
+        {
+          "number": 44,
+          "title": "Implement an ordered batch",
+          "part": "Field exercise",
+          "href": "html/node.html#task-44",
+          "page": 48,
+          "excerpts": [
+            {
+              "title": "examples/node/batch.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/batch.ts#L25-L36",
+              "sha256": "0c89a5f73c530959afa27056186bb04dfadd46667b187ca232d35a20d1bd2a7f"
+            }
+          ]
+        },
+        {
+          "number": 45,
+          "title": "Observe the reader",
+          "part": "Worked answer",
+          "href": "html/node.html#task-45",
+          "page": 49,
+          "excerpts": [
+            {
+              "title": "examples/node/batch.ts",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/batch.ts#L41-L50",
+              "sha256": "753d104176caa04f91829df4b033284e40c281e22f43fd6af89a0eaaf7d25bce"
             }
           ]
         }
@@ -359,46 +1447,54 @@
     },
     {
       "id": "python",
-      "identifier": "urn:uuid:7e501928-6dbe-534a-ba8e-94653b19d780",
+      "identifier": "urn:uuid:e427eb0f-2a96-5dba-8989-0a8215d0b3a6",
       "title": "Fjell for Python",
       "number": "04",
       "focus": "Python",
-      "subtitle": "Create, read, update and delete records",
-      "summary": "Read an amount with a key. Update it safely and reject a stale delete. The last two chapters cover optional reports and views.",
-      "pages": 11,
+      "subtitle": "Guide an agent through storage and reporting",
+      "summary": "Start in a clean environment. Test a stale edit, keep a history in DuckDB and decide what a reporting user may see.",
+      "pages": 50,
       "files": {
         "html": {
           "href": "html/python.html",
-          "bytes": 20895,
-          "sha256": "42ff05a0cad42abbb2db1e58d1be72bbbcfdedffbdba45a04b18ab4c87808235"
+          "bytes": 76914,
+          "sha256": "f2cff28f2540c208208b9286922075ab796db5b2efb0e786fcfdd028d2eafe52"
         },
         "pdf": {
           "href": "pdf/fjell-python.pdf",
-          "bytes": 825838,
-          "sha256": "3b116651b0c7a4a62f578b07f1cfdac58e7a0689072de0902799a1e5e9a8c76b"
+          "bytes": 949956,
+          "sha256": "e168a6b4d87baaac8a6e224015a4b0a03da7c33d041a595516df07edc6240348"
         },
         "epub": {
           "href": "epub/fjell-python.epub",
-          "bytes": 652109,
-          "sha256": "cc3594b61f9a5d8960487ae7b5bac2ce880e499310f89f17fd6e1322bede0498"
+          "bytes": 691076,
+          "sha256": "3bd4bdc92cedacdb5660797956a4234d24bb682f7af72fe63cb7254ce2b05dfd"
         },
         "jpg": {
           "href": "cover/python.jpg",
-          "bytes": 335983,
-          "sha256": "7ed8d88837fdec07f26668e5418dee69aff5d3b3e9cf70e3d2a842d0cc3815b1"
+          "bytes": 336712,
+          "sha256": "a2a2770b304b7e0826a0e68e93b55829d3ac96352a49c7ea694338467ae0941e"
         }
       },
       "chapters": [
         {
+          "number": 0,
+          "title": "What did Python actually run?",
+          "part": "Introduction",
+          "href": "html/python.html#introduction",
+          "page": 4,
+          "excerpts": []
+        },
+        {
           "number": 1,
           "title": "Read an entry",
-          "part": "Start",
+          "part": "First read",
           "href": "html/python.html#task-1",
-          "page": 3,
+          "page": 5,
           "excerpts": [
             {
               "title": "examples/python/first.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L32-L35",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L32-L35",
               "sha256": "0c5d05fb4cf039a9a96c4e84285eccb27c3733e8ef0bc845d54d1d8176b87422"
             }
           ]
@@ -408,16 +1504,16 @@
           "title": "Get a value by key",
           "part": "Reading",
           "href": "html/python.html#task-2",
-          "page": 4,
+          "page": 6,
           "excerpts": [
             {
               "title": "examples/python/first.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L11-L14",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L11-L14",
               "sha256": "97e21e0090d00796425bdc4bd6cc1f07d69f5bfa185792eef969838be74c7442"
             },
             {
               "title": "examples/python/first.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L19-L27",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L19-L27",
               "sha256": "f14a52cc0629ef3061dc3fb75f95738c380d5e5bb605ba36a8859caf8cea281f"
             }
           ]
@@ -427,21 +1523,21 @@
           "title": "List one account's entries",
           "part": "Creating",
           "href": "html/python.html#task-3",
-          "page": 5,
+          "page": 7,
           "excerpts": [
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L10-L12",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L10-L12",
               "sha256": "c7d4b91589460754db6ace510a5862a7d40db084823cf2529ea21bd7b049f185"
             },
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L16-L20",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L16-L20",
               "sha256": "6156a21524b27cd8dce07e9f1d3bf9960a30008d0245af47bcaad6abe45d9235"
             },
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L24-L25",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L24-L25",
               "sha256": "7f934c389ab08ca99af9e501fccbea97f595f5f11c1a5b8d1375730bc4eeaf5e"
             }
           ]
@@ -451,16 +1547,16 @@
           "title": "Change the amount",
           "part": "Editing",
           "href": "html/python.html#task-4",
-          "page": 6,
+          "page": 8,
           "excerpts": [
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L29-L34",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L29-L34",
               "sha256": "20b2b0f0cfa07b23083ba80ea10ccd124c53db751f9b76789dd8583c263e3583"
             },
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L38-L43",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L38-L43",
               "sha256": "a4723ec91b950a3209734d0fd71f54187d1fcd0cc2b2b779d9e8295d9d5db270"
             }
           ]
@@ -470,11 +1566,11 @@
           "title": "Reject a stale change",
           "part": "Conflicts",
           "href": "html/python.html#task-5",
-          "page": 7,
+          "page": 9,
           "excerpts": [
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L47-L53",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L47-L53",
               "sha256": "a549ac709f75c3353ab335e7e56e3d5018421e4378b4ee73ef3123f6766416af"
             }
           ]
@@ -484,11 +1580,11 @@
           "title": "Remove the expected version",
           "part": "Deletion",
           "href": "html/python.html#task-6",
-          "page": 8,
+          "page": 10,
           "excerpts": [
             {
               "title": "examples/python/edit.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L60-L67",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L60-L67",
               "sha256": "11b0063761bc2600d63181e6a759c5a6572d75d16ad01736aa1640de4512673a"
             }
           ]
@@ -498,16 +1594,16 @@
           "title": "Save two versions in DuckDB",
           "part": "Reports",
           "href": "html/python.html#task-7",
-          "page": 9,
+          "page": 11,
           "excerpts": [
             {
               "title": "examples/python/history.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/history.py#L37-L41",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/history.py#L37-L41",
               "sha256": "c1c769ff4fa0f1b5406cb4ae936fb5904f3dde48e17435a6a4b9104819640b80"
             },
             {
               "title": "examples/python/history.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/history.py#L45-L48",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/history.py#L45-L48",
               "sha256": "48383d79d87db5dd477c3806460f5e888b01c5d5009b5904c87e4e225aa31855"
             }
           ]
@@ -517,59 +1613,489 @@
           "title": "Limit the fields you share",
           "part": "Output",
           "href": "html/python.html#task-8",
-          "page": 10,
+          "page": 12,
           "excerpts": [
             {
               "title": "examples/python/history.py",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/history.py#L25-L26",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/history.py#L25-L26",
               "sha256": "2d697e34668b9aed0c467f10a74d15a714213cdd01961c1fb32efef890fc6bd7"
             }
           ]
+        },
+        {
+          "number": 9,
+          "title": "Identify the interpreter",
+          "part": "Reproducibility",
+          "href": "html/python.html#task-9",
+          "page": 13,
+          "excerpts": []
+        },
+        {
+          "number": 10,
+          "title": "Read metadata without importing",
+          "part": "Reproducibility",
+          "href": "html/python.html#task-10",
+          "page": 14,
+          "excerpts": []
+        },
+        {
+          "number": 11,
+          "title": "Follow the Git revision",
+          "part": "Reproducibility",
+          "href": "html/python.html#task-11",
+          "page": 15,
+          "excerpts": []
+        },
+        {
+          "number": 12,
+          "title": "Start with one contract",
+          "part": "Reproducibility",
+          "href": "html/python.html#task-12",
+          "page": 16,
+          "excerpts": []
+        },
+        {
+          "number": 13,
+          "title": "Keep an immutable snapshot",
+          "part": "Reproducibility",
+          "href": "html/python.html#task-13",
+          "page": 17,
+          "excerpts": []
+        },
+        {
+          "number": 14,
+          "title": "Draw a line around JSON",
+          "part": "Input",
+          "href": "html/python.html#task-14",
+          "page": 18,
+          "excerpts": []
+        },
+        {
+          "number": 15,
+          "title": "Check Boolean values explicitly",
+          "part": "Input",
+          "href": "html/python.html#task-15",
+          "page": 19,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L101-L108",
+              "sha256": "ead8d672d2b62e8ad9ebea61c56727ab8bba37e8d6ebf7b1629a19fef88bc2e4"
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "title": "Model more than one parent",
+          "part": "Input",
+          "href": "html/python.html#task-16",
+          "page": 20,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L38-L44",
+              "sha256": "340f4132dad713ec3843c3e58c1c40cf502350afe535b1172930c28a02ab5461"
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "title": "Check both identity and absence",
+          "part": "Input",
+          "href": "html/python.html#task-17",
+          "page": 21,
+          "excerpts": []
+        },
+        {
+          "number": 18,
+          "title": "Guard the change you intend",
+          "part": "Policy",
+          "href": "html/python.html#task-18",
+          "page": 22,
+          "excerpts": [
+            {
+              "title": "examples/python/policy.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L28-L40",
+              "sha256": "fb269d7ac8646855e45441a2f96b7b5b562782cd8ea3523d3da827a71bda84f9"
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "title": "Separate read and write policy",
+          "part": "Policy",
+          "href": "html/python.html#task-19",
+          "page": 23,
+          "excerpts": []
+        },
+        {
+          "number": 20,
+          "title": "Observe attempted writes",
+          "part": "Policy",
+          "href": "html/python.html#task-20",
+          "page": 24,
+          "excerpts": []
+        },
+        {
+          "number": 21,
+          "title": "Patch a narrow field set",
+          "part": "Policy",
+          "href": "html/python.html#task-21",
+          "page": 25,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L78-L88",
+              "sha256": "4de51352384d3deb0995377878b5c5680df1a2ba02170a77bbfe675551bcd536"
+            }
+          ]
+        },
+        {
+          "number": 22,
+          "title": "Preserve a winning edit",
+          "part": "Policy",
+          "href": "html/python.html#task-22",
+          "page": 26,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L112-L120",
+              "sha256": "7000fc9cdc6777eb424bdfb7299ffb9293dc2c42f665a0e75b7acadbb3317ac8"
+            }
+          ]
+        },
+        {
+          "number": 23,
+          "title": "Bring two writers together",
+          "part": "Concurrency",
+          "href": "html/python.html#task-23",
+          "page": 27,
+          "excerpts": [
+            {
+              "title": "examples/python/policy.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L86-L98",
+              "sha256": "9ee1f8a72e0b3b143f3dff083403713f7127006816c2306ddd14d17ca76d3d78"
+            }
+          ]
+        },
+        {
+          "number": 24,
+          "title": "Test the winner, whoever it is",
+          "part": "Concurrency",
+          "href": "html/python.html#task-24",
+          "page": 28,
+          "excerpts": [
+            {
+              "title": "examples/python/policy.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L101-L106",
+              "sha256": "7bbba59c54a83a6702308b95b5399e6a2a770de6ece5499dd8a12a9e0cf917a1"
+            }
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Transfer an immutable record",
+          "part": "Concurrency",
+          "href": "html/python.html#task-25",
+          "page": 29,
+          "excerpts": [
+            {
+              "title": "examples/python/policy.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L114-L125",
+              "sha256": "d276a94ec90b296fea9eea07cc4bad108cedb7b45f99db874c3df0db9ac3172a"
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Know when equality runs out",
+          "part": "Concurrency",
+          "href": "html/python.html#task-26",
+          "page": 30,
+          "excerpts": []
+        },
+        {
+          "number": 27,
+          "title": "Read a roster in pages",
+          "part": "Querying",
+          "href": "html/python.html#task-27",
+          "page": 31,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L47-L52",
+              "sha256": "edde34ee2531f35f784362a87484b9c28fc56cd0d3d764ae2a935cd4f4843a41"
+            }
+          ]
+        },
+        {
+          "number": 28,
+          "title": "Follow one reference",
+          "part": "Querying",
+          "href": "html/python.html#task-28",
+          "page": 32,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L71-L73",
+              "sha256": "338d92827c951fad2f4dbe3cd92ecc2435d336f83023b4f647a3cc9879ce4ef1"
+            }
+          ]
+        },
+        {
+          "number": 29,
+          "title": "Count the work behind a list",
+          "part": "Querying",
+          "href": "html/python.html#task-29",
+          "page": 33,
+          "excerpts": []
+        },
+        {
+          "number": 30,
+          "title": "Build a public card",
+          "part": "Querying",
+          "href": "html/python.html#task-30",
+          "page": 34,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L62-L67",
+              "sha256": "302fbf2804a146790d1034dd4f963149d4f9bb46f4056a9721b09bf0ef9a0b8f"
+            }
+          ]
+        },
+        {
+          "number": 31,
+          "title": "Choose the point in time",
+          "part": "Reporting",
+          "href": "html/python.html#task-31",
+          "page": 35,
+          "excerpts": []
+        },
+        {
+          "number": 32,
+          "title": "Close an edition in DuckDB",
+          "part": "Reporting",
+          "href": "html/python.html#task-32",
+          "page": 36,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L125-L132",
+              "sha256": "6fd129dde84741131cc01f8fa721e68d86a9b5072a74b40a72e482311d5369b9"
+            }
+          ]
+        },
+        {
+          "number": 33,
+          "title": "Refuse a reused capture name",
+          "part": "Reporting",
+          "href": "html/python.html#task-33",
+          "page": 37,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L135-L141",
+              "sha256": "0f0763f77626bd59d684cfb3fe30f604b852111d86105b8d7890785eab01d89c"
+            }
+          ]
+        },
+        {
+          "number": 34,
+          "title": "Check the business answer",
+          "part": "Reporting",
+          "href": "html/python.html#task-34",
+          "page": 38,
+          "excerpts": [
+            {
+              "title": "examples/python/office.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L151-L157",
+              "sha256": "15ca4b2221a74b7a5add5c6079aa8042133f37433e5fc9bcdb72c40770cf89ec"
+            }
+          ]
+        },
+        {
+          "number": 35,
+          "title": "Map a key into a join",
+          "part": "Relational mapping",
+          "href": "html/python.html#task-35",
+          "page": 39,
+          "excerpts": [
+            {
+              "title": "examples/python/crossing.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/crossing.py#L29-L41",
+              "sha256": "7ca393841031feb269189e6560d44f5deffbbcbccd129e9df7720e1f7e8c9c33"
+            }
+          ]
+        },
+        {
+          "number": 36,
+          "title": "Reconstruct the parents",
+          "part": "Relational mapping",
+          "href": "html/python.html#task-36",
+          "page": 40,
+          "excerpts": [
+            {
+              "title": "examples/python/crossing.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/crossing.py#L74-L77",
+              "sha256": "3f120f353df4d1e57177b9d7a8cefc93210b3707eaa23f3fb0ca2b7e1b3fee4b"
+            }
+          ]
+        },
+        {
+          "number": 37,
+          "title": "Pack a portable document",
+          "part": "Relational mapping",
+          "href": "html/python.html#task-37",
+          "page": 41,
+          "excerpts": [
+            {
+              "title": "examples/python/quick.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/quick.py#L18-L26",
+              "sha256": "321b03a1d0fc6016b447b6bf0f5eb75ae800fb1b83f27f318ea5fae580808d6e"
+            }
+          ]
+        },
+        {
+          "number": 38,
+          "title": "Refuse a misplaced document",
+          "part": "Relational mapping",
+          "href": "html/python.html#task-38",
+          "page": 42,
+          "excerpts": [
+            {
+              "title": "examples/python/quick.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/quick.py#L43-L48",
+              "sha256": "6db1cd9c5493f90cdeb5210e5918fde3ce078a276db037416d36c3057e2d5003"
+            }
+          ]
+        },
+        {
+          "number": 39,
+          "title": "Treat units as part of the data",
+          "part": "Relational mapping",
+          "href": "html/python.html#task-39",
+          "page": 43,
+          "excerpts": [
+            {
+              "title": "examples/python/quick.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/quick.py#L33-L39",
+              "sha256": "25146e4b5b94b3ae250ad6d6f29d890d02904eb720c2f31b9d8673de6895db50"
+            }
+          ]
+        },
+        {
+          "number": 40,
+          "title": "Choose a session boundary",
+          "part": "Application",
+          "href": "html/python.html#task-40",
+          "page": 44,
+          "excerpts": []
+        },
+        {
+          "number": 41,
+          "title": "Inspect a Streamlit panel",
+          "part": "Application",
+          "href": "html/python.html#task-41",
+          "page": 45,
+          "excerpts": []
+        },
+        {
+          "number": 42,
+          "title": "Make a batch response",
+          "part": "Application",
+          "href": "html/python.html#task-42",
+          "page": 46,
+          "excerpts": [
+            {
+              "title": "examples/python/batch.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/batch.py#L30-L39",
+              "sha256": "a7b5bb448a33b0366ae8e5f51e7d0ae77d73110aeb511269bbabb963fbd21133"
+            }
+          ]
+        },
+        {
+          "number": 43,
+          "title": "Test what never ran",
+          "part": "Application",
+          "href": "html/python.html#task-43",
+          "page": 47,
+          "excerpts": [
+            {
+              "title": "examples/python/batch.py",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/batch.py#L83-L85",
+              "sha256": "f8a1551aece09155122262d4fa7e96726dc91dc6332987f644bdbe0f8d79314c"
+            }
+          ]
+        },
+        {
+          "number": 44,
+          "title": "Review a report change",
+          "part": "Field exercise",
+          "href": "html/python.html#task-44",
+          "page": 48,
+          "excerpts": []
+        },
+        {
+          "number": 45,
+          "title": "Name the historical source",
+          "part": "Worked answer",
+          "href": "html/python.html#task-45",
+          "page": 49,
+          "excerpts": []
         }
       ]
     },
     {
       "id": "rust",
-      "identifier": "urn:uuid:e9de6b07-c6c2-5b37-98e2-c5e5c34aa809",
+      "identifier": "urn:uuid:7ed8ea1b-80f2-5131-9766-b902ead784bf",
       "title": "Fjell for Rust",
       "number": "05",
       "focus": "Rust",
-      "subtitle": "Read and edit records in memory and SQLite",
-      "summary": "Handle a missing entry, reject an outdated write and run the same changes in a SQLite transaction. Check which records survive rollback.",
-      "pages": 10,
+      "subtitle": "Agent-assisted design from keys to transactions",
+      "summary": "Read the types before asking an agent to write code. Follow a conflict through memory, SQLite, a transaction and an API.",
+      "pages": 50,
       "files": {
         "html": {
           "href": "html/rust.html",
-          "bytes": 19797,
-          "sha256": "a5b57b25311c53ed1e8ef2300b3b6c5523473e209884b4ddb7e8ea7fbbe18755"
+          "bytes": 77841,
+          "sha256": "02ca31de3d348c8becce4c8bdf23a05e1d6b77dbc2055f8c7274fcd2599e9a60"
         },
         "pdf": {
           "href": "pdf/fjell-rust.pdf",
-          "bytes": 413974,
-          "sha256": "b2b42ab786d4d2c8580d3cef519ce3ba7d31d68d8f163f79c6e14b810faab968"
+          "bytes": 543169,
+          "sha256": "7d76335127c15247369261e8557999a434c99b9ba29684ff6eb2d8aea2433cab"
         },
         "epub": {
           "href": "epub/fjell-rust.epub",
-          "bytes": 575558,
-          "sha256": "aa4b7cb10259d053adaf6a6eb99371eb4814a8586792c39e532ba4adac0fd83d"
+          "bytes": 615049,
+          "sha256": "2cfc131e58495f3cc4c7a38e637819bbc242939c6639097883b51c102c476abc"
         },
         "jpg": {
           "href": "cover/rust.jpg",
-          "bytes": 298907,
-          "sha256": "bcac310daa53191f94ef6cfeab089f5b91559c9d8e7d4bc697f6ca36430fc4ff"
+          "bytes": 299463,
+          "sha256": "d1823fe63d42fab6beaca3e79fbdbf1917e7ef42997bcd2d349108d0111a1493"
         }
       },
       "chapters": [
         {
+          "number": 0,
+          "title": "Let the types guide the work",
+          "part": "Introduction",
+          "href": "html/rust.html#introduction",
+          "page": 4,
+          "excerpts": []
+        },
+        {
           "number": 1,
           "title": "Read an entry",
-          "part": "Start",
+          "part": "First read",
           "href": "html/rust.html#task-1",
-          "page": 3,
+          "page": 5,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/first.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L30-L32",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/first.rs#L30-L32",
               "sha256": "bdd2f8a3bf7b67df3c175820a4bd0a9e2634f74b8211c3ccb7c0fb68ea75ed1b"
             }
           ]
@@ -579,16 +2105,16 @@
           "title": "Build the key",
           "part": "Types",
           "href": "html/rust.html#task-2",
-          "page": 4,
+          "page": 6,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/first.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L6-L8",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/first.rs#L6-L8",
               "sha256": "ecc3f45e2c5ba281e6440fa256e471f912bcf4ed693ea1a2490db5881653f328"
             },
             {
               "title": "examples/rust/src/bin/first.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L23-L26",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/first.rs#L23-L26",
               "sha256": "2cc7ac8270e75e11855ba121c3394cb9296799eaa3e2e6ab7b95ed49d0a80829"
             }
           ]
@@ -598,11 +2124,11 @@
           "title": "Handle a missing record",
           "part": "Reading",
           "href": "html/rust.html#task-3",
-          "page": 5,
+          "page": 7,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/first.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L12-L18",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/first.rs#L12-L18",
               "sha256": "7d161afc24970b4b5cfa23c29c3d57c84ce6436afc648f88f13c2d7c9496c236"
             }
           ]
@@ -612,16 +2138,16 @@
           "title": "Try a duplicate create",
           "part": "Writes",
           "href": "html/rust.html#task-4",
-          "page": 6,
+          "page": 8,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L16-L21",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L16-L21",
               "sha256": "f480b3859b938cc50f60f4ee125863a05da6d0df4b35534a2b9870c561998f44"
             },
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L25-L29",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L25-L29",
               "sha256": "b290a3cf239caabb0181111da65c11e474b13f9c8339719177082744d3e4c329"
             }
           ]
@@ -631,16 +2157,16 @@
           "title": "Replace and remove",
           "part": "Conflicts",
           "href": "html/rust.html#task-5",
-          "page": 7,
+          "page": 9,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L33-L38",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L33-L38",
               "sha256": "091064ea27ae0fd0411cc2198defd1e6e77ba9329cbdf8adcbecea1e79899609"
             },
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L42-L45",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L42-L45",
               "sha256": "09bfcc02f8c3a3487fd2093307a8ed6bf10338f0869cba8aa8797ccbc673bdd6"
             }
           ]
@@ -650,16 +2176,16 @@
           "title": "Reuse the write checks",
           "part": "SQLite",
           "href": "html/rust.html#task-6",
-          "page": 8,
+          "page": 10,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L56-L58",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L56-L58",
               "sha256": "621632d5c740f999b3f0115647170ef583c2c741d8ed9c37aa087e721fb5e4b2"
             },
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L62-L67",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L62-L67",
               "sha256": "8f92b5fe11eabfb29ccd411cafe9cb48b467aadc3f882feed712ccc34adbd91e"
             }
           ]
@@ -669,17 +2195,392 @@
           "title": "Roll back or commit",
           "part": "Transactions",
           "href": "html/rust.html#task-7",
-          "page": 9,
+          "page": 11,
           "excerpts": [
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L71-L78",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L71-L78",
               "sha256": "15149d8c7343cbda58ffe68634c251fa70d376f91348b46d93eadcc8fa86b66e"
             },
             {
               "title": "examples/rust/src/bin/edits.rs",
-              "url": "https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L82-L86",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/edits.rs#L82-L86",
               "sha256": "401f59cb79e7efe71ffd49ddb5eeb462d23566f9a2478f4c6679b76730cab1ba"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Find the exact crate",
+          "part": "Orientation",
+          "href": "html/rust.html#task-8",
+          "page": 12,
+          "excerpts": []
+        },
+        {
+          "number": 9,
+          "title": "Check the feature graph",
+          "part": "Orientation",
+          "href": "html/rust.html#task-9",
+          "page": 13,
+          "excerpts": []
+        },
+        {
+          "number": 10,
+          "title": "Give ChatGPT a bounded task",
+          "part": "Orientation",
+          "href": "html/rust.html#task-10",
+          "page": 14,
+          "excerpts": []
+        },
+        {
+          "number": 11,
+          "title": "Separate the two borrows",
+          "part": "Ownership",
+          "href": "html/rust.html#task-11",
+          "page": 15,
+          "excerpts": []
+        },
+        {
+          "number": 12,
+          "title": "Choose a trait by evidence",
+          "part": "Ownership",
+          "href": "html/rust.html#task-12",
+          "page": 16,
+          "excerpts": []
+        },
+        {
+          "number": 13,
+          "title": "Preserve the three outcomes",
+          "part": "Decoding",
+          "href": "html/rust.html#task-13",
+          "page": 17,
+          "excerpts": []
+        },
+        {
+          "number": 14,
+          "title": "Define the wire limit",
+          "part": "Decoding",
+          "href": "html/rust.html#task-14",
+          "page": 18,
+          "excerpts": []
+        },
+        {
+          "number": 15,
+          "title": "Keep the grant separate",
+          "part": "Authorization",
+          "href": "html/rust.html#task-15",
+          "page": 19,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/batch.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/batch.rs#L23-L39",
+              "sha256": "4ae61185eac958c20ac9b89751220227e4bb6c3c5d70e902cc18a43341c0a15e"
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "title": "Record attempted reads",
+          "part": "Authorization",
+          "href": "html/rust.html#task-16",
+          "page": 20,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/batch.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/batch.rs#L65-L71",
+              "sha256": "10ff9e328c4d21a4d4e4d7138c5598c017aaaf464fd8e35002d583b3d166a1a9"
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "title": "Exercise a failure path",
+          "part": "Authorization",
+          "href": "html/rust.html#task-17",
+          "page": 21,
+          "excerpts": []
+        },
+        {
+          "number": 18,
+          "title": "Use two levels of containment",
+          "part": "Modeling",
+          "href": "html/rust.html#task-18",
+          "page": 22,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/guarded.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/guarded.rs#L11-L11",
+              "sha256": "1b964af57f74c15021ca0cfb18f8de027cf190f4748fd811321a8021eab9ea30"
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "title": "Separate identity from history",
+          "part": "Modeling",
+          "href": "html/rust.html#task-19",
+          "page": 23,
+          "excerpts": []
+        },
+        {
+          "number": 20,
+          "title": "Validate before storing",
+          "part": "Modeling",
+          "href": "html/rust.html#task-20",
+          "page": 24,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/guarded.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/guarded.rs#L17-L21",
+              "sha256": "2613a13e49155e7034a8325b262e6c5918c6e84df9fc54408c23c26bd95b017d"
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "title": "Test both sides of the change",
+          "part": "Modeling",
+          "href": "html/rust.html#task-21",
+          "page": 25,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/guarded.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/guarded.rs#L44-L51",
+              "sha256": "638d669c54edcca0bfc2230f7fbba1873d449238a362a7e051f8e6e34ab5126c"
+            }
+          ]
+        },
+        {
+          "number": 22,
+          "title": "Keep each list within a season",
+          "part": "Modeling",
+          "href": "html/rust.html#task-22",
+          "page": 26,
+          "excerpts": []
+        },
+        {
+          "number": 23,
+          "title": "Make two valid proposals",
+          "part": "Concurrency",
+          "href": "html/rust.html#task-23",
+          "page": 27,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/guarded.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/guarded.rs#L61-L69",
+              "sha256": "ed3a09f332f7b4eb8c79eecd981faa786e143a8dab167a387aaf46602379a688"
+            }
+          ]
+        },
+        {
+          "number": 24,
+          "title": "See the SQL condition",
+          "part": "Concurrency",
+          "href": "html/rust.html#task-24",
+          "page": 28,
+          "excerpts": []
+        },
+        {
+          "number": 25,
+          "title": "Coordinate two connections",
+          "part": "Concurrency",
+          "href": "html/rust.html#task-25",
+          "page": 29,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/guarded.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/guarded.rs#L176-L181",
+              "sha256": "3af271a994fe3470106d8e6b27e6e2cb222de6c41250997d50a276982133c3f6"
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Reopen after both writers",
+          "part": "Concurrency",
+          "href": "html/rust.html#task-26",
+          "page": 30,
+          "excerpts": []
+        },
+        {
+          "number": 27,
+          "title": "Define a verified copy",
+          "part": "Transfer",
+          "href": "html/rust.html#task-27",
+          "page": 31,
+          "excerpts": []
+        },
+        {
+          "number": 28,
+          "title": "Make a moving source repeatable",
+          "part": "Transfer",
+          "href": "html/rust.html#task-28",
+          "page": 32,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/transfer.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/transfer.rs#L10-L25",
+              "sha256": "647570b69d7e25b29570f0cf13c0886fd6803130eb059def7bc90d0e5d5aa39f"
+            }
+          ]
+        },
+        {
+          "number": 29,
+          "title": "Inspect a failed destination",
+          "part": "Transfer",
+          "href": "html/rust.html#task-29",
+          "page": 33,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/transfer.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/transfer.rs#L48-L55",
+              "sha256": "a26238461eab71c84b2484085a54a1f04dab8bc4ebecf329e7623804a616e968"
+            }
+          ]
+        },
+        {
+          "number": 30,
+          "title": "Distinguish retries from edits",
+          "part": "Transfer",
+          "href": "html/rust.html#task-30",
+          "page": 34,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/transfer.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/transfer.rs#L63-L70",
+              "sha256": "7724ec6c74fe57ac47015ea652a8c2514ccaac19a4504ea90d212624b81bc14e"
+            }
+          ]
+        },
+        {
+          "number": 31,
+          "title": "Plan a collection cutover",
+          "part": "Transfer",
+          "href": "html/rust.html#task-31",
+          "page": 35,
+          "excerpts": []
+        },
+        {
+          "number": 32,
+          "title": "Adapt to another medium",
+          "part": "Transfer",
+          "href": "html/rust.html#task-32",
+          "page": 36,
+          "excerpts": []
+        },
+        {
+          "number": 33,
+          "title": "Choose the right representation",
+          "part": "PostgreSQL",
+          "href": "html/rust.html#task-33",
+          "page": 37,
+          "excerpts": []
+        },
+        {
+          "number": 34,
+          "title": "Borrow the transaction",
+          "part": "PostgreSQL",
+          "href": "html/rust.html#task-34",
+          "page": 38,
+          "excerpts": []
+        },
+        {
+          "number": 35,
+          "title": "Run a real application",
+          "part": "Service",
+          "href": "html/rust.html#task-35",
+          "page": 39,
+          "excerpts": []
+        },
+        {
+          "number": 36,
+          "title": "Trace a REST read",
+          "part": "Service",
+          "href": "html/rust.html#task-36",
+          "page": 40,
+          "excerpts": []
+        },
+        {
+          "number": 37,
+          "title": "Read the GraphQL projection",
+          "part": "Service",
+          "href": "html/rust.html#task-37",
+          "page": 41,
+          "excerpts": []
+        },
+        {
+          "number": 38,
+          "title": "Make two editors disagree",
+          "part": "Service",
+          "href": "html/rust.html#task-38",
+          "page": 42,
+          "excerpts": []
+        },
+        {
+          "number": 39,
+          "title": "Bound the cost of traversal",
+          "part": "Service",
+          "href": "html/rust.html#task-39",
+          "page": 43,
+          "excerpts": []
+        },
+        {
+          "number": 40,
+          "title": "Respect the blocking boundary",
+          "part": "Runtime",
+          "href": "html/rust.html#task-40",
+          "page": 44,
+          "excerpts": []
+        },
+        {
+          "number": 41,
+          "title": "Name the compilation target",
+          "part": "Runtime",
+          "href": "html/rust.html#task-41",
+          "page": 45,
+          "excerpts": []
+        },
+        {
+          "number": 42,
+          "title": "Compare three implementations",
+          "part": "Review",
+          "href": "html/rust.html#task-42",
+          "page": 46,
+          "excerpts": []
+        },
+        {
+          "number": 43,
+          "title": "Ask for a reproducible handoff",
+          "part": "Review",
+          "href": "html/rust.html#task-43",
+          "page": 47,
+          "excerpts": []
+        },
+        {
+          "number": 44,
+          "title": "Stop at the first failed read",
+          "part": "Exercise",
+          "href": "html/rust.html#task-44",
+          "page": 48,
+          "excerpts": []
+        },
+        {
+          "number": 45,
+          "title": "Check the error and the trace",
+          "part": "Worked answer",
+          "href": "html/rust.html#task-45",
+          "page": 49,
+          "excerpts": [
+            {
+              "title": "examples/rust/src/bin/batch.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/batch.rs#L157-L166",
+              "sha256": "7e7e7f788a124baca78e74b397941c1bfc90292d2a927996eb96118d4fe6c3a6"
+            },
+            {
+              "title": "examples/rust/src/bin/batch.rs",
+              "url": "https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/batch.rs#L170-L177",
+              "sha256": "cb3996e0dd327f922231df2cdabdb002a61d4bfb72205aebc27dc3fb6eefe5b0"
             }
           ]
         }

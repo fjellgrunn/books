@@ -24,7 +24,7 @@ def find(topic, include_text=False):
     for ident in route["chapters"]:
         key, number = ident.split("/")
         book = books[key]
-        index = int(number) - 1
+        index = int(number)
         if not 0 <= index < len(book["chapters"]):
             raise ValueError("No such chapter")
         chapter = copy.deepcopy(book["chapters"][index])

@@ -3,16 +3,17 @@
   "component": "books",
   "repository": "fjellgrunn/books",
   "language": "en",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "distribution": "source",
-  "question": "How do I look up one record in different stores and languages?",
-  "why": "Five short guides show one example with a full key, commands and expected results. Change the account and check that the amount changes.",
+  "question": "How do I give a coding agent enough context to integrate Fjell and independently check the result?",
+  "why": "Five 50-page books connect the Item model to runnable changes, exact guide versions, failure cases and reproducible handoffs.",
   "constraints": "Educational examples use synthetic fixtures. Check exact implementation guarantees and access rules before choosing a production backend.",
   "verify": [
-    "python3 scripts/lookup.py migration --include-text",
+    "python3 scripts/lookup.py agents --include-text",
+    "python3 scripts/brief.py rust-core --section api",
     "python3 scripts/check.py"
   ],
   "example": "examples/python/first.py",
   "playbook": "docs/playbooks.md",
-  "expected": "The migration steps show how to save a document in a table and read it back with its full key. The examples return 1250, 900 and missing."
+  "expected": "The agent reading path distinguishes local and chat workflows. The guide lists Reader and Store at the pinned revision. Every edition matches its source and catalog."
 }

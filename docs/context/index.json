@@ -1,0 +1,243 @@
+{
+  "format": "fjell.book-context/1",
+  "components": {
+    "lib-fs": {
+      "language": "typescript",
+      "package": "@fjell/lib-fs",
+      "version": "5.0.1",
+      "revision": "0a0c2c0aad95726b12854fa537a1c7c0599caab7",
+      "files": {
+        "AGENTS.md": "a6ae80a4d8485569a4f17480ab7d7bee7fbda74b0e6e7a65250954f43212f781",
+        "FJELL_AGENT.json": "cd00c59f1a6a4f6a4c8bd97a60d542dd0533765c4a3d1b4a367e98d2c197113a",
+        "agent/SKILL.md": "350e8651b86c59f7d0ce144de0ac88a41bb781bdf6a792b485e06a507f2eec82",
+        "agent/api.md": "73b114e4a7aa9524ecc139e963fba972ac24f9157bd9efa03645832643965676",
+        "agent/use.md": "3feaa5e396087b2357e96ec34d89ce835e6daf5ea017733e63f123f012d820e9",
+        "agent/verify.md": "8fe585e653a0b3e33071830750a1f06da84c30f0605d4c4d1b011718af6a0383"
+      }
+    },
+    "schema": {
+      "language": "typescript",
+      "package": "@fjell/schema",
+      "version": "0.1.0",
+      "revision": "b73c7a57dffb9bb2b226257810a33ebb00d64fea",
+      "files": {
+        "AGENTS.md": "2b19f3af846b41e280f9016153f57b74860f1d910c9bd2bf3c13c2dbde054424",
+        "FJELL_AGENT.json": "5d2aa45b72f94cf2b3e86835e2db49195aebde8a757501c4ffc558c71f6a6f04",
+        "agent/SKILL.md": "0eca83e78f87f4773d5eb3d65e7e5f188661c738046ffab8438d596f8ef2be56",
+        "agent/api.md": "e641b015a2058918d356745db553b843e151008c71bb2004ca54910af7bb7b12",
+        "agent/use.md": "9bc6a8f1ef511934a7b575fc688ebab6114edec5bbb2c5ae0327d3daec01b13e",
+        "agent/verify.md": "dbb5e66fc6f1040533558a470bec6806da55197977f5732884acb8d9afa307f4"
+      }
+    },
+    "store-codec": {
+      "language": "typescript",
+      "package": "@fjell/store-codec",
+      "version": "0.1.0",
+      "revision": "f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168",
+      "files": {
+        "AGENTS.md": "526bf56fcb154f9c13d1e7d2e46b8fc4e4c2e65d7713a0836c8403742fe29648",
+        "FJELL_AGENT.json": "74090635a6714d38ae408b01e8d55bf6aac910c334f592f3ff6b8235986e233b",
+        "agent/SKILL.md": "b29f26d32098ab6de1028b74301e4c187ffbd8772e0b085c0067ebf58a45660c",
+        "agent/api.md": "0600b33267f9ae3d152e30b51a0960ae3fc8b26638aab879d7994a2edf02d392",
+        "agent/use.md": "d64e3a98fab96af156d12668cae92d071ff12ffba68cdda7a31be8fc1127e427",
+        "agent/verify.md": "bc4fbd9106bf30c7aa6d79e13b3ee8e2a03be60b3e1d31501e3ba8e88b2d5ccc"
+      }
+    },
+    "types": {
+      "language": "typescript",
+      "package": "@fjell/types",
+      "version": "5.0.0",
+      "revision": "33d0bcf046746e91f8fee864c3bb07fd0815b86b",
+      "files": {
+        "AGENTS.md": "69dac66d390e614586818d8a490564df266fe82a578afba4354a7471efc3da81",
+        "FJELL_AGENT.json": "f2d495940e0b59cf8444e7519e8f39166409689224e94cb891876e5bc73b2e43",
+        "agent/SKILL.md": "a9757f9a74e5ec37bda9fc34513982159422fc1ba26be35f8c9d91223cecc791",
+        "agent/api.md": "f2ae7c2db83a219db033e49b9260e629cc1404dbf970520269171dfb70b9572a",
+        "agent/use.md": "ad9bfcce1b3f426d0533d36224574500a959a76ba84c5f14c49d09d865a4fdd0",
+        "agent/verify.md": "a4dfe47e3e91c229509cf3f54a3ec136a095ac9c1650a8bc05b19d265baf8063"
+      }
+    },
+    "validation": {
+      "language": "typescript",
+      "package": "@fjell/validation",
+      "version": "5.0.2",
+      "revision": "a6d3e15d36719fb4db6f99672be3842fd85e641e",
+      "files": {
+        "AGENTS.md": "751d75d00120b9f9ce7d3063d307edf9c61db18390e10768965785170de575b2",
+        "FJELL_AGENT.json": "27b5931f50632d4999cbcf10007f828edc87f138fcadd78a443390d35476718c",
+        "agent/SKILL.md": "872a894255d52baf6fd7a17007b0f704d1acf0acb598ac45b90d3e4374e30249",
+        "agent/api.md": "99c0ff87141724e96eb0e1295fc5317635a3cd5894f4813ef92a61725f94822e",
+        "agent/use.md": "03d10de269b33bf19b4b3eb72dae57c7040f437f0c07c1b7869d2f5868fb8a7c",
+        "agent/verify.md": "5a4195b2de1baf1c9310405e04c40443ec0f3c891118c193f6ffad18bbcd6403"
+      }
+    },
+    "python-core": {
+      "language": "python",
+      "package": "fjell-core",
+      "version": "0.1.0a1",
+      "revision": "a52f559c3d45a30109ca53cae544a382e5309e34",
+      "files": {
+        "AGENTS.md": "25c845fac7254e9ea8adb28bfa0517f2fd36e9cb7b518d8eee2f7cc15e578aeb",
+        "FJELL_AGENT.json": "4c1bff4a9b503764095d28f2d52c8fc26fcf41cd80b26567f16607b81a7a960a",
+        "agent/SKILL.md": "453153f9f76317861788089a82561729fb3a7ae251f24499839591faa5e288d4",
+        "agent/api.md": "6bd1cb6bd3924cae9db0866345e283125b147b53bc9c5fc276f42e306171d689",
+        "agent/use.md": "3acd47d1fcd638c67b71f26019e13eed728b86d9e64ebe3b14c48d699c6ed3dc",
+        "agent/verify.md": "cc200808a1643d187b0aa9e6da018790ab98bae2f5580d5308bc876b8821e25c"
+      }
+    },
+    "python-types": {
+      "language": "python",
+      "package": "fjell-types",
+      "version": "0.1.0a1",
+      "revision": "deb16285d7f57ea5e4dc99bd98cae6e60ede4511",
+      "files": {
+        "AGENTS.md": "a71794222fa64c44a28e759518528e98e301212160813c0cb7d4df6ef4c78cca",
+        "FJELL_AGENT.json": "960f4e7f3e6b8c64745e48fca16452bd6215fc0940ead6d64fa9485119b9b424",
+        "agent/SKILL.md": "f7833be1a1386176bc32c0d25d6b60b47ee38f1319f51ac0f17e66587c6fc87b",
+        "agent/api.md": "bdda86abb470c9b1f38e79da66f2d6a10eb21df2b580aed55fc5354feba1bce0",
+        "agent/use.md": "acf6267020e61a7dd0de47018469c9b43f9e3e35fc6741c4c53b7a49990eb8c7",
+        "agent/verify.md": "bf66f0d138640dc03d6eebd59a8237ca93d6c70c366faba72d88d1b897c0e6af"
+      }
+    },
+    "python-lib": {
+      "language": "python",
+      "package": "fjell-lib",
+      "version": "0.1.0a1",
+      "revision": "de490f7139c5bb06c2ad94a1c955e20b31ee093d",
+      "files": {
+        "AGENTS.md": "4498cea5957bba1ec9b8e71e37d08bc450d9105f319500dedd7fe3310eb9d622",
+        "FJELL_AGENT.json": "7a04e314b871ddec2585c70c3acee2dd18067855b0ed4ff5b007f267d3fe0b93",
+        "agent/SKILL.md": "5214e6177f53f9c0487ce3e87f7f49c4db379221ec317700690762df9180e851",
+        "agent/api.md": "0b70af55ac3f4d2c5320c54d1bedccd38698f088f10a7faaab5011e0d336d301",
+        "agent/use.md": "9b2df65596c229c8b00f5e0f6af99a19bcf3d35ea500b4e5d4e9a517ac106039",
+        "agent/verify.md": "6157961c56c1253823ecabcd9c3478461cd48d5fa62af408fb6a63468905c2ef"
+      }
+    },
+    "python-schema": {
+      "language": "python",
+      "package": "fjell-schema",
+      "version": "0.1.0",
+      "revision": "753e07854c97d16976d61db24fa3259d154c6f74",
+      "files": {
+        "AGENTS.md": "0f3854712e5c9d94f52cbe25d862b4bd952828df4297c98e3ec0a0bb555a5f0f",
+        "FJELL_AGENT.json": "75c41d59ea1d48d3dd876c1620200c8df29572f12e3ff0fe7307628fc4cbc02d",
+        "agent/SKILL.md": "387c4fb82ebd065d2e1f819173bfa579e799fbf4a7646df560f59c3916568c6e",
+        "agent/api.md": "c3997b77748a7a239c20838d07e918bc9550d54b1e365cb6a283e8ecc983b9ed",
+        "agent/use.md": "14d8d033b635acdaf5a160db7d143922e395d7745a732fb602acad6dd8104c71",
+        "agent/verify.md": "35e5efb2eed47f57c3cb1ad9ff0daaffe4a9ddf15c078d6dd08d96e79e18de50"
+      }
+    },
+    "python-store-codec": {
+      "language": "python",
+      "package": "fjell-store-codec",
+      "version": "0.1.0",
+      "revision": "8a1b1aef788d1c1feeb5e18a62d392ee719eb62b",
+      "files": {
+        "AGENTS.md": "ce22a493fb27f86d145b726ef961e2c4e501d0e1c8883d7aa0c7ac71c96e3bb8",
+        "FJELL_AGENT.json": "2bb6d5ed0529289aadbaf2583a0c91255919d7157cec247e7e15e2ea51f71e97",
+        "agent/SKILL.md": "91f40196d622eca2815e4c8438fd282d11a2c264b4f35e4be84fdc427e153a53",
+        "agent/api.md": "a12a6a7a86efa5e7f4ac1ecf7d574b1360a3ed441548bc7addf5fada3722ef40",
+        "agent/use.md": "43b630506987c3a9aa8692a0103d9945dbb9c9a8f3cda27d388d4109e922ec33",
+        "agent/verify.md": "8f58cfafb602b940fa0bdc2ef5a771fade270dd05f7914c3b389a23616f8be36"
+      }
+    },
+    "python-lib-duckdb": {
+      "language": "python",
+      "package": "fjell-lib-duckdb",
+      "version": "0.1.0",
+      "revision": "d02c242f22c511d2dadc030a72c12581f633135a",
+      "files": {
+        "AGENTS.md": "d27fda0ba2449f5ad11eeff6a037d0d57b39d60f0b8e744b3880eaf9dcede963",
+        "FJELL_AGENT.json": "c5ad5b73d86046851135cedec1a38738d54200d996664890f2c96b9395368131",
+        "agent/SKILL.md": "37e94c7b7fd017622eb7455bd772c7add8e341a81d084fbcd69f6bae10250812",
+        "agent/api.md": "ed50798c15d0269368a38b7d1b76b57a26e3e1b13b19ded7b995ca153460a316",
+        "agent/use.md": "932c20c9f9aa3fc9abb077cac547734254dd8fabcb5f81142a031eeaa8717d61",
+        "agent/verify.md": "a7eaaa31f6e2fad4a99f0ff243c5e23b502f26bc1ad4214ccfe3f99d9900c6f3"
+      }
+    },
+    "rust-core": {
+      "language": "rust",
+      "package": "fjell-core",
+      "version": "0.1.0-alpha.1",
+      "revision": "a602d1ae9855724473ce6608e3fe611f3bc51943",
+      "files": {
+        "AGENTS.md": "f3fd22056f0bac92b98b02e9edfe43ac4d1d37cdb657e287afc521bd3d33f513",
+        "FJELL_AGENT.json": "93f0fcbdf39044fefd010663b5625974534fd79c680699f5ef3eb13a5c91d3bc",
+        "agent/SKILL.md": "cdd9c858d1bd04aaeddf368b7126fa490c52ac1172101c9d900718ba284ca487",
+        "agent/api.md": "582b24572ef136f99f6481f99184f8dff2f3d400e871f6abb0629392f1258789",
+        "agent/use.md": "4c624a8ffb7fa7f51e39f65b375644b650ce1f7f144aee6c9c41554de562db36",
+        "agent/verify.md": "1ad37867ff22194457fe1b739c6feaba08738dbecc070b39f0b4beeb0fa699eb"
+      }
+    },
+    "rust-types": {
+      "language": "rust",
+      "package": "fjell-types",
+      "version": "0.1.0-alpha.1",
+      "revision": "30fabcb2547019050ce87bb88fb2a0e5c5b86843",
+      "files": {
+        "AGENTS.md": "007721eb33c6571cbc49366540efc84d3c758c2bd2c75869676ace4dd7fb9356",
+        "FJELL_AGENT.json": "3b04736d334cd5d8376b2a2cac1956ff39bcaad55dcefa31b22860b6b0808786",
+        "agent/SKILL.md": "80d77b35bed3aa299021be9f717e0570b53d1b6a041526d82a4252376eb65953",
+        "agent/api.md": "f8be8c205f613a1cb9c045d7ea2e990e76fce56ff002ed5689b3314d99942e5a",
+        "agent/use.md": "de7840c479c4f4c91950619ebc81cb3a87d99aeb089dcbb99652355a7011fa0b",
+        "agent/verify.md": "ba0092ab9f28c7a9ecc06793d4910b2ab1c2e84f561289d0bbb2c580c3640537"
+      }
+    },
+    "rust-lib": {
+      "language": "rust",
+      "package": "fjell-lib",
+      "version": "0.1.0-alpha.1",
+      "revision": "a312afbd9ae31ae1521e5e6417519af0c1c408ea",
+      "files": {
+        "AGENTS.md": "c39dd54e6a809092684756cc08835a83bd471fa06f12527043692c68fa2704cc",
+        "FJELL_AGENT.json": "b9c10a592f207975a10080651eec2fcb885ce8db3382c8013f17759200554b42",
+        "agent/SKILL.md": "d7f616ae3f5112e34985fac0f4f747ba6de79c9d721c4d816aaa026fdfa1f469",
+        "agent/api.md": "26b8087bdd1f165bde6443ec1b22cc47ab73f51b480492740c03729d8b75b175",
+        "agent/use.md": "b682c45b47584284e3af2798317615311348f11bb8f0173ffca939b5237bacdd",
+        "agent/verify.md": "4888dde0c5f5522511228d5752632d35a984a53835e02dbd7ed68521ce93e859"
+      }
+    },
+    "rust-schema": {
+      "language": "rust",
+      "package": "fjell-schema",
+      "version": "0.1.0",
+      "revision": "83c2099ba65be7fe972e04da649d022b0119ef9b",
+      "files": {
+        "AGENTS.md": "c94ebffa88d0f92ddebb1f6786dfe7642dc91d4d97312bf5de9aebb27abd1f0a",
+        "FJELL_AGENT.json": "6d14fd4ecdf1a79615b76e68e7c94fa449fcaebc3ab13c3930d252491e18ceef",
+        "agent/SKILL.md": "c2ddc96033094b98ff1fa86dc525b51be313d6d9f3f806b2f763b1627ae6f106",
+        "agent/api.md": "3dddc63cddfa5ae26752bd50379b728bcc1923b0f0e598b818dc75b004d36c0a",
+        "agent/use.md": "3c8594ed46f108193aeded5c0204d1088f8deb913205b090dd0e64d283619571",
+        "agent/verify.md": "b62b0dff1422e891768fc97d6ac8f4babb1c444fa75b3ed127decc474a397f27"
+      }
+    },
+    "rust-store-codec": {
+      "language": "rust",
+      "package": "fjell-store-codec",
+      "version": "0.1.0",
+      "revision": "76282c99f10e72a7dcf1d3153a267ee9643e9eec",
+      "files": {
+        "AGENTS.md": "30c61b6df78c08a676d1a40ec1d4ab35d6d4b4176268b0b27bf3ba25cd8e41a0",
+        "FJELL_AGENT.json": "5208cd9dd1ab990b71357458f653646a412d388bf34a85994ebed77777983b7d",
+        "agent/SKILL.md": "859194ecce7abd1a74173897343d4062dc38cb29ff82a6568503725f06ca3889",
+        "agent/api.md": "b288db689870763b74e6e64ddd2824b9f49baf0199fa559b058560a749944422",
+        "agent/use.md": "de729143511c471eee11b4dbc3fa2c67a12a76f8ddbf3eb090258dde6d42da2c",
+        "agent/verify.md": "ac112731c3ba97ee9fdc60ac6faa4a24bcdfa3d689c2631fccdbf1ea11021738"
+      }
+    },
+    "rust-lib-sql": {
+      "language": "rust",
+      "package": "fjell-lib-sql",
+      "version": "0.1.0-alpha.1",
+      "revision": "730a0b8bef386e710f690081aa667719a875a0b2",
+      "files": {
+        "AGENTS.md": "23a46487a9c1c1f717e7810949724d72b6dacddad8acb73dbf539555b5433d9c",
+        "FJELL_AGENT.json": "280d922bde2d5cad18aa4e569a0331b4c4a21556e4883410ac66658fdc579c70",
+        "agent/SKILL.md": "87eb7e5fdba808feb5947fbadbc857e2d271b0a83e9cb24d29770b340ae425e4",
+        "agent/api.md": "8597f88372020ce71a422a0180489f91e8cf587038a4b35a123f9fa3fbafcc9c",
+        "agent/use.md": "61ec9b552858d123741270eafb6ace42389a7a5fdf7b0dd8b6cd2c14a653b763",
+        "agent/verify.md": "e51642680f6399214fe7a9aef362838c8a00c0ee7f78e6c534b24a963362a6a6"
+      }
+    }
+  }
+}
