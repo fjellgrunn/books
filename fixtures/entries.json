@@ -1,0 +1,86 @@
+[
+  {
+    "key": {
+      "kt": "account",
+      "pk": "A"
+    },
+    "events": {
+      "created": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "updated": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "deleted": {
+        "at": null
+      }
+    }
+  },
+  {
+    "key": {
+      "kt": "account",
+      "pk": "B"
+    },
+    "events": {
+      "created": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "updated": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "deleted": {
+        "at": null
+      }
+    }
+  },
+  {
+    "key": {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "account",
+          "lk": "A"
+        }
+      ]
+    },
+    "events": {
+      "created": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "updated": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "deleted": {
+        "at": null
+      }
+    },
+    "cents": 1250,
+    "memo": "internal"
+  },
+  {
+    "key": {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "account",
+          "lk": "B"
+        }
+      ]
+    },
+    "events": {
+      "created": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "updated": {
+        "at": "2026-01-01T00:00:00.000Z"
+      },
+      "deleted": {
+        "at": null
+      }
+    },
+    "cents": 900,
+    "memo": "internal"
+  }
+]

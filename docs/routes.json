@@ -1,62 +1,62 @@
 {
   "adoption": {
-    "question": "Would Fjell help here?",
-    "why": "Look for one business answer that crosses a boundary and risks changing meaning. Keep a single simple representation if it already answers the question.",
-    "probe": "Ask which proven mistake another abstraction would prevent. If none, stop before adding dependencies.",
-    "chapters": ["overview/15", "quickstart/14", "overview/14"]
+    "question": "When does a shared key help?",
+    "why": "A table, a document and your API may all have to find the same entry. One local number can identify several records.",
+    "probe": "List where you read the record. If one database constraint already solves the problem, stop before adding dependencies.",
+    "chapters": ["overview/1", "overview/5"]
   },
   "identity": {
-    "question": "Should this be an Item, a PItem or a CItem?",
-    "why": "A contained Item gets meaning from its owner path. A reference can point to something that survives a transfer.",
-    "probe": "Read registration zero in both clubs. Resolve the players separately. Move one registration into the wrong season and require rejection.",
-    "chapters": ["overview/2", "overview/3", "overview/4", "python/4", "rust/5"]
+    "question": "What are Item, PItem and CItem?",
+    "why": "An account has its own ID. An entry needs the account ID and the entry number together.",
+    "probe": "Look up entry 0 in account A and then B. Check for 1250 and 900 cents. Entry 1 in A should be missing.",
+    "chapters": ["overview/1", "overview/2", "python/2", "rust/2"]
   },
   "migration": {
-    "question": "Can we move the same records between documents and tables?",
-    "why": "Restore the exact Item from a database representation, then compare both the full set and an application answer.",
-    "probe": "Run crossing.py and check every key, all eight SQL registrations and the historical player, then exercise the misplaced document.",
-    "chapters": ["overview/5", "overview/6", "overview/7", "overview/8", "overview/9", "overview/14"]
+    "question": "How do I move a document into SQL and read it back?",
+    "why": "A composite key distinguishes entries that share a number. Keeping the complete document also preserves its timestamps.",
+    "probe": "Run tables.py. Compare each document before and after the read. Require both amounts and a duplicate rejection.",
+    "chapters": ["overview/3", "overview/4", "overview/6"]
   },
   "relay": {
-    "question": "Can a different language read my data?",
-    "why": "A single shared packet exercises both implementations with an expected key independent of its body.",
-    "probe": "Run the nine ordered pairs. Each recipient must preserve entry 0 and reject an expected key of 1.",
-    "chapters": ["quickstart/1", "quickstart/7", "quickstart/8", "quickstart/9", "quickstart/12", "quickstart/13"]
+    "question": "Can Node.js, Python and Rust read the same file?",
+    "why": "The three programs all read the same two accounts and two entries. Each uses a different library to look up a value.",
+    "probe": "Run the first command sequence for each language you use. Every program should print 1250, 900 and missing in that order.",
+    "chapters": ["quickstart/1", "quickstart/2", "quickstart/3", "quickstart/4"]
   },
   "create": {
-    "question": "Is it safe to repeat a create?",
-    "why": "A lost acknowledgement makes the outcome uncertain. A second create must preserve the first value.",
-    "probe": "Submit shirt 99 under the existing key. Require the specific duplicate outcome and reread the original 7.",
-    "chapters": ["overview/10", "node/9", "node/15", "rust/6"]
+    "question": "What happens if I create the same record twice?",
+    "why": "A second create must preserve the stored amount. A duplicate alone cannot tell you which request wrote the record.",
+    "probe": "Try creating a new amount at A/0. Check for the duplicate error and read back the original 1250 cents.",
+    "chapters": ["node/6", "node/7", "python/4", "rust/4"]
   },
   "api": {
-    "question": "Which fields and identifiers should cross a public interface?",
-    "why": "Name a projection and check permissions before fetching a cached answer. The visible key is part of the disclosure.",
-    "probe": "Warm the Harbor card. Require only the key and roster envelope and reject Summit. Check the storage read count.",
-    "chapters": ["node/5", "node/10", "node/11", "node/12", "node/13", "python/8"]
+    "question": "How do I return only the amount?",
+    "why": "The caller needs the amount. The stored record also has a memo. A view limits the fields in the response.",
+    "probe": "Grant access to A only. Check that the response contains just cents, then request B and require no result.",
+    "chapters": ["node/4", "node/5", "python/8"]
   },
   "cache": {
-    "question": "Which copies need to change when an edit succeeds?",
-    "why": "Live answers and closed editions have different lifetimes. A late fill must preserve scope and the selected version.",
-    "probe": "Repeat the same read, edit one shirt, and check the next answer while the closed edition remains at 7.",
-    "chapters": ["overview/11", "node/11", "node/14", "python/16"]
+    "question": "What belongs in a cache key?",
+    "why": "Both accounts have an entry 0. A cached response also depends on which fields the caller can see.",
+    "probe": "In your app, warm a read for A/0. Request B/0 with access to A only. After editing A/0, verify that a new read gets the changed amount.",
+    "chapters": ["overview/5", "node/4", "node/5"]
   },
   "concurrency": {
-    "question": "Can two writers both save an old version?",
-    "why": "Carry the expectation to the write. Borrowing a client in one language cannot coordinate another client.",
-    "probe": "Compare a sequential conflict with the independent SQLite connections. Reopen the file and require one winner and 26 unchanged neighbors.",
-    "chapters": ["python/10", "rust/8", "rust/12", "rust/13", "rust/14", "rust/15"]
+    "question": "How do I keep a stale write from undoing a change?",
+    "why": "The store must compare the value you read with the value it has now before saving a replacement.",
+    "probe": "Save 1300, then try another write based on 1250. Require a conflict. For two SQLite connections, run the Rust race test.",
+    "chapters": ["python/5", "rust/5", "rust/7"]
   },
   "report": {
-    "question": "Can we reproduce a past answer after a correction?",
-    "why": "A reference keeps the same identity through an edit. A captured edition also preserves past values.",
-    "probe": "Verify both sets of 27 Items in DuckDB. Reject a second whistle edition. The current registration should change while the worn shirt stays 7.",
-    "chapters": ["overview/13", "python/11", "python/12", "python/13", "rust/9"]
+    "question": "How do I read the amount before a change?",
+    "why": "A named snapshot preserves the earlier value while the current record can still change.",
+    "probe": "Run history.py with DuckDB. Check for 1250 before and 1300 after in A. Both versions of B should return 900.",
+    "chapters": ["python/7", "python/8"]
   },
   "frontend": {
-    "question": "Can a Python operator and a browser share a result?",
-    "why": "A small, explicit, versioned report separates the working store from the information a spectator needs.",
-    "probe": "Use Streamlit to disallow a goal and open the download in Vue. Compare the two editions, then repeat with a different decision.",
-    "chapters": ["overview/12", "python/14", "python/15", "python/16"]
+    "question": "What value should a screen display?",
+    "why": "A screen can show the current amount or a saved report. Choose the version and return only the fields needed.",
+    "probe": "Display a zero amount and an absent record separately. Check that the memo stays out of the response.",
+    "chapters": ["python/8", "node/4", "node/5"]
   }
 }

@@ -1,71 +1,75 @@
-![Fjell Field Library](docs/cover.jpg)
-
 # Fjell Field Library
 
-**Timothy O'Brien** · **Discursive** · First edition
+**Timothy O'Brien** · Published by **Discursive** · Second edition
 
-Two clubs can each have a registration numbered zero. A player can change clubs the week after scoring a goal. If you move your data from a document store into SQL, can you still tell who scored for whom?
+[Try the lookup in your browser](https://getfjell.com/library/html/quickstart.html#task-1). Entry `0` holds `1250` cents in account A and `900` in account B. You need both the account and the entry number to find the right amount.
 
-These five short books follow records across storage, language and application boundaries. Work through one of the labs, inspect the data before and after, then try the case that should fail. All fixtures are synthetic.
+## Pick one book
 
-| Volume | Start with this question | Editions |
+| Book | What you'll do | Download |
 | --- | --- | --- |
-| 01 · [The Shape of an Item](https://getfjell.com/library/html/overview.html) · Overview | What has to survive when 27 Items become rows and documents? | [PDF](output/pdf/fjell-overview.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.epub) |
-| 02 · [Five Records](https://getfjell.com/library/html/quickstart.html) · Quick Start | Can a different runtime read the right statement and reject the wrong key? | [PDF](output/pdf/fjell-quickstart.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-quickstart.epub) |
-| 03 · [Following a Request](https://getfjell.com/library/html/node.html) · Node.js | Which fields can the client see? What if a create is repeated? | [PDF](output/pdf/fjell-node.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-node.epub) |
-| 04 · [The Club Office](https://getfjell.com/library/html/python.html) · Python | How do we correct a shirt number and still reproduce last week's report? | [PDF](output/pdf/fjell-python.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.epub) |
-| 05 · [Guarded Writes](https://getfjell.com/library/html/rust.html) · Rust | What happens when two officials submit a correction from the same starting point? | [PDF](output/pdf/fjell-rust.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.epub) |
+| [Fjell Quick Start](https://getfjell.com/library/html/quickstart.html#task-1) | Run a lookup in your language. | [PDF](output/pdf/fjell-quickstart.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-quickstart.epub) |
+| [Fjell Basics](https://getfjell.com/library/html/overview.html#task-1) | Use the same key in a JSON document and a SQL table. | [PDF](output/pdf/fjell-overview.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-overview.epub) |
+| [Fjell for Node.js](https://getfjell.com/library/html/node.html#task-1) | Select response fields and handle a duplicate file write. | [PDF](output/pdf/fjell-node.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-node.epub) |
+| [Fjell for Python](https://getfjell.com/library/html/python.html#task-1) | Create, edit and delete records. Save a report in DuckDB. | [PDF](output/pdf/fjell-python.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-python.epub) |
+| [Fjell for Rust](https://getfjell.com/library/html/rust.html#task-1) | Try the same update in memory and in a SQLite transaction. | [PDF](output/pdf/fjell-rust.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.2.0/fjell-rust.epub) |
 
-[Read online](https://getfjell.com/books.html) · [Download the edition](https://github.com/fjellgrunn/books/releases/tag/v0.1.0) · [Browse the catalog](output/catalog.json) · [Find a lab](docs/playbooks.md)
+## Run the first example
 
-## Run a lab
+```sh
+git clone -b v0.2.0 https://github.com/fjellgrunn/books
+cd books
+```
 
-Start at the root of the [v0.1.0 checkout](https://github.com/fjellgrunn/books/tree/v0.1.0). Pick one stack. Git and a network connection are required for initial dependency installation. The examples use local fixtures, temporary storage and loopback networking. Keep the lockfiles. The manifests distinguish stable npm packages from Fjell source releases and preview revisions.
+Pick **one** of the following blocks. Each prints the same three lines.
 
-### Node.js 22.14+ or 24 and TypeScript
+```text
+1250
+900
+missing
+```
+
+The last lookup asks for entry 1 in A. The [sample file](fixtures/entries.json) has only entry 0 in each account.
+
+### Node.js 22.14+ or 24
 
 ```sh
 cd examples/node
 npm ci
-npm test
-npm run request -- --serve
+npm run first --silent
 ```
 
-Visit the printed address on this computer. Change `harbor` to `summit` and expect a 404. Press Enter in the terminal to shut down. The automated test makes its own requests and checks that the directory is empty afterward. See [request.ts](examples/node/request.ts).
+[TypeScript source](examples/node/first.ts) · [How the index works](examples/node/lookup.ts)
 
 ### Python 3.11–3.14
 
 ```sh
+cd examples/python
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r examples/python/requirements.txt
-python -m pip check
-python examples/python/quick.py
-python examples/python/crossing.py
-python examples/python/office.py
+python -m pip install -r first.txt
+python first.py
 ```
 
-[Compare documents with SQLite rows](examples/python/crossing.py), then [save two editions in DuckDB](examples/python/office.py). Inspect the report for the same team, season and registration in each edition. The separate [Database Crossing lab](https://github.com/fjellgrunn/example-crossing) takes the same records through PostgreSQL and MongoDB, with a partial copy and a rolled-back import.
+[Python source](examples/python/first.py) · [Windows instructions](https://getfjell.com/library/html/quickstart.html#task-3)
 
-### Rust 1.89+ with Cargo
+### Rust 1.89+ with Cargo and a C compiler
 
 ```sh
 cd examples/rust
-cargo test --locked
-cargo run --locked --bin quick
-cargo run --locked --bin guarded
+cargo run --quiet --locked --bin first
 ```
 
-[Follow the guarded write](examples/rust/src/bin/guarded.rs) through memory, a rolled-back transaction and a race between two SQLite connections. The first build also needs a native C toolchain.
+[Rust source](examples/rust/src/bin/first.rs) · The example package includes a native SQLite driver.
 
-### All three
+## More examples
 
-After the steps above, return to the repository root with the Python environment active and run `python examples/relay.py`. Each writer sends the same ledger packet to all three readers. All nine paths must agree on entry 0 and a total of −3,550 USD minor units. They must also reject the packet for entry 1 and for entry 0 in another account.
+From the checkout root, `python3 examples/python/tables.py` runs the [JSON and SQL example](examples/python/tables.py) using only the standard library and SQLite 3.37 or later. Other examples use pinned dependencies. Install them in a separate environment. Run Python with assertions enabled.
 
-## Find evidence for a decision
+[Optional exercises](docs/advanced.md) include the original roster, HTTP, two-writer and cross-language examples. All fixtures are synthetic.
 
-Run `python3 scripts/lookup.py` for the list of questions. Try `python3 scripts/lookup.py concurrency --include-text` for a compact reading path, runnable probe and source lines. The lookup uses the Python standard library and makes no network requests. [Agent instructions](AGENTS.md) explain how to connect a chapter to a test and a specific revision.
+[All downloads](https://github.com/fjellgrunn/books/releases/tag/v0.2.0) · [First edition](https://github.com/fjellgrunn/books/releases/tag/v0.1.0) · [Reading paths for agents](docs/playbooks.md)
+
 
 ## Rebuild the books
 
@@ -79,6 +83,10 @@ python -m pip install -r requirements.txt
 python scripts/press.py
 python scripts/check.py
 ```
+
+When changing the browser example, run `npm ci` and `npm run reader` from `examples/node` before rebuilding. Run `npm run check:reader` to compare the generated script and license with the checked-in assets.
+
+For a browser check, install `playwright==1.66.1` and run `python -m playwright install chromium` or set `FJELL_BROWSER_CHROMIUM` to a local Chrome executable. Run `python scripts/check_reader.py`. It serves the output on loopback and checks the example and the old bookmarks with and without JavaScript.
 
 Each edition uses the same [manuscripts](manuscripts) and extracts its listings from the checked-in examples. The [workflow](.github/workflows/check.yml) checks the distributed files, validates EPUB with EPUBCheck, rebuilds every edition, and runs the programs. For downloads, put the ten PDF and EPUB files next to [SHA256SUMS](output/SHA256SUMS) and run `sha256sum --check --strict SHA256SUMS`. The full [catalog](output/catalog.json) also has page counts, file digests, chapter links and references.
 

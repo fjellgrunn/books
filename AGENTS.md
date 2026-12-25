@@ -15,6 +15,6 @@ Use [the README](README.md) and the pinned manifests. Install dependencies in is
 
 ## Maintain an edition
 
-- Edit the relevant manuscript, program or chart source. Keep `book:` markers around compilable excerpts. Keep print listings within the measure. Change `scripts/library.py` for editorial metadata and tag links. Keep the tag in the reading instructions current.
+- Edit the relevant manuscript, program or chart source. Use `lesson:` markers for the second edition. Preserve the original `book:` examples and the first edition archive links. Keep print listings within the measure. Change `scripts/library.py` for editorial metadata and tag links. Keep the tag in the reading instructions current.
 - Build all three editions from the same inputs. Run `python scripts/check.py` and all [CI jobs](.github/workflows/check.yml). Verify source references, local links, checksums, layout at print size, narrow-screen reading, keyboard use and no-script access. Inspect every printed page and validate the EPUB files.
-- Keep [decision.json](docs/decision.json), routing questions and the software release record aligned. Preserve old tags and downloads. Use a new version for corrections. Every book should list Timothy O'Brien first and Discursive as publisher.
+- Keep [decision.json](docs/decision.json), routing questions and the software release record aligned. Preserve old tags and downloads. Use a new version for corrections. Use plain titles, show the expected output with the first command and keep advanced examples optional. Every book should list Timothy O'Brien first and Discursive as publisher.

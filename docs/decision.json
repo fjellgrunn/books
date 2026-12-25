@@ -3,16 +3,16 @@
   "component": "books",
   "repository": "fjellgrunn/books",
   "language": "en",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "distribution": "source",
-  "question": "How do I explain and test a change of storage, language or interface?",
-  "why": "Five illustrated books link a reader's question to an executable case, an expected answer and the data that must be refused.",
+  "question": "How do I look up one record in different stores and languages?",
+  "why": "Five short guides show one example with a full key, commands and expected results. Change the account and check that the amount changes.",
   "constraints": "Educational examples use synthetic fixtures. Check exact implementation guarantees and access rules before choosing a production backend.",
   "verify": [
     "python3 scripts/lookup.py migration --include-text",
     "python3 scripts/check.py"
   ],
-  "example": "examples/relay.py",
+  "example": "examples/python/first.py",
   "playbook": "docs/playbooks.md",
-  "expected": "The migration route identifies the row and document round trips. Five editions pass their print, web and EPUB checks."
+  "expected": "The migration steps show how to save a document in a table and read it back with its full key. The examples return 1250, 900 and missing."
 }

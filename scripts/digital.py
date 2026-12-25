@@ -13,6 +13,7 @@ from library import (
     ART,
     AUTHOR,
     DATE,
+    EDITION,
     FONTS,
     GUIDE,
     OUT,
@@ -116,13 +117,19 @@ def sources(book):
     repo = anchor(REPO + "/tree/" + VERSION, "books repository at " + VERSION)
     return f"""<p>All examples use synthetic data. Use the {repo} for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
 <ul class="links">{entries}</ul>
-<p class="credit">{quote(AUTHOR)} · Published by {PUBLISHER} · First edition, 2026</p>"""
+<p class="credit">{quote(AUTHOR)} · Published by {PUBLISHER} · Second edition, 2026</p>"""
 
 
 def make_assets():
     dest = WEB / "assets"
     dest.mkdir(exist_ok=True, parents=True)
-    for name in ["reader.css", "reader.js", "fjell.svg"]:
+    for name in [
+        "reader.css",
+        "reader.js",
+        "fjell.svg",
+        "lookup.js",
+        "schema-license.txt",
+    ]:
         shutil.copyfile(READER / name, dest / name)
     for name in [
         "dm-sans.woff2",
@@ -155,6 +162,15 @@ def render_web(book, pages):
             f'<li><a href="#{p.id}"><span>{i:02}</span> {quote(p.title)}</a></li>'
         )
         body = "\n".join(render_block(b, pages, False) for b in p.blocks)
+        if i == 1 and book.id in {"overview", "quickstart"}:
+            demo = (READER / "lookup.html").read_text()
+            if book.id == "quickstart":
+                demo += (
+                    '<nav aria-label="Run the example" class="languages">'
+                    '<a href="#task-2">Node.js</a><a href="#task-3">Python</a>'
+                    '<a href="#task-4">Rust</a></nav>'
+                )
+            body = body.replace("</p>", "</p>\n" + demo, 1)
         for b in p.blocks:
             if b[0] == "art":
                 shutil.copyfile(ART / f"{b[1]}.jpg", WEB / "assets" / f"{b[1]}.jpg")
@@ -167,10 +183,19 @@ def render_web(book, pages):
         '<li><a href="#sources"><span>+</span> Sources and further reading</a></li>'
     )
     other = "".join(
-        f'<a href="{v.id}.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/{v.id}.jpg"/><span>{quote(v.area)}</span>{quote(v.title)}</a>'
+        f'<a href="{v.id}.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/{v.id}.jpg?v={EDITION}"/><span>{quote(v.area)}</span>{quote(v.title)}</a>'
         for v in volumes
         if v != book
     )
+    old = json.loads((ROOT / "docs/first-edition.json").read_bytes())["chapters"][
+        book.id
+    ]
+    archive = "".join(
+        f'<div class="old" id="chapter-{i}"><p>First edition · {quote(row["title"])} · page {row["page"]}. <a href="{REPO}/releases/download/v0.1.0/{book.name}.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div>'
+        for i, row in enumerate(old, 1)
+    )
+    demo = book.id in {"overview", "quickstart"}
+    script = '<script defer src="assets/lookup.js"></script>' if demo else ""
     path = GUIDE + "library/html/" + book.id + ".html"
     html = f'''<!doctype html>
 <html lang="en">
@@ -188,26 +213,27 @@ def render_web(book, pages):
 <meta property="og:url" content="{path}"/>
 <meta property="og:image" content="{GUIDE}library/cover/{book.id}.jpg"/>
 <link rel="icon" type="image/svg+xml" href="assets/fjell.svg"/>
-<link rel="stylesheet" href="assets/reader.css"/>
-<script defer src="assets/reader.js"></script>
+<link rel="stylesheet" href="assets/reader.css?v={EDITION}"/>
+<script defer src="assets/reader.js"></script>{script}
 </head>
 <body class="{book.id}" id="top">
-<a href="#chapter-1" class="skip">Skip to first chapter</a>
+<a href="#task-1" class="skip">Skip to first chapter</a>
 <header class="mast"><div class="frame">
 <a class="brand" href="{GUIDE}"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
 <a class="back" href="{GUIDE}books.html">All books</a>
 <a class="source" href="{REPO}/tree/{VERSION}">Code examples</a>
 </div></header>
 <main>
+{archive}
 <div class="front"><div class="frame">
-<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/{book.id}.jpg"/>
+<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/{book.id}.jpg?v={EDITION}"/>
 <div class="title"><p class="kicker">{SERIES} <span>/</span> {book.number} <span>/</span> {quote(book.area)}</p>
 <h1>{quote(book.title)}</h1>
 <p class="subtitle">{quote(book.subtitle)}</p>
 <p class="author">By <strong>{quote(AUTHOR)}</strong> · Published by <strong>{PUBLISHER}</strong></p>
-<div class="actions"><a class="read" href="#chapter-1">Start reading ↓</a>
-<a href="../pdf/{book.name}.pdf" download="">PDF ↓</a>
-<a href="../epub/{book.name}.epub" download="">EPUB ↓</a></div></div></div></div>
+<div class="actions"><a class="read" href="#task-1">Open first example ↓</a>
+<a href="../pdf/{book.name}.pdf?v={EDITION}" download="">PDF ↓</a>
+<a href="../epub/{book.name}.epub?v={EDITION}" download="">EPUB ↓</a></div></div></div></div>
 <div class="frame spread">
 <nav id="contents" aria-labelledby="toc-label">
 <h2 id="toc-label">Contents</h2>
@@ -215,7 +241,7 @@ def render_web(book, pages):
 <a href="#top" class="up">Back to cover ↑</a>
 </nav>
 <article aria-label="{escape(book.title)}">
-<p class="standfirst">{quote(book.intro)}</p>
+
 {chr(10).join(content)}
 <section id="sources" tabindex="-1"><p class="kicker">Notes / {book.number}</p>
 <h2>Sources and further reading</h2>{sources(book)}
@@ -256,7 +282,7 @@ def render_epub(book, pages):
     title = f"""<section epub:type="titlepage"><p class="over">{SERIES} / {book.number} / {quote(book.area)}</p>
 <h1>{quote(book.title)}</h1><p class="subtitle">{quote(book.subtitle)}</p>
 <p>By {quote(AUTHOR)}</p>
-<p>First edition · Published by {PUBLISHER} · 2026</p>
+<p>Second edition · Published by {PUBLISHER} · 2026</p>
 <p>{quote(book.intro)}</p></section>"""
     entries = [(p.id + ".xhtml", p.title) for p in pages] + [
         ("sources.xhtml", "Sources and further reading")
@@ -266,7 +292,7 @@ def render_epub(book, pages):
 <nav epub:type="landmarks" hidden="hidden"><h2>Reading order</h2><ol>
 <li><a epub:type="cover" href="cover.xhtml">Cover</a></li>
 <li><a epub:type="toc" href="nav.xhtml">Contents</a></li>
-<li><a epub:type="bodymatter" href="chapter-1.xhtml">Start reading</a></li>
+<li><a epub:type="bodymatter" href="task-1.xhtml">Start reading</a></li>
 </ol></nav>"""
     spine = [
         ("cover", "Cover", cover),
@@ -421,7 +447,7 @@ def reading_list():
         "series": SERIES,
         "author": AUTHOR,
         "publisher": PUBLISHER,
-        "edition": 1,
+        "edition": EDITION,
         "language": "en",
         "published": DATE,
         "source": REPO + "/tree/" + VERSION,
