@@ -985,3 +985,37 @@ article section:first-child {
     text-decoration: underline;
   }
 }
+
+/* Readers can start immediately or follow the complete index. */
+#contents .quick {
+  display:block;
+  margin:0 0 1rem;
+  font-size:0.92rem;
+}
+[data-prompt] strong {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.5rem;
+}
+[data-prompt] button {
+  font:600 .87rem/1.4 "DM Sans", system-ui, sans-serif;
+  padding:.42rem .7rem;
+  background:var(--ink);
+  border:1px solid var(--ink);
+  color:white;
+  letter-spacing:0;
+  text-transform:none;
+  cursor:pointer;
+  border-radius:.35rem;
+}
+[data-prompt] button:hover {background:var(--accent)}
+@media (max-width:960px) {
+  #contents ol { max-height:min(50vh, 23rem); overflow:auto; columns:1; }
+  .actions { flex-wrap: wrap; }
+}
+@media print {
+  #contents ol {max-height:none;overflow:visible;}
+  [data-prompt] button {display:none}
+}

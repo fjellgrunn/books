@@ -4,51 +4,61 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Fjell for Python · Fjell Field Library · Discursive</title>
-<meta name="description" content="Read an amount with a key. Update it safely and reject a stale delete. The last two chapters cover optional reports and views."/>
+<meta name="description" content="Start in a clean environment. Test a stale edit, keep a history in DuckDB and decide what a reporting user may see."/>
 <meta name="author" content="Timothy O&#x27;Brien"/>
 <meta name="publisher" content="Discursive"/>
 <link rel="canonical" href="https://getfjell.com/library/html/python.html"/>
 <meta property="og:title" content="Fjell for Python"/>
-<meta property="og:description" content="Create, read, update and delete records"/>
+<meta property="og:description" content="Guide an agent through storage and reporting"/>
 <meta property="og:type" content="book"/>
 <meta property="og:url" content="https://getfjell.com/library/html/python.html"/>
 <meta property="og:image" content="https://getfjell.com/library/cover/python.jpg"/>
 <link rel="icon" type="image/svg+xml" href="assets/fjell.svg"/>
-<link rel="stylesheet" href="assets/reader.css?v=2"/>
+<link rel="stylesheet" href="assets/reader.css?v=3"/>
 <script defer src="assets/reader.js"></script>
 </head>
 <body class="python" id="top">
-<a href="#task-1" class="skip">Skip to first chapter</a>
+<a href="#introduction" class="skip">Skip to introduction</a>
 <header class="mast"><div class="frame">
 <a class="brand" href="https://getfjell.com/"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
 <a class="back" href="https://getfjell.com/books.html">All books</a>
-<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.2.0">Code examples</a>
+<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.3.0">Code examples</a>
 </div></header>
 <main>
 <div class="old" id="chapter-1"><p>First edition · Which number is correct? · page 3. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-2"><p>First edition · Open a practice office · page 4. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-3"><p>First edition · Start with a closed set · page 5. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-4"><p>First edition · Two local zeroes · page 6. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-5"><p>First edition · Walk one roster · page 7. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-6"><p>First edition · Offer a small card · page 8. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-7"><p>First edition · Follow a player · page 9. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-8"><p>First edition · Name the permission · page 10. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-9"><p>First edition · Ask for the impossible · page 11. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-10"><p>First edition · Two forms arrive · page 12. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-11"><p>First edition · Freeze two editions · page 13. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-12"><p>First edition · Keep history closed · page 14. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-13"><p>First edition · Answer both callers · page 15. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-14"><p>First edition · Become the scorekeeper · page 16. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-15"><p>First edition · Open the scoreboard · page 17. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-16"><p>First edition · Follow the handoff · page 18. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-python.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div>
 <div class="front"><div class="frame">
-<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/python.jpg?v=2"/>
+<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/python.jpg?v=3"/>
 <div class="title"><p class="kicker">Fjell Field Library <span>/</span> 04 <span>/</span> Python</p>
 <h1>Fjell for Python</h1>
-<p class="subtitle">Create, read, update and delete records</p>
+<p class="subtitle">Guide an agent through storage and reporting</p>
 <p class="author">By <strong>Timothy O'Brien</strong> · Published by <strong>Discursive</strong></p>
-<div class="actions"><a class="read" href="#task-1">Open first example ↓</a>
-<a href="../pdf/fjell-python.pdf?v=2" download="">PDF ↓</a>
-<a href="../epub/fjell-python.epub?v=2" download="">EPUB ↓</a></div></div></div></div>
+<div class="actions"><a class="read" href="#introduction">Start reading ↓</a>
+<a class="example" href="#task-1">First example ↓</a>
+<a href="../pdf/fjell-python.pdf?v=3" download="">PDF ↓</a>
+<a href="../epub/fjell-python.epub?v=3" download="">EPUB ↓</a></div></div></div></div>
 <div class="frame spread">
 <nav id="contents" aria-labelledby="toc-label">
 <h2 id="toc-label">Contents</h2>
-<ol><li><a href="#task-1"><span>01</span> Read an entry</a></li><li><a href="#task-2"><span>02</span> Get a value by key</a></li><li><a href="#task-3"><span>03</span> List one account's entries</a></li><li><a href="#task-4"><span>04</span> Change the amount</a></li><li><a href="#task-5"><span>05</span> Reject a stale change</a></li><li><a href="#task-6"><span>06</span> Remove the expected version</a></li><li><a href="#task-7"><span>07</span> Save two versions in DuckDB</a></li><li><a href="#task-8"><span>08</span> Limit the fields you share</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
+<a class="quick" href="#introduction">Read introduction ↓</a>
+<ol><li><a href="#introduction"><span>i</span> What did Python actually run?</a></li><li><a href="#task-1"><span>01</span> Read an entry</a></li><li><a href="#task-2"><span>02</span> Get a value by key</a></li><li><a href="#task-3"><span>03</span> List one account's entries</a></li><li><a href="#task-4"><span>04</span> Change the amount</a></li><li><a href="#task-5"><span>05</span> Reject a stale change</a></li><li><a href="#task-6"><span>06</span> Remove the expected version</a></li><li><a href="#task-7"><span>07</span> Save two versions in DuckDB</a></li><li><a href="#task-8"><span>08</span> Limit the fields you share</a></li><li><a href="#task-9"><span>09</span> Identify the interpreter</a></li><li><a href="#task-10"><span>10</span> Read metadata without importing</a></li><li><a href="#task-11"><span>11</span> Follow the Git revision</a></li><li><a href="#task-12"><span>12</span> Start with one contract</a></li><li><a href="#task-13"><span>13</span> Keep an immutable snapshot</a></li><li><a href="#task-14"><span>14</span> Draw a line around JSON</a></li><li><a href="#task-15"><span>15</span> Check Boolean values explicitly</a></li><li><a href="#task-16"><span>16</span> Model more than one parent</a></li><li><a href="#task-17"><span>17</span> Check both identity and absence</a></li><li><a href="#task-18"><span>18</span> Guard the change you intend</a></li><li><a href="#task-19"><span>19</span> Separate read and write policy</a></li><li><a href="#task-20"><span>20</span> Observe attempted writes</a></li><li><a href="#task-21"><span>21</span> Patch a narrow field set</a></li><li><a href="#task-22"><span>22</span> Preserve a winning edit</a></li><li><a href="#task-23"><span>23</span> Bring two writers together</a></li><li><a href="#task-24"><span>24</span> Test the winner, whoever it is</a></li><li><a href="#task-25"><span>25</span> Transfer an immutable record</a></li><li><a href="#task-26"><span>26</span> Know when equality runs out</a></li><li><a href="#task-27"><span>27</span> Read a roster in pages</a></li><li><a href="#task-28"><span>28</span> Follow one reference</a></li><li><a href="#task-29"><span>29</span> Count the work behind a list</a></li><li><a href="#task-30"><span>30</span> Build a public card</a></li><li><a href="#task-31"><span>31</span> Choose the point in time</a></li><li><a href="#task-32"><span>32</span> Close an edition in DuckDB</a></li><li><a href="#task-33"><span>33</span> Refuse a reused capture name</a></li><li><a href="#task-34"><span>34</span> Check the business answer</a></li><li><a href="#task-35"><span>35</span> Map a key into a join</a></li><li><a href="#task-36"><span>36</span> Reconstruct the parents</a></li><li><a href="#task-37"><span>37</span> Pack a portable document</a></li><li><a href="#task-38"><span>38</span> Refuse a misplaced document</a></li><li><a href="#task-39"><span>39</span> Treat units as part of the data</a></li><li><a href="#task-40"><span>40</span> Choose a session boundary</a></li><li><a href="#task-41"><span>41</span> Inspect a Streamlit panel</a></li><li><a href="#task-42"><span>42</span> Make a batch response</a></li><li><a href="#task-43"><span>43</span> Test what never ran</a></li><li><a href="#task-44"><span>44</span> Review a report change</a></li><li><a href="#task-45"><span>45</span> Name the historical source</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
 <a href="#top" class="up">Back to cover ↑</a>
 </nav>
 <article aria-label="Fjell for Python">
 
+<section id="introduction" aria-labelledby="title-0" tabindex="-1">
+<p class="kicker">Introduction</p>
+<h2 id="title-0">What did Python actually run?</h2>
+<p>Two terminals can import modules with the same name and get different code. An agent might also demonstrate an operation on an in-memory object when your application reads from a database. Begin by making the environment and the boundary visible.</p>
+<p>We will read two accounts, reject a stale change and carry two versions into an analytical report. The second half follows the result to a user interface and asks how to prevent data from one session appearing in another. The small exercises let you test each decision before combining them.</p>
+<div class="note" data-prompt=""><strong>First prompt</strong><p>Identify the interpreter, environment and Fjell source revision behind this example. Show which facts come from metadata and which require a run. Predict what should happen if two edits use the same revision.</p></div>
+<p>Start with Python 3.11 or later in a fresh virtual environment and Git. The first lookup needs no running database. The reporting exercise adds DuckDB. When you share output with a chat tool, keep personal paths, credentials and real customer rows out of the transcript.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
 <section id="task-1" aria-labelledby="title-1" tabindex="-1">
-<p class="kicker">01 / Start</p>
+<p class="kicker">01 / First read</p>
 <h2 id="title-1">Read an entry</h2>
 <p>Look up entry 0 in account A and then in B. The same number identifies two different amounts.</p>
 <p>Use Git and Python 3.11 through 3.14. In a macOS or Linux terminal, run the following once. If your Quick Start environment is active, run just the last line from <code>examples/python</code>.</p>
-<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone -b v0.2.0 https://github.com/fjellgrunn/books
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone -b v0.3.0 https://github.com/fjellgrunn/books
 cd books/examples/python
 python3 -m venv .venv
 . .venv/bin/activate
@@ -59,7 +69,7 @@ python first.py</code></pre></figure>
 900
 missing</code></pre></figure>
 <p>The figures are cents. Entry 1 is absent. Select the file name above a listing to see the whole program.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L32-L35">examples/python/first.py · L32–35</a></figcaption><pre><code>store = MemoryStore(sample())
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L32-L35">examples/python/first.py · L32–35</a></figcaption><pre><code>store = MemoryStore(sample())
 print(amount(store, "A", 0))
 print(amount(store, "B", 0))
 print(amount(store, "A", 1))</code></pre></figure>
@@ -68,12 +78,12 @@ print(amount(store, "A", 1))</code></pre></figure>
 <p class="kicker">02 / Reading</p>
 <h2 id="title-2">Get a value by key</h2>
 <p>Import <code>Key</code> and <code>loads</code> from <code>fjell_types</code> and <code>MemoryStore</code> from <code>fjell_lib</code>. The <code>sample</code> helper reads four Items from the included JSON file.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L11-L14">examples/python/first.py · L11–14</a></figcaption><pre><code>folder = (
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L11-L14">examples/python/first.py · L11–14</a></figcaption><pre><code>folder = (
     Path(__file__).resolve().parents[2] / "fixtures"
 )
 return loads((folder / "entries.json").read_text())</code></pre></figure>
 <p>A parent key identifies the account. Call <code>child</code> to add the entry number. Pass the result to <code>get</code>.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/first.py#L19-L27">examples/python/first.py · L19–27</a></figcaption><pre><code>def amount(store, account, number):
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/first.py#L19-L27">examples/python/first.py · L19–27</a></figcaption><pre><code>def amount(store, account, number):
     owner = Key("account", account)
     key = owner.child("entry", number)
     item = store.get(key)
@@ -86,17 +96,17 @@ return loads((folder / "entries.json").read_text())</code></pre></figure>
 <p class="kicker">03 / Creating</p>
 <h2 id="title-3">List one account's entries</h2>
 <p>Run <code>python edit.py</code> in the same directory. The program starts from an empty store and makes all changes in memory.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L10-L12">examples/python/edit.py · L10–12</a></figcaption><pre><code>store = MemoryStore()
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L10-L12">examples/python/edit.py · L10–12</a></figcaption><pre><code>store = MemoryStore()
 for item in sample():
     store.create(item)</code></pre></figure>
 <p>Create two keys with the same local number. Their parents make them different.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L16-L20">examples/python/edit.py · L16–20</a></figcaption><pre><code>account = Key("account", "A")
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L16-L20">examples/python/edit.py · L16–20</a></figcaption><pre><code>account = Key("account", "A")
 key = account.child("entry", 0)
 other = Key("account", "B").child("entry", 0)
 assert key != other
 assert key.parent() == account</code></pre></figure>
 <p>Use <code>children</code> to list just the entries that belong to A.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L24-L25">examples/python/edit.py · L24–25</a></figcaption><pre><code>rows = store.children("entry", account, limit=10)
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L24-L25">examples/python/edit.py · L24–25</a></figcaption><pre><code>rows = store.children("entry", account, limit=10)
 assert [row.key for row in rows] == [key]</code></pre></figure>
 <p>The sample has one match. For a longer list, check the store's paging options. Check the reader's permission to see the account before listing its entries.</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
@@ -104,7 +114,7 @@ assert [row.key for row in rows] == [key]</code></pre></figure>
 <p class="kicker">04 / Editing</p>
 <h2 id="title-4">Change the amount</h2>
 <p>Read the current Item. Make a new Item from its data, keeping the key and creation time. The example uses a fixed update time for repeatable tests.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L29-L34">examples/python/edit.py · L29–34</a></figcaption><pre><code>old = store.get(key)
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L29-L34">examples/python/edit.py · L29–34</a></figcaption><pre><code>old = store.get(key)
 assert old is not None
 data = old.to_dict()
 data["cents"] = 1300
@@ -112,7 +122,7 @@ data["events"]["updated"]["at"] = "2026-01-02T00:00:00.000Z"
 new = Item(data)</code></pre></figure>
 <h3>Avoid an accidental overwrite</h3>
 <p>Calling <code>create</code> again on this key raises <code>Duplicate</code>. Read the stored record to check that the original amount survived.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L38-L43">examples/python/edit.py · L38–43</a></figcaption><pre><code>try:
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L38-L43">examples/python/edit.py · L38–43</a></figcaption><pre><code>try:
     store.create(new)
 except Duplicate:
     assert store.get(key) == old
@@ -124,7 +134,7 @@ else:
 <p class="kicker">05 / Conflicts</p>
 <h2 id="title-5">Reject a stale change</h2>
 <p><code>replace</code> takes two Items. The first is the version you read. The second is the version you want to save. The store checks the first one before writing.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L47-L53">examples/python/edit.py · L47–53</a></figcaption><pre><code>store.replace(old, new)
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L47-L53">examples/python/edit.py · L47–53</a></figcaption><pre><code>store.replace(old, new)
 try:
     store.replace(old, old)
 except Conflict:
@@ -140,7 +150,7 @@ else:
 <p class="kicker">06 / Deletion</p>
 <h2 id="title-6">Remove the expected version</h2>
 <p>Removing an Item also requires the version you expect to find. The example first attempts to delete the outdated version. It then deletes the saved one.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/edit.py#L60-L67">examples/python/edit.py · L60–67</a></figcaption><pre><code>try:
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/edit.py#L60-L67">examples/python/edit.py · L60–67</a></figcaption><pre><code>try:
     store.remove(old)
 except Conflict:
     assert store.get(key) == new
@@ -161,13 +171,13 @@ B 900</code></pre></figure>
 <figure class="listing"><figcaption>Terminal</figcaption><pre><code>python -m pip install -r requirements.txt
 python history.py</code></pre></figure>
 <p>Save a complete set before the change and another after it. <code>codec</code> validates both sets against the account model.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/history.py#L37-L41">examples/python/history.py · L37–41</a></figcaption><pre><code>with duckdb.connect(":memory:") as db:
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/history.py#L37-L41">examples/python/history.py · L37–41</a></figcaption><pre><code>with duckdb.connect(":memory:") as db:
     archive = DuckArchive(db, codec)
     archive.initialize()
     archive.capture("before", rows)
     archive.capture("after", updated)</code></pre></figure>
 <p>Select a version by name before reading the key.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/history.py#L45-L48">examples/python/history.py · L45–48</a></figcaption><pre><code>before = archive.at("before")
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/history.py#L45-L48">examples/python/history.py · L45–48</a></figcaption><pre><code>before = archive.at("before")
 after = archive.at("after")
 assert amount(before, "A", 0) == 1250
 assert amount(after, "A", 0) == 1300</code></pre></figure>
@@ -177,21 +187,486 @@ assert amount(after, "A", 0) == 1300</code></pre></figure>
 <p class="kicker">08 / Output</p>
 <h2 id="title-8">Limit the fields you share</h2>
 <p>A stored entry includes both <code>memo</code> and <code>cents</code>. The sample model defines an <code>amount</code> view that permits just the amount.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/history.py#L25-L26">examples/python/history.py · L25–26</a></figcaption><pre><code>view = project(model, old.to_dict(), "amount")
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/history.py#L25-L26">examples/python/history.py · L25–26</a></figcaption><pre><code>view = project(model, old.to_dict(), "amount")
 assert view["fields"] == {"cents": 1250}</code></pre></figure>
 <p>The <code>project</code> function comes from <code>fjell_schema</code>. The returned view includes a key and metadata. To send only the amount to a screen, use the <code>fields</code> dictionary after checking access.</p>
 <figure class="listing"><figcaption>JSON</figcaption><pre><code>{"cents": 1250}</code></pre></figure>
 <figure class="scene"><img src="assets/books.jpg" alt="A small collection of books" width="758" height="502" loading="lazy"/><figcaption>Use a named report for a fixed value and the current store for a live value. Label the version on screen so the reader knows which amount they are seeing.</figcaption></figure>
 <div class="note"><strong>A useful test</strong><p>Read both versions for B. Each must return 900. A change to A must leave the other account alone.</p></div>
 <a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-9" aria-labelledby="title-9" tabindex="-1">
+<p class="kicker">09 / Reproducibility</p>
+<h2 id="title-9">Identify the interpreter</h2>
+<p>A terminal, notebook and coding agent can each start a different Python. Before diagnosing a missing method, collect a small inventory from the same environment that executed the reader. Run these commands in the Python example directory.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>python -V
+python -m pip --version
+python -m pip show -f fjell-lib
+python -m pip check</code></pre></figure>
+<p>The installer running through <code>python -m pip</code> belongs to that interpreter. The distribution listing identifies a version and installed files. The dependency check can find incompatible or missing declared requirements. It cannot tell you that a local file with the same module name shadows an installed one.</p>
+<div class="note" data-prompt=""><strong>Prompt for Claude Code</strong><p>Inspect the interpreter for this checkout. Compare the selected module location with its distribution files. Identify any local module that would take precedence. Report relative paths only. Leave the environment unchanged until you can explain the discrepancy.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-10" aria-labelledby="title-10" tabindex="-1">
+<p class="kicker">10 / Reproducibility</p>
+<h2 id="title-10">Read metadata without importing</h2>
+<p>A distribution name can differ from the Python name you import. The distribution here is <code>fjell-lib</code>. The module is <code>fjell_lib</code>. You can inspect the former with the standard library before executing package initialization code.</p>
+<figure class="listing"><figcaption>Example</figcaption><pre><code>from importlib.metadata import distribution
+dist = distribution("fjell-lib")
+print(dist.version)
+for path in dist.files or ():
+    if path.name == "FJELL_AGENT.json":
+        print(path)</code></pre></figure>
+<p>Run those lines in the selected interpreter. A guide-bearing wheel lists the module's <code>guides</code> directory. A source revision pinned before the guide release may print only a version. Editable installs can describe a pointer to a source tree instead of listing all its files.</p>
+<p>Distinguish “file absent in this distribution” from “package unavailable.” The first can still be usable with matching reference documentation. The second requires you to solve the installation problem before claiming anything about the running program.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-11" aria-labelledby="title-11" tabindex="-1">
+<p class="kicker">11 / Reproducibility</p>
+<h2 id="title-11">Follow the Git revision</h2>
+<p>The introductory requirements install three Fjell projects from Git. Their dependency declarations can bring in additional projects. Read <code>first.txt</code> for the first example and <code>requirements.txt</code> for the optional reporting installation.</p>
+<p>A Git dependency can keep the same preview version across several commits. Inspect the selected commit as well as the version. Python packaging can record direct-source information in <code>direct_url.json</code> within the installed distribution metadata.</p>
+<h3>Compare the evidence</h3>
+<p>From the root of the checkout, inspect the brief for the memory store. Its evidence section records a full source revision and a test path. Compare the revision with the manifest in this edition.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>python3 scripts/brief.py python-lib --section contract</code></pre></figure>
+<p>Ask an agent for just the matching commit, project name and test path. A raw environment dump can include unrelated package locations and private registry information. It also adds little to the decision about this one library.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-12" aria-labelledby="title-12" tabindex="-1">
+<p class="kicker">12 / Reproducibility</p>
+<h2 id="title-12">Start with one contract</h2>
+<p>In <code>fjell_core</code>, <code>Reader</code> describes the operation needed to obtain an Item by key. A <code>Store</code> adds creation, replacement and removal. A <code>Collection</code> adds a way to page through children. Each step gives the caller more capabilities and asks more of the implementation.</p>
+<table><thead><tr><th scope="col">Job</th><th scope="col">Sufficient interface</th></tr></thead><tbody><tr><th scope="row">Fetch one amount</th><td>Reader</td></tr><tr><th scope="row">Apply a guarded edit</th><td>Store</td></tr><tr><th scope="row">Enumerate a roster</th><td>Collection</td></tr></tbody></table>
+<p>A function that only reads an amount can take a reader. That makes it possible to test against a memory store and later against a named archive reader. The application's argument still has to obey the expected behavior at runtime. A type annotation alone cannot guarantee a correct result.</p>
+<div class="note" data-prompt=""><strong>Agent task</strong><p>Look at the function <code>amount</code> in <code>first.py</code>. Identify the only store operation it invokes. Suggest the narrowest useful annotation and one test double that would expose a wrong parent.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-13" aria-labelledby="title-13" tabindex="-1">
+<p class="kicker">13 / Reproducibility</p>
+<h2 id="title-13">Keep an immutable snapshot</h2>
+<p>The Python <code>Item</code> represents one complete snapshot. Calling <code>to_dict()</code> returns a fresh document. Mutating the returned dictionary does not change the Item held by the store. That distinction makes it possible to compare a proposed edit with the original.</p>
+<figure class="listing"><figcaption>Example</figcaption><pre><code>before = store.get(key)
+assert before is not None
+draft = before.to_dict()
+draft["cents"] = 1300
+assert before.to_dict()["cents"] == 1250</code></pre></figure>
+<p>These lines assume the original account A fixture. Build a new Item from the proposed document after applying the appropriate validation and event time. Use the original snapshot as the expected value in the write.</p>
+<p>If a model proposes storing the same mutable dictionary in two places, ask it to change a nested field in one copy. Inspect the other copy immediately. A shallow copy of a dictionary can still share a nested event object, which makes an apparently independent test misleading.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-14" aria-labelledby="title-14" tabindex="-1">
+<p class="kicker">14 / Input</p>
+<h2 id="title-14">Draw a line around JSON</h2>
+<p>The first example uses <code>loads</code> from <code>fjell_types</code>. Its job is to read a set of Items. A structurally valid Item can still contain an amount or field that violates your business model. Use the domain schema where those rules matter.</p>
+<p>For the account fixture, <code>cents</code> is an integer and <code>memo</code> is text. For a roster registration, the shirt must lie in a particular range. Identical JSON mechanics carry different domain obligations.</p>
+<table><thead><tr><th scope="col">Layer</th><th scope="col">Example failure</th></tr></thead><tbody><tr><th scope="row">Decoder</th><td>Truncated input</td></tr><tr><th scope="row">Item</th><td>Invalid key or event structure</td></tr><tr><th scope="row">Domain</th><td>Wrong field type or invalid shirt</td></tr><tr><th scope="row">Policy</th><td>Valid edit outside the caller's grant</td></tr></tbody></table>
+<p>Have the agent provide one synthetic example for each. Check the last layer reached and whether any write happened. A test that catches a broad exception might accept an import failure as evidence of correct authorization.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-15" aria-labelledby="title-15" tabindex="-1">
+<p class="kicker">15 / Input</p>
+<h2 id="title-15">Check Boolean values explicitly</h2>
+<p>Python's <code>bool</code> is a subclass of <code>int</code>. A predicate using <code>isinstance(value, int)</code> accepts <code>True</code>. Equality can make that look harmless because <code>True == 1</code>. A database or another language may preserve the distinction.</p>
+<p>In the roster exercise, a successful player number must be an integer from 1 through 99. A Boolean must fail even though it could be represented by the first allowed integer.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L101-L108">examples/python/office.py · L101–108</a></figcaption><pre><code>for bad in (0, 100, True):
+    try:
+        edit(record, bad, home)
+    except Invalid:
+        pass
+    else:
+        raise RuntimeError("Invalid shirt accepted")
+assert require(desk, zero) == record</code></pre></figure>
+<p>The last assertion checks that the stored snapshot is unchanged. Rejecting the value after an edit has already reached the store would leave an incorrect record behind.</p>
+<div class="note"><strong>Test idea</strong><p>Add the valid values 1 and 99 in separate cases. A validator that rejects everything will pass the three negative cases while breaking legitimate registrations.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-16" aria-labelledby="title-16" tabindex="-1">
+<p class="kicker">16 / Input</p>
+<h2 id="title-16">Model more than one parent</h2>
+<p>Run <code>python office.py</code> in the Python example directory after installing the full requirements. The exercise uses a team, a text season ID and a numeric registration ID. Obtain the registration's parent first.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L38-L44">examples/python/office.py · L38–44</a></figcaption><pre><code>home = season("harbor")
+away = season("summit")
+members = desk.children("registration", home)
+zero = home.child("registration", 0)
+other = away.child("registration", 0)
+assert zero != other
+assert len(members) == 4</code></pre></figure>
+<p>The function <code>season</code> starts with a team key and adds <code>"2026"</code> as a child. A registration beneath that key carries season first and team second in its locations. The same number under summit is a different registration.</p>
+<p>Team identity alone would be insufficient for a grant covering just one season. Construct a grant for harbor in 2025 and try editing the harbor record in 2026. The team comparison passes but the parent-key comparison fails. The script exercises that exact distinction.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-17" aria-labelledby="title-17" tabindex="-1">
+<p class="kicker">17 / Input</p>
+<h2 id="title-17">Check both identity and absence</h2>
+<p>The helper <code>require</code> in <code>office.py</code> reads a key and raises a lookup error if the record is absent or its returned key differs from the requested one. That is a useful contract for a fixed fixture that is supposed to be complete.</p>
+<p>A public search may need a different response. An ordinary missing entry might be a valid outcome. Receiving a record under the wrong key is a data-integrity problem. Stop processing and investigate the reader before returning any fields from it.</p>
+<ol class="path"><li><small>Requested</small> <strong>Harbor, 0</strong></li><li><small>Returned</small> <strong>Summit, 0</strong></li><li><small>Decision</small> <strong>Reject</strong></li></ol>
+<div class="note" data-prompt=""><strong>Prompt for ChatGPT</strong><p>Given the Reader interface and this helper, design a stub that returns the wrong registration with the right local ID. Show how a test of the shirt alone could pass for both teams. Which full-key assertion would prevent the mix-up?</p></div>
+<p>A plausible payload makes this error harder to see. In the roster fixture both teams initially have a registration wearing shirt 7.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-18" aria-labelledby="title-18" tabindex="-1">
+<p class="kicker">18 / Policy</p>
+<h2 id="title-18">Guard the change you intend</h2>
+<p>The program <code>policy.py</code> wraps a real <code>MemoryStore</code> with a Fjell <code>Library</code>. The rule permits only replacements of entries under account A. It accepts a whole number of cents, applies a fixed example timestamp and compares the complete candidate.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L28-L40">examples/python/policy.py · L28–40</a></figcaption><pre><code>def may_replace(before, after):
+    if before is None or after is None:
+        return False
+    if before.key.kt != "entry":
+        return False
+    if before.key.parent() != ACCOUNT:
+        return False
+    cents = after.to_dict().get("cents")
+    if type(cents) is not int or abs(cents) &gt; LIMIT:
+        return False
+    return candidate(before, cents) == after</code></pre></figure>
+<p>The helper <code>candidate</code> starts with the original document and changes just the amount and the update time. Comparing it with the proposed result rejects a simultaneous change to the memo. The library also requires the replacement to retain identity.</p>
+<div class="note"><strong>Try the example</strong><p>Run <code>python policy.py</code> in the example directory. The policy accepts zero, rejects an unrelated field change and leaves account B intact. The fixed timestamp is a fixture detail.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-19" aria-labelledby="title-19" tabindex="-1">
+<p class="kicker">19 / Policy</p>
+<h2 id="title-19">Separate read and write policy</h2>
+<p>The <code>Library</code> in this version invokes its policy for create, replace and remove. Its <code>get</code> checks the identity of the returned Item. It does not invoke that write policy to decide whether the caller may read the record.</p>
+<p>The exercise reads B's entry to confirm that a denied replacement left it intact. A user-facing endpoint for A must apply its read grant before it attempts that lookup. A restricted view controls which fields are returned after that decision.</p>
+<table><thead><tr><th scope="col">Boundary</th><th scope="col">Obligation</th></tr></thead><tbody><tr><th scope="row">Read service</th><td>Establish the caller's permitted owners.</td></tr><tr><th scope="row">Library</th><td>Evaluate the proposed mutation.</td></tr><tr><th scope="row">Store</th><td>Apply the condition to current data.</td></tr><tr><th scope="row">Projection</th><td>Expose only the selected fields.</td></tr></tbody></table>
+<div class="note" data-prompt=""><strong>Ask the agent</strong><p>Trace one allowed read and one forbidden edit. List the checks in execution order. If you reuse the write policy as a read filter, show precisely where the code calls it.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-20" aria-labelledby="title-20" tabindex="-1">
+<p class="kicker">20 / Policy</p>
+<h2 id="title-20">Observe attempted writes</h2>
+<p>Reading an unchanged record after a rejection is reassuring. It does not tell you whether the system sent a forbidden change to the store and then reversed it. The <code>Observed</code> store in <code>policy.py</code> keeps a list of attempts to replace a record.</p>
+<p>It subclasses the memory implementation for the exercise. Its replacement method appends the expected key and delegates to the original method. After a denied edit the test expects the list to be empty. After a permitted zero-cent change the list contains A/0 exactly once.</p>
+<h3>Why this matters</h3>
+<p>An attempted write can trigger a hook before it fails. A compensating edit may restore a value while leaving a notification or external side effect behind. Count actions at the boundary whose behavior matters.</p>
+<p>Ask the agent which operations the example actually observes. It instruments replacement only. If you need evidence about attempted creates and removals too, add independent counters for those methods and start measuring after seeding the fixture.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-21" aria-labelledby="title-21" tabindex="-1">
+<p class="kicker">21 / Policy</p>
+<h2 id="title-21">Patch a narrow field set</h2>
+<p>For the team example an authorized operator may change the shirt number. The caller supplies the proposed number and a trusted grant for one team and season. It cannot replace the player reference, key or start date in the same request.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L78-L88">examples/python/office.py · L78–88</a></figcaption><pre><code>def edit(old: Item, shirt: int, grant: Key) -&gt; Item:
+    if old.key.parent() != grant:
+        raise PermissionError
+    fields = {"shirt": shirt}
+    raw = patch(model, old.to_dict(), fields, ["shirt"])
+    raw["events"]["updated"]["at"] = (
+        "2026-06-20T10:00:00.000Z"
+    )
+    return Item(raw)</code></pre></figure>
+<p>Here the grant check compares full parent keys. The schema receives an explicit list of writable fields. Only after that call succeeds does the function set the new event time and construct an Item.</p>
+<p>Keep a distinction between preparing a candidate and committing it. The function returns a value. A caller still has to submit it with the expected original or handle the possibility that somebody else edited the registration in between.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-22" aria-labelledby="title-22" tabindex="-1">
+<p class="kicker">22 / Policy</p>
+<h2 id="title-22">Preserve a winning edit</h2>
+<p>Two edits start with shirt 7. One proposes 17 and one proposes 19. The first replacement succeeds. The second supplies the same original snapshot and should conflict with the value that is now stored.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L112-L120">examples/python/office.py · L112–120</a></figcaption><pre><code>winner = edit(record, 17, home)
+late = edit(record, 19, home)
+desk.replace(record, winner)
+try:
+    desk.replace(record, late)
+except Conflict:
+    assert require(desk, zero) == winner
+else:
+    raise RuntimeError("The late edit won")</code></pre></figure>
+<p>The important assertion compares the stored result with the winner. A failure to save 19 would be insufficient evidence if the implementation had already lost 17.</p>
+<p>A client can offer to reload the new record and let an authorized operator decide whether to reapply a change. An automatic loop that keeps refreshing the expected value and resubmitting the old intent can quietly turn a conflict into an overwrite.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-23" aria-labelledby="title-23" tabindex="-1">
+<p class="kicker">23 / Concurrency</p>
+<h2 id="title-23">Bring two writers together</h2>
+<p>A sequential test establishes how stale data is handled. To exercise overlapping calls in one Python process, give two threads a barrier. Both have to finish reading and constructing their candidates before either can attempt a replacement.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L86-L98">examples/python/policy.py · L86–98</a></figcaption><pre><code>ready = Barrier(2, timeout=10)
+
+def write(value):
+    old = boundary.get(KEY)
+    assert old is not None
+    new = candidate(old, value)
+    ready.wait()
+    try:
+        boundary.replace(old, new)
+    except Conflict:
+        return None
+    return new</code></pre></figure>
+<p>The ten-second limit turns an abandoned barrier into a visible failure. The code catches only the expected conflict. A decoding error or an unexpected exception must reach the test runner.</p>
+<p>This test shares one <code>MemoryStore</code>. Its lock coordinates those threads. The exercise tells you nothing about two different processes that each hold an independent copy. Use separate database connections for that claim.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-24" aria-labelledby="title-24" tabindex="-1">
+<p class="kicker">24 / Concurrency</p>
+<h2 id="title-24">Test the winner, whoever it is</h2>
+<p>The test hands each worker a different amount. Scheduling determines which candidate the store accepts. The test should care about the number of winners and the final state. It has no reason to demand that the first submitted worker wins.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L101-L106">examples/python/policy.py · L101–106</a></figcaption><pre><code>with ThreadPoolExecutor(max_workers=2) as pool:
+    results = list(pool.map(write, [1300, 1400]))
+winners = [r for r in results if r is not None]
+assert len(winners) == 1
+assert shared.get(KEY) == winners[0]
+assert shared.get(OTHER) == other</code></pre></figure>
+<p>The comparison with B matters because B has the same local number. A lock can serialize every call and still protect the wrong record if the index omits its owner.</p>
+<div class="note" data-prompt=""><strong>Review prompt</strong><p>Run this in the intended virtual environment. Report the number of successes and conflicts and show which value the store kept. Explain why a fixed sleep between two calls would be weaker evidence. Name one property the thread test cannot establish for a remote database.</p></div>
+<p>For a useful follow-up, repeat the race with the same candidate in both calls and write down the desired semantics of that retry first.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-25" aria-labelledby="title-25" tabindex="-1">
+<p class="kicker">25 / Concurrency</p>
+<h2 id="title-25">Transfer an immutable record</h2>
+<p>The <code>copy_verified</code> helper in <code>fjell_core</code> reads an original, attempts a create and compares both stores with that original. An existing identical record can be recognized as a retry. A divergent copy raises a conflict.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L114-L125">examples/python/policy.py · L114–125</a></figcaption><pre><code>assert copy_verified(shared, destination, KEY)
+assert not copy_verified(shared, destination, KEY)
+winner = winners[0]
+assert destination.get(KEY) == winner
+revised = candidate(winner, 1500)
+destination.replace(winner, revised)
+try:
+    copy_verified(shared, destination, KEY)
+except Conflict:
+    assert destination.get(KEY) == revised
+else:
+    raise AssertionError("divergence ignored")</code></pre></figure>
+<p>The example seeds the account first. It then deliberately changes the destination to 1500. The final copy attempt must preserve that edit and the source must still hold the winner of the earlier race.</p>
+<p>The helper copies one Item and assumes an authoritative, stable source. It cannot make two independent stores commit atomically. A complete migration also needs a plan for parents, references and changes during the scan.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-26" aria-labelledby="title-26" tabindex="-1">
+<p class="kicker">26 / Concurrency</p>
+<h2 id="title-26">Know when equality runs out</h2>
+<p>A conditional replacement compares the expected snapshot with current data. Consider a record that changes from 1250 to 1300 and then returns to 1250 before an old client writes. Does the final snapshot still reveal the intervening change?</p>
+<p>If the event metadata or a durable revision differs, the comparison can detect it. If every compared field has returned to its original value, a snapshot comparison alone has lost that information.</p>
+<figure class="listing"><figcaption>Example</figcaption><pre><code>First read       1250, revision 3
+First edit       1300, revision 4
+Second edit      1250, revision 5
+Old expectation  1250, revision 3</code></pre></figure>
+<p>Ask whether the rule protects the current value or the entire history of edits. When an intervening change matters, require a monotonic revision or an equivalent store guarantee. Two edits that share a timestamp can expose the weakness of treating a low-resolution clock as that revision.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-27" aria-labelledby="title-27" tabindex="-1">
+<p class="kicker">27 / Querying</p>
+<h2 id="title-27">Read a roster in pages</h2>
+<p>The full harbor roster has four registrations in this fixture. The example reads two pages and compares their concatenation with the complete list. It also checks the parent of every result.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L47-L52">examples/python/office.py · L47–52</a></figcaption><pre><code>first_page = desk.children("registration", home, limit=2)
+rest = desk.children(
+    "registration", home, limit=2, offset=2
+)
+assert first_page + rest == members
+assert all(row.key.parent() == home for row in members)</code></pre></figure>
+<p>This works because the underlying collection remains unchanged during the three reads. If an insertion moves an existing record ahead of the second offset, the next page can repeat a row or miss a new one.</p>
+<p>The memory implementation sorts by the key's token. That gives a reproducible order for this purpose. It is a different choice from sorting a public roster by player name or shirt. Give the agent the required sort fields and a unique tie breaker before asking it to build the next page.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-28" aria-labelledby="title-28" tabindex="-1">
+<p class="kicker">28 / Querying</p>
+<h2 id="title-28">Follow one reference</h2>
+<p>The roster registration is contained by a particular season and team. The player it names has an independent identity. In the fixture you can read the player's key from the registration and fetch a separate directory view.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L71-L73">examples/python/office.py · L71–73</a></figcaption><pre><code>person = require(desk, record.reference("player"))
+public = project(model, person.to_dict(), "directory")
+assert public["fields"]["name"] == "Mina Solberg"</code></pre></figure>
+<p>This separation explains why a roster edit need not update the player's name. Conversely, a change to a name can appear everywhere that reads the current directory view. A historical report may need the name as it stood at match time. Decide which answer the report promises before choosing the reader.</p>
+<div class="note" data-prompt=""><strong>Ask the agent</strong><p>Trace the player lookup and the registration lookup separately. Add a missing player to a synthetic case and state what the caller should see. Show where a real access policy would decide whether the directory view is allowed.</p></div>
+<p>Following a reference gives you an address. The application has to establish access to the target.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-29" aria-labelledby="title-29" tabindex="-1">
+<p class="kicker">29 / Querying</p>
+<h2 id="title-29">Count the work behind a list</h2>
+<p>The roster contains four members. A loop that resolves a player for each membership can issue four additional reads. A small in-memory example can make this look free. Across a network the same pattern may dominate response time.</p>
+<p>Count the distinct player references on the requested page. Look for an authorized bulk operation on the actual reader. If it has only <code>get</code>, consider a request-scoped map for repeated lookups. Reassociate results by full key and preserve the original roster order.</p>
+<table><thead><tr><th scope="col">Situation</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row">Same player twice</th><td>The allowed lookup can be reused within its scope.</td></tr><tr><th scope="row">Missing target</th><td>The next name stays on its own row.</td></tr><tr><th scope="row">Separate grant</th><td>An earlier result never crosses into a different scope.</td></tr></tbody></table>
+<p>Ask the agent to count calls before and after the change and compare the projected list exactly. Avoid adding a process-wide cache to solve one short loop.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-30" aria-labelledby="title-30" tabindex="-1">
+<p class="kicker">30 / Querying</p>
+<h2 id="title-30">Build a public card</h2>
+<p>A registration carries more information than the team sheet needs. The schema defines a roster view with two fields. The exercise checks those fields with exact equality.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L62-L67">examples/python/office.py · L62–67</a></figcaption><pre><code>record = require(desk, zero)
+card = project(model, record.to_dict(), "roster")
+assert card["fields"] == {
+    "position": "Forward",
+    "shirt": 7,
+}</code></pre></figure>
+<p>The returned object can also describe the view and the key of the source Item. Passing <code>card</code> through to a public endpoint has different consequences from passing <code>card["fields"]</code>. Inspect both objects and decide which is appropriate.</p>
+<p>For a useful regression, add a private synthetic field that the domain permits and repeat the projection. It should have no effect on the visible card. If the domain forbids that extra field, check rejection separately and use an existing private field for the projection test.</p>
+<div class="note"><strong>Review question</strong><p>Would a logging statement, a cached copy or an exception still carry fields that the final projection leaves out?</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-31" aria-labelledby="title-31" tabindex="-1">
+<p class="kicker">31 / Reporting</p>
+<h2 id="title-31">Choose the point in time</h2>
+<p>A coach asks who wore shirt 7 in a completed match. The current roster lists shirt 17 for that player. Both facts can be correct. Your reader needs to select the record whose meaning matches the question.</p>
+<table><thead><tr><th scope="col">Question</th><th scope="col">Authoritative source in this example</th></tr></thead><tbody><tr><th scope="row">What does the registration say now?</th><td>Current registration for this team and season</td></tr><tr><th scope="row">What was issued for match m42?</th><td>Appearance under the match key</td></tr><tr><th scope="row">What did the earlier export contain?</th><td>Registration in the earlier named archive</td></tr></tbody></table>
+<p>Label the chosen version on the report and include it in any cache key. “Latest” is convenient when an operator asks for the current roster. It makes a poor reproducibility guarantee for a historical report.</p>
+<div class="note" data-prompt=""><strong>Agent brief</strong><p>Point to the two keys and one archive label needed to explain why the same player has two valid shirt numbers. Predict what should stay unchanged after editing the current registration.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-32" aria-labelledby="title-32" tabindex="-1">
+<p class="kicker">32 / Reporting</p>
+<h2 id="title-32">Close an edition in DuckDB</h2>
+<p>The office example builds a validated set of Items using a <code>StoreCodec</code> for the cup model. It saves the original records and the set after the edit under separate capture names.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L125-L132">examples/python/office.py · L125–132</a></figcaption><pre><code>updated = [require(desk, row.key) for row in rows]
+with duckdb.connect(":memory:") as db:
+    archive = DuckArchive(db, codec)
+    archive.initialize()
+    archive.capture("whistle", rows)
+    archive.capture("june20", updated)
+    before = archive.at("whistle")
+    after = archive.at("june20")</code></pre></figure>
+<p>Each selected archive is a reader for one closed set. Choosing it before querying makes the version explicit throughout the report. A fresh in-memory connection keeps the example self-contained and means the data disappears when that connection closes.</p>
+<p>A durable report needs a persistent database, an agreed snapshot boundary and an access policy. Capturing a list copied from a changing live store can still give you an inconsistent starting point. The named capture preserves what it was given.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-33" aria-labelledby="title-33" tabindex="-1">
+<p class="kicker">33 / Reporting</p>
+<h2 id="title-33">Refuse a reused capture name</h2>
+<p>A report carries a label so a reader can reconstruct it later. Replacing the content under the label would make earlier citations unreliable. The program deliberately tries to capture the newer data under the first name.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L135-L141">examples/python/office.py · L135–141</a></figcaption><pre><code>try:
+    archive.capture("whistle", updated)
+except Duplicate:
+    pass
+else:
+    raise RuntimeError("Replaced a closed edition")
+assert before.verify() == after.verify() == 27</code></pre></figure>
+<p>Both sets contain 27 verified records. Count equality is useful for detecting dropped objects. It cannot distinguish a shirt correction from an unintended player transfer.</p>
+<p>The program compares the Items at every original address across both editions. Exactly one registration differs. That comparison also forces the example to detect a missing original key. For an operation that intentionally adds or removes records, compare both key sets first and account for each added or removed address.</p>
+<div class="note" data-prompt=""><strong>Prompt for an agent</strong><p>Show the exact set of changed keys, the direction of each change and the record that proves the old edition remained readable.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-34" aria-labelledby="title-34" tabindex="-1">
+<p class="kicker">34 / Reporting</p>
+<h2 id="title-34">Check the business answer</h2>
+<p>The last checks in <code>office.py</code> compare a current field, a historical field and a match total. They link the storage exercise to questions an operator can answer.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/office.py#L151-L157">examples/python/office.py · L151–157</a></figcaption><pre><code>game = Key("match", "m42")
+worn = game.child("appearance", 0)
+assert require(before, zero).to_dict()["shirt"] == 7
+assert require(after, zero).to_dict()["shirt"] == 17
+assert require(after, worn).to_dict()["shirt"] == 7
+goals = after.total("appearance", game, "goals")
+assert goals == 3</code></pre></figure>
+<p>The appearance's shirt remains 7 because it records what happened in the match. Updating the current registration to 17 must leave the completed event alone. The number of goals for m42 is still three.</p>
+<p>A total by itself could pass if two goal counts were swapped. Keep the individual identity checks that matter to your application. For a player-level report, add an assertion for the goals credited to each permitted player.</p>
+<p>Run the exercise again in a clean interpreter. It should reproduce the same three facts from the fixtures without a persistent database or a server.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-35" aria-labelledby="title-35" tabindex="-1">
+<p class="kicker">35 / Relational mapping</p>
+<h2 id="title-35">Map a key into a join</h2>
+<p>The separate <code>crossing.py</code> example uses SQLite with foreign keys enabled. The registrations table connects a team and season to a player. Read the primary and foreign key constraints together.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/crossing.py#L29-L41">examples/python/crossing.py · L29–41</a></figcaption><pre><code>CREATE TABLE registrations(
+  club TEXT NOT NULL,
+  season TEXT NOT NULL,
+  number INTEGER NOT NULL,
+  player TEXT NOT NULL REFERENCES players,
+  shirt INTEGER NOT NULL CHECK(shirt BETWEEN 1 AND 99),
+  position TEXT NOT NULL,
+  starts TEXT NOT NULL,
+  ends TEXT,
+  events TEXT NOT NULL,
+  PRIMARY KEY(club,season,number),
+  FOREIGN KEY(club,season) REFERENCES seasons
+);</code></pre></figure>
+<p>The three primary key columns identify a registration. The player reference points elsewhere. A foreign key to the parent uses both club and season, so a season belonging to another club cannot satisfy it.</p>
+<p>The event object remains encoded in one column. Whether to split that column depends on what the application needs to query and which timestamps must retain their exact representation.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-36" aria-labelledby="title-36" tabindex="-1">
+<p class="kicker">36 / Relational mapping</p>
+<h2 id="title-36">Reconstruct the parents</h2>
+<p>Run <code>python crossing.py</code> with the complete requirements. Follow the code that turns a row back into a registration. It has to reconstruct the same parent sequence as the original document even though the table lists club before season.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/crossing.py#L74-L77">examples/python/crossing.py · L74–77</a></figcaption><pre><code>team = Key("team", r["club"])
+owner = team.child("season", r["season"])
+key = owner.child("registration", r["number"])
+player = Key("player", r["player"])</code></pre></figure>
+<p>The helper starts with a team and adds children. The resulting key carries its nearest parent first. The database order of columns is a physical choice that should stay inside the mapping layer.</p>
+<p>Ask for a test with the same registration number and season at two teams. The query must bind both parent values. A reader that uses the local number alone could return a perfectly valid registration belonging to a different team.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-37" aria-labelledby="title-37" tabindex="-1">
+<p class="kicker">37 / Relational mapping</p>
+<h2 id="title-37">Pack a portable document</h2>
+<p>The example <code>quick.py</code> introduces another hierarchy. Here a statement belongs to an account and an entry belongs to that statement. The codec is bound to a domain model and an application namespace.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/quick.py#L18-L26">examples/python/quick.py · L18–26</a></figcaption><pre><code>codec = StoreCodec(model, "travel")
+rows = codec.snapshot(raw)
+owner = Key("account", "acct-7").child(
+    "statement", "2026-11"
+)
+key = owner.child("entry", 0)
+first = next(row for row in rows if row.key == key)
+packet = codec.pack(first)
+item = codec.unpack(packet.body, key)</code></pre></figure>
+<p>The caller supplies the expected address to <code>unpack</code>. That gives the reader an independent check on whether it received the correct document. The whole Item should equal the original after the round trip, including the parent array and events.</p>
+<p>The word “portable” describes the logical representation in this example. Do not infer that one adapter's physical file names, indexes or collision behavior transfer to every store. Verify those properties on each destination you actually use.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-38" aria-labelledby="title-38" tabindex="-1">
+<p class="kicker">38 / Relational mapping</p>
+<h2 id="title-38">Refuse a misplaced document</h2>
+<p>A file can contain perfectly valid JSON at the wrong address. A shape check may accept it. Tell the decoder which key the application asked for and verify that the stored body agrees.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/quick.py#L43-L48">examples/python/quick.py · L43–48</a></figcaption><pre><code>try:
+    codec.unpack(packet.body, owner.child("entry", 1))
+except Invalid:
+    pass
+else:
+    raise RuntimeError("Wrong key accepted")</code></pre></figure>
+<p>The body belongs to entry 0. The caller asks for entry 1 under the same owner. The test catches the expected validation error and reports failure if the decoder returns normally.</p>
+<div class="note" data-prompt=""><strong>Brief for a second agent</strong><p>Design a second mismatch with an unchanged local entry number and a changed statement. Identify the exception the codec should report. Then show a valid round trip for that second address so that a reader that rejects every input would fail the exercise.</p></div>
+<p>If you quarantine a malformed record during import, preserve a safe reference to its source position. Avoid exposing its contents in a user-visible error.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-39" aria-labelledby="title-39" tabindex="-1">
+<p class="kicker">39 / Relational mapping</p>
+<h2 id="title-39">Treat units as part of the data</h2>
+<p>The travel statement in <code>quick.py</code> uses integer minor units and a currency code. Selecting every entry with the right kind is insufficient. The calculation needs a particular statement and a compatible unit.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/quick.py#L33-L39">examples/python/quick.py · L33–39</a></figcaption><pre><code>entries = [
+    row.to_dict()
+    for row in rows
+    if row.key.kt == "entry" and row.key.parent() == owner
+]
+assert {row["currency"] for row in entries} == {"USD"}
+total = sum(row["amountMinor"] for row in entries)</code></pre></figure>
+<p>The assertion checks that the nonempty set contains only USD. The sum then has an unambiguous meaning for this sample. In application code, use explicit validation for unexpected currencies and decide what an empty set should mean. Python can remove assertions in optimized mode.</p>
+<p>A database may be able to compute the same sum efficiently. Compare the selected keys as well as the number returned. Two wrong rows of equal value can leave the total unchanged. Ask the agent to preserve the parent predicate and currency rule in any SQL translation.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-40" aria-labelledby="title-40" tabindex="-1">
+<p class="kicker">40 / Application</p>
+<h2 id="title-40">Choose a session boundary</h2>
+<p>A Python service can keep a reader in memory across several calls. A Streamlit application can rerun its script after each interaction. In either case, decide which facts belong to one session and which can safely be shared.</p>
+<p>A database connection pool may be shared with appropriate safeguards. A form containing a prior record, a user's grant or an unpublished change belongs to a narrower scope. Include the actor, full key and approved view in the decision to reuse it.</p>
+<table><thead><tr><th scope="col">Trigger</th><th scope="col">Required response</th></tr></thead><tbody><tr><th scope="row">Account changes</th><td>Discard fields belonging to the previous owner.</td></tr><tr><th scope="row">Access is removed</th><td>Stop reading and hide the editor.</td></tr><tr><th scope="row">A newer snapshot arrives</th><td>Present a conflict before saving.</td></tr></tbody></table>
+<p>Start with a fixed local grant in the exercise. For real use, check permissions at the read and write boundaries even if the interface no longer displays a button.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-41" aria-labelledby="title-41" tabindex="-1">
+<p class="kicker">41 / Application</p>
+<h2 id="title-41">Inspect a Streamlit panel</h2>
+<p>The companion <code>python-streamlit</code> project exposes <code>ItemPanel</code>. Its synthetic example uses the same roster problem. The panel receives a model, scope and actor. Rendering needs a reader, key, view and access decision. Editing additionally requires a list of writable fields and a save function.</p>
+<p>Inspect <code>examples/demo.py</code> in that project's own checkout. Follow its setup instructions in a separate environment. The book's basic installation does not include Streamlit.</p>
+<div class="note" data-prompt=""><strong>Prompt for a coding agent</strong><p>Trace the permission callback and the conditional writer. Change the harbor shirt from 7 to 17 in a test session. Confirm that the completed match and summit registration still show 7. Turn off coach access and try to submit the earlier form. Report the panel status and number of write calls.</p></div>
+<p>A display check alone misses the last case. Keeping the old form from appearing is useful. Refusing its stale submission is the behavior that protects the record.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-42" aria-labelledby="title-42" tabindex="-1">
+<p class="kicker">42 / Application</p>
+<h2 id="title-42">Make a batch response</h2>
+<p>The batch exercise receives a trusted grant and validated account-number pairs. The function delegates the actual lookup to a callable. A denied owner produces a placeholder without invoking the reader.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/batch.py#L30-L39">examples/python/batch.py · L30–39</a></figcaption><pre><code>def batch(grant, requests, read):
+    results = []
+    for owner, number in requests:
+        if owner != grant:
+            results.append(None)
+        else:
+            results.append(read(owner, number))
+    return results</code></pre></figure>
+<p>Run <code>python batch.py</code> in the example directory. The script checks both grants and then builds a separate store where A/0 contains zero. Its public JSON distinguishes zero from null. An error raised during an allowed read is allowed to propagate.</p>
+<p>The function preserves input order and repetitions. If you replace the loop with a database query, build a map of allowed results by complete key and restore those positions. A query's natural return order is a poor substitute for the request order.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-43" aria-labelledby="title-43" tabindex="-1">
+<p class="kicker">43 / Application</p>
+<h2 id="title-43">Test what never ran</h2>
+<p>The two unavailable results in the batch have different explanations. A/1 is allowed and absent. B/0 exists but is outside the A grant. A test wrapper appends each requested pair before delegating to the actual lookup.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/batch.py#L83-L85">examples/python/batch.py · L83–85</a></figcaption><pre><code>answers = batch("A", queries, read)
+assert answers == [1250, None, None, 1250]
+assert calls == [("A", 0), ("A", 1), ("A", 0)]</code></pre></figure>
+<p>The exact trace shows two visits to A/0 and one to A/1. No call reaches B. A different implementation could reuse the repeated lookup. The enduring requirement is that a denied record never reaches the reader.</p>
+<h3>Change the experiment</h3>
+<p>Ask the agent for a callable that raises a database exception whenever it is invoked. Pass a denied-only list and then an allowed list. The first should return placeholders without triggering the exception. The second should reveal the failure. A handler that returns <code>None</code> for every exception would incorrectly make the database outage look like missing data.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-44" aria-labelledby="title-44" tabindex="-1">
+<p class="kicker">44 / Field exercise</p>
+<h2 id="title-44">Review a report change</h2>
+<p>A proposed optimization reads the current registration to determine the shirt for every match appearance. This removes a field from the historical report input. The programmer notes that the player's current team and registration number still match.</p>
+<p>Use <code>office.py</code> to evaluate the proposal. Identify the field that belongs to the completed match, then find the separate field that can change with the roster. Decide whether the report should reflect an event or the latest registration.</p>
+<div class="note" data-prompt=""><strong>Agent brief</strong><p>Compare the two named editions for match m42. Report the current shirt, shirt worn in the appearance, other team's shirt and match goal total. Find an input where reading a current record would silently rewrite history. Supply a test that fails for that implementation.</p></div>
+<p>Keep the answer independent of presentation. A Streamlit panel, an exported document and a query tool should be able to check the same underlying question even if each labels the result differently.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="task-45" aria-labelledby="title-45" tabindex="-1">
+<p class="kicker">45 / Worked answer</p>
+<h2 id="title-45">Name the historical source</h2>
+<p>The completed appearance is the source for the shirt worn during the match. The current registration is the source for the next roster. The program's final line records all four observations.</p>
+<figure class="listing"><figcaption>Example</figcaption><pre><code>Harbor 17 | Summit 7 | match 7 | goals 3</code></pre></figure>
+<p>Require the result for the appearance key under match m42 after the registration edit. Reading the registration instead would yield 17. Keep the comparison with summit to expose a second error where a local registration number is used as the entire address.</p>
+<h3>Explain the decision</h3>
+<p>The older archive still lets you reconstruct the original registration, but that is a different guarantee. A player's current uniform could already have changed before the first capture. A report about a completed event should read the event's recorded facts.</p>
+<p>When you hand this back to a coding agent, include the rule, the exact test and the relevant source revision. The next change can then be judged against the same meaning.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
 <section id="sources" tabindex="-1"><p class="kicker">Notes / 04</p>
-<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.2.0">books repository at v0.2.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
-<ul class="links"><li><a href="https://github.com/fjellgrunn/books/tree/v0.2.0/examples/python">Runnable Python project</a></li><li><a href="https://github.com/fjellgrunn/python-lib">Python domain library</a></li><li><a href="https://github.com/fjellgrunn/python-schema">Schema and projections</a></li><li><a href="https://github.com/fjellgrunn/python-lib-duckdb">DuckDB archive</a></li><li><a href="https://github.com/fjellgrunn/python-streamlit">Streamlit panels</a></li><li><a href="https://github.com/fjellgrunn/python-types">Python keys and records</a></li></ul>
-<p class="credit">Timothy O'Brien · Published by Discursive · Second edition, 2026</p>
+<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.3.0">books repository at v0.3.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
+<ul class="links"><li><a href="https://github.com/fjellgrunn/books/tree/v0.3.0/examples/python">Runnable Python project</a></li><li><a href="https://github.com/fjellgrunn/python-lib">Python domain library</a></li><li><a href="https://github.com/fjellgrunn/python-schema">Schema and projections</a></li><li><a href="https://github.com/fjellgrunn/python-lib-duckdb">DuckDB archive</a></li><li><a href="https://github.com/fjellgrunn/python-streamlit">Streamlit panels</a></li><li><a href="https://github.com/fjellgrunn/python-types">Python keys and records</a></li><li><a href="https://github.com/fjellgrunn/agent-guides">Component guide reader and agent prompts</a></li></ul>
+<p class="credit">Timothy O'Brien · Published by Discursive · Third edition, 2026</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
 </article></div>
 <nav aria-label="Other volumes" class="frame more"><h2>More from the Field Library</h2>
-<div><a href="overview.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/overview.jpg?v=2"/><span>Overview</span>Fjell Basics</a><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg?v=2"/><span>Quick Start</span>Fjell Quick Start</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg?v=2"/><span>Node.js</span>Fjell for Node.js</a><a href="rust.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/rust.jpg?v=2"/><span>Rust</span>Fjell for Rust</a></div></nav>
+<div><a href="overview.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/overview.jpg?v=3"/><span>Overview</span>Fjell Basics</a><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg?v=3"/><span>Quick Start</span>Fjell Quick Start</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg?v=3"/><span>Node.js</span>Fjell for Node.js</a><a href="rust.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/rust.jpg?v=3"/><span>Rust</span>Fjell for Rust</a></div></nav>
 </main>
 <footer><div class="frame"><strong>Discursive</strong><a href="#top">Back to cover ↑</a></div></footer>
 <div class="meter" aria-hidden="true"></div>

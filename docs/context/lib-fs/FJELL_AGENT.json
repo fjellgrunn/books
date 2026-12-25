@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "lib-fs",
+  "title": "Filesystem",
+  "role": "lib-fs",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/lib-fs",
+    "channel": "npm",
+    "version": "5.0.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.",
+    "skip": "A transient computation with no reopen requirement can use the in-memory store.",
+    "boundary": "Test on the filesystem and process model you intend to use. Cross-process locking, crash recovery and network mounts require separate evidence."
+  },
+  "integration": {
+    "surface": [
+      "createContainedFilesystemLibrary2"
+    ],
+    "approach": "Start with a private temporary directory and read back through the library operations. Test the same local ID under another parent. On a duplicate compare content before deciding whether the earlier attempt succeeded.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Create two entries numbered 0 under different owners in a fresh temporary directory. Reopen the store and verify both contents.",
+    "accept": "The two locations remain distinct after reopen and A's original value is readable.",
+    "reject": "Race two creates for the same address with different amounts. Require a single winner and an unchanged winner on a subsequent duplicate.",
+    "report": "Report a directory-relative layout, the two results and the read after reopening. Discard only the test directory."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/lib-fs",
+    "revision": "0a0c2c0aad95726b12854fa537a1c7c0599caab7",
+    "referenceVersion": "5.0.1",
+    "path": "tests/operations/contained-create.test.ts",
+    "sha256": "c745aa9fce692bd77c9e656a5c0abea2f0a32822fa0ae9ba7889fce7a95da5d3",
+    "url": "https://github.com/fjellgrunn/lib-fs/blob/0a0c2c0aad95726b12854fa537a1c7c0599caab7/tests/operations/contained-create.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/operations/contained-create.test.ts"
+    ]
+  },
+  "related": [
+    "store-codec",
+    "lib",
+    "bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

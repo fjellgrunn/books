@@ -8,6 +8,7 @@ from textwrap import dedent
 from urllib.parse import urlparse
 from zipfile import ZIP_STORED, ZipFile
 
+import brief
 from bs4 import BeautifulSoup
 from digital import identifier, render_block
 from library import (
@@ -122,7 +123,8 @@ def verify():
         assert (
             record["identifier"] == identifier(book) and record["title"] == book.title
         )
-        assert record["pages"] == len(pages) + 3
+        assert len(pages) == 46 and record["pages"] == len(pages) + 4
+        assert pages[0].section == "Introduction"
         assert set(record["files"]) == {"html", "jpg", "epub", "pdf"}
         for fmt, item in record["files"].items():
             path = OUT / item["href"]
@@ -149,6 +151,7 @@ def verify():
         expected = [
             book.title,
             "Contents",
+            "Continue reading",
             *[p.title for p in pages],
             "Sources and further reading",
         ]
@@ -156,7 +159,7 @@ def verify():
         assert [pdf.get_destination_page_number(o) for o in pdf.outline] == list(
             range(len(expected))
         )
-        assert len(pdf.pages[1]["/Annots"]) >= len(pages) + 1
+        assert sum(len(pdf.pages[k]["/Annots"]) for k in (1, 2)) >= len(pages) + 1
         for n, page in enumerate(pdf.pages):
             assert tuple(page.mediabox) == (0, 0, 432, 648)
             raw = page.extract_text()
@@ -167,12 +170,12 @@ def verify():
         for i, (page, info) in enumerate(zip(pages, record["chapters"], strict=True)):
             assert (
                 info["href"] == record["files"]["html"]["href"] + "#" + page.id
-                and info["page"] == i + 3
+                and info["page"] == i + 4
             )
             assert info["title"] == page.title
             section = soup.select_one("section#" + page.id)
             assert section.h2.get_text() == page.title
-            paper = pdf.pages[i + 2]
+            paper = pdf.pages[i + 3]
             text = compact(paper.extract_text())
             links = {
                 annotation.get_object().get("/A", {}).get("/URI")
@@ -213,8 +216,16 @@ def verify():
             assert refs == [item["sha256"] for item in info["excerpts"]]
         check_epub(book, pages)
         print(book.title, "passed all three editions")
-    assert cited == set(snippets) and len(snippets) == 42
-    assert docs["edition"] == 2 and docs["source"].endswith("/tree/v0.2.0")
+    assert len(snippets) == 65
+    assert set(snippets) <= cited and len(cited) == 95
+    assert cited - set(snippets) <= {"original-" + key for key in excerpts("book")}
+    guides = brief.verified()
+    assert len(guides) == 17
+    for key in guides:
+        for section in ("prompt", *brief.FILES):
+            assert brief.excerpt(key, section).strip()
+    assert count == 230
+    assert docs["edition"] == 3 and docs["source"].endswith("/tree/v0.3.0")
     early = json.loads((ROOT / "docs/first-edition.json").read_bytes())
     assert len(early["excerpts"]) == 43
     assert {
@@ -248,7 +259,11 @@ def verify():
         seen = set()
         for chapter, full in zip(route["reading"], expanded["reading"], strict=True):
             assert full.pop("blocks") and full == chapter
-            assert chapter["url"].endswith("#task-" + str(chapter["number"]))
+            assert chapter["url"].endswith(
+                "#task-" + str(chapter["number"])
+                if chapter["number"]
+                else "#introduction"
+            )
             assert chapter["id"] not in seen
             seen.add(chapter["id"])
         assert len(seen) >= 2

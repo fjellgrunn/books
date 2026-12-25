@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-store-codec",
+  "title": "Storage format",
+  "role": "store-codec",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-store-codec",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "fjell_store_codec/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.",
+    "skip": "A local object that never becomes a storage address needs no packet encoding.",
+    "boundary": "Encoding is reversible. Treat addresses as sensitive and do not infer authenticity, secrecy or authorization from successful decoding."
+  },
+  "integration": {
+    "surface": [
+      "StoreCodec",
+      "Packet",
+      "label"
+    ],
+    "approach": "Use pack and unpack on a complete validated Item. Change only the expected owner and require an error. A successful JSON parse cannot substitute for this address check.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Encode the same entry number in two scopes. Decode each packet with its expected address, then compare complete Items and reference order.",
+    "accept": "The encoded identities differ between scopes and each verified packet reconstructs exactly one original.",
+    "reject": "Exchange the bodies while keeping both addresses fixed. Fail the read before returning either body to the application.",
+    "report": "Report fixture names, equality results and the error category for the swapped packet. Keep storage addresses out of logs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-store-codec",
+    "revision": "8a1b1aef788d1c1feeb5e18a62d392ee719eb62b",
+    "referenceVersion": "0.1.0",
+    "path": "tests/test_codec.py",
+    "sha256": "73e55fb2954527746dbba70ff0c1507ab0ca77ab986c229a21f79b121fa0c463",
+    "url": "https://github.com/fjellgrunn/python-store-codec/blob/8a1b1aef788d1c1feeb5e18a62d392ee719eb62b/tests/test_codec.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_codec.py"
+    ]
+  },
+  "related": [
+    "python-schema",
+    "python-lib-mongodb",
+    "python-lib-redis"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

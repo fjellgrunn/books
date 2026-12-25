@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "validation",
+  "title": "Input validation",
+  "role": "validation",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/validation",
+    "channel": "npm",
+    "version": "5.0.2",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.",
+    "skip": "A service that never accepts external data and has equivalent checks at this exact boundary may reuse those checks.",
+    "boundary": "A structurally valid key may still be outside the principal's scope. A separate authorization decision is required."
+  },
+  "integration": {
+    "surface": [
+      "validateComKey"
+    ],
+    "approach": "Check the composite key against a coordinate built for the expected relationship. Keep the expected coordinate on the service. Deriving it from the input would allow a malformed path to validate itself.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Add validation before the adapter is called. Include a child of a statement inside an account, with two different kinds of parent.",
+    "accept": "A key whose nearest location is the statement and whose next location is the account reaches the reader once.",
+    "reject": "Reverse the two locations while retaining all values. Check that the reader call count stays zero for the rejected input.",
+    "report": "Return the malformed fixture, the rejection category and counts from the fake reader."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/validation",
+    "revision": "a6d3e15d36719fb4db6f99672be3842fd85e641e",
+    "referenceVersion": "5.0.2",
+    "path": "tests/KeyValidator.test.ts",
+    "sha256": "de938c8e5860a8e6258484fa4a1334a5357616a09925de58a8e147df06f68638",
+    "url": "https://github.com/fjellgrunn/validation/blob/a6d3e15d36719fb4db6f99672be3842fd85e641e/tests/KeyValidator.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/KeyValidator.test.ts"
+    ]
+  },
+  "related": [
+    "types",
+    "schema",
+    "http-api"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

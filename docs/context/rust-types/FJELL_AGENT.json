@@ -1,0 +1,65 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-types",
+  "title": "Item identity",
+  "role": "types",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-types",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A local number can identify several records. Make the full address part of the type before a record crosses an interface.",
+    "skip": "An internal list of globally unique scalar identifiers has no owner to reconstruct.",
+    "boundary": "An address identifies a record. Permission to read it comes from the caller's authenticated scope."
+  },
+  "integration": {
+    "surface": [
+      "Key",
+      "Id",
+      "Location",
+      "Item",
+      "loads",
+      "dumps"
+    ],
+    "approach": "Use Key::new and child to derive the nested key. Match the ID variant before converting to wire text. Include numeric zero and a string that looks like a number in the test corpus.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Give an account an independent key and its entries contained keys. Round-trip one entry through the application's existing JSON boundary.",
+    "accept": "Entry 0 under A and entry 0 under B occupy different slots. The number 0 is still a number after decoding.",
+    "reject": "Feed the text \"0\" to a numeric contract. Reject it or keep it distinct under an explicitly mixed contract. A truthiness check that drops 0 fails.",
+    "report": "Show both serialized keys and a test that would collide if indexed by local ID alone."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-types",
+    "revision": "30fabcb2547019050ce87bb88fb2a0e5c5b86843",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "28357867cecaae3d4ceba9d9d110885ff301e89e7fcfca855ffe6711dc7bb227",
+    "url": "https://github.com/fjellgrunn/rust-types/blob/30fabcb2547019050ce87bb88fb2a0e5c5b86843/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-validation",
+    "rust-core",
+    "rust-schema"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

@@ -25,6 +25,8 @@ def check(browser, base):
         page = browser.new_page(
             java_script_enabled=enabled, viewport={"width": width, "height": 800}
         )
+        if enabled:
+            page.context.grant_permissions(["clipboard-write", "clipboard-read"])
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.on("request", lambda r: requests.append(r.url))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -34,8 +36,24 @@ def check(browser, base):
             page.goto(url)
             expect(page.locator("h1")).to_have_text(book["title"])
             expect(page.locator(".old:visible")).to_have_count(0)
+            prompts = page.locator("[data-prompt]")
+            assert prompts.count() >= 2
+            if enabled:
+                expect(prompts.locator("button")).to_have_count(prompts.count())
+                for target in [prompts.first, prompts.last]:
+                    expect(target.locator("button")).to_have_text("Copy prompt")
+                    target.locator("button").click()
+                    expect(page.locator("#notice")).to_have_text("Copied to clipboard")
+                    assert (
+                        page.evaluate("navigator.clipboard.readText()")
+                        == target.locator("p").text_content()
+                    )
+            else:
+                expect(prompts.locator("button")).to_have_count(0)
             page.locator(".read").focus()
             page.keyboard.press("Enter")
+            expect(page.locator("#introduction")).to_be_in_viewport()
+            page.locator("a.example").click()
             expect(page.locator("#task-1")).to_be_in_viewport()
             if key in {"overview", "quickstart"}:
                 expect(page.locator("#task-1 table")).to_contain_text("1250")
@@ -80,6 +98,15 @@ def check(browser, base):
                 panel.locator('a[href="#task-1"]').click()
                 expect(page.locator(".old:visible")).to_have_count(0)
                 expect(page.locator("section:target")).to_have_id("task-1")
+        if enabled:
+            page.evaluate("Object.defineProperty(navigator,'clipboard',{value:null})")
+            prompt = page.locator("[data-prompt]").first
+            prompt.locator("button").click()
+            expect(page.locator("#notice")).to_contain_text("Prompt selected")
+            assert (
+                page.evaluate("getSelection().toString()")
+                == prompt.locator("p").text_content()
+            )
         page.close()
     assert not errors, errors
     assert all(url.startswith(base) for url in requests), requests

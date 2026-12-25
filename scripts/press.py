@@ -15,7 +15,7 @@ def build():
         Press(volume).produce(pages)
         render_web(volume, pages)
         render_epub(volume, pages)
-        print(volume.title, len(pages), "chapters", len(pages) + 3, "print pages")
+        print(volume.title, len(pages), "chapters", len(pages) + 4, "print pages")
     reading_list()
 
 

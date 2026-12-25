@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-lib",
+  "title": "Domain library",
+  "role": "lib",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-lib",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_lib/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.",
+    "skip": "A pure projection over an already authorized record can stay a function.",
+    "boundary": "A post-write failure can occur after persistence. Decide how the caller reconciles that state before attempting another mutation."
+  },
+  "integration": {
+    "surface": [
+      "MemoryStore",
+      "Library"
+    ],
+    "approach": "Seed an in-memory store with two owners and put a policy on the Library. Inspect child pages and test an attempted mutation outside the policy. Cover the direct store and the policy boundary separately.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Put a policy on a write. Use one permitted amount change and one request outside the writable scope. Count calls below the policy.",
+    "accept": "The permitted request reaches storage once and the result has the original full address.",
+    "reject": "Deny an otherwise well-formed request. No write or success notification may escape. Overlap requests for A and B to expose shared context.",
+    "report": "Report ordering, storage-call counts and the authoritative value after each attempt."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-lib",
+    "revision": "de490f7139c5bb06c2ad94a1c955e20b31ee093d",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "257ee5db491512ae0e70bf01c73d06baffca7263bb898f63e2e21c2ed9e90923",
+    "url": "https://github.com/fjellgrunn/python-lib/blob/de490f7139c5bb06c2ad94a1c955e20b31ee093d/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-registry",
+    "python-lib-sql",
+    "python-lib-fs"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

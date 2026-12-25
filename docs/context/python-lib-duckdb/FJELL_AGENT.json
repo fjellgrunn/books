@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-lib-duckdb",
+  "title": "DuckDB",
+  "role": "lib-duckdb",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-lib-duckdb",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "fjell_lib_duckdb/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A closed reporting edition answers a fixed question without reading a mutable live system during the query.",
+    "skip": "Use a point reader for the latest balance. A historical edition has deliberately different freshness semantics.",
+    "boundary": "Supply a consistent authorized input snapshot. A query engine cannot reconstruct the authorization or observation boundary that produced it."
+  },
+  "integration": {
+    "surface": [
+      "DuckArchive",
+      "Edition",
+      "MissingEdition"
+    ],
+    "approach": "Open a temporary database, initialize once and capture a closed edition. Verify a scoped sum in integer minor units, reopen and select by the same edition label.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Capture two named editions that differ by one amount. Reopen the database, query the earlier edition again and compare grouped totals.",
+    "accept": "The first total stays fixed. The second reflects the change. Only child entries of the chosen kind, account and currency contribute.",
+    "reject": "Ask for a nonexistent edition and for an existing empty edition. Distinguish absence from an empty answer. Refuse to overwrite a closed edition.",
+    "report": "Report edition labels, included record counts, currency and the amounts on both sides of reopen."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-lib-duckdb",
+    "revision": "d02c242f22c511d2dadc030a72c12581f633135a",
+    "referenceVersion": "0.1.0",
+    "path": "tests/test_archive.py",
+    "sha256": "37f4f00529f882a03a063a45b3f64250e269d1944e53c358c620c5595173eed5",
+    "url": "https://github.com/fjellgrunn/python-lib-duckdb/blob/d02c242f22c511d2dadc030a72c12581f633135a/tests/test_archive.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result. Check the native DuckDB dependency. Use only a private database or an in-memory connection.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_archive.py"
+    ]
+  },
+  "related": [
+    "python-time",
+    "python-contracts",
+    "python-store-codec"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

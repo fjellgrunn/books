@@ -44,14 +44,15 @@
   window.addEventListener("load", queue);
   document.fonts.ready.then(queue);
   queue();
-  document.querySelectorAll("figure.listing").forEach((figure) => {
-    const code = figure.querySelector("code");
+  document.querySelectorAll("figure.listing, [data-prompt]").forEach((figure) => {
+    const prompt = figure.hasAttribute("data-prompt");
+    const code = figure.querySelector(prompt ? "p" : "code");
     const heading = figure.closest("section").querySelector("h2").textContent;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.textContent = "Copy";
-    btn.setAttribute("aria-label", "Copy code from " + heading);
-    figure.querySelector("figcaption").append(btn);
+    btn.textContent = prompt ? "Copy prompt" : "Copy";
+    btn.setAttribute("aria-label", (prompt ? "Copy prompt from " : "Copy code from ") + heading);
+    figure.querySelector(prompt ? "strong" : "figcaption").append(btn);
     btn.addEventListener("click", async () => {
       clearTimeout(reset);
       try {
@@ -64,7 +65,7 @@
         range.selectNodeContents(code);
         selection.addRange(range);
         region.textContent =
-          "Code selected. Use the Copy command on your device.";
+          (prompt ? "Prompt" : "Code") + " selected. Use the Copy command on your device.";
       }
       reset = window.setTimeout(() => {
         region.textContent = "";

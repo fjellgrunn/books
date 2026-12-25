@@ -240,7 +240,7 @@ class Press:
         self.box(0, 542, W, 4, b.spot)
         self.text(M, 588, AUTHOR, "Heading", 24, WHITE, tracking=-0.5)
         self.text(
-            M, 617, "SECOND EDITION     /     2026", "Strong", 9, b.spot, tracking=1.2
+            M, 617, "THIRD EDITION     /     2026", "Strong", 9, b.spot, tracking=1.2
         )
         self.text(W - M, 615, PUBLISHER, "Strong", 15.5, WHITE, "right", -0.4)
         self.link("#contents", 0, 0, W, H)
@@ -269,69 +269,76 @@ class Press:
         self.link("#cover", M, 12, 140, 33)
 
     def contents(self, pages):
-        self.start(2, "contents", "Contents")
-        self.text(M, 96, "Contents", "Heading", 34, self.b.ink, tracking=-0.85)
-        h = self.paragraph(self.b.intro, M, 109, LINE, size=12.4, lead=16.1)
-        y = 109 + h + 26
-        items = [(p.id, p.title) for p in pages] + [
-            ("sources", "Sources and further reading")
-        ]
-        step = min(28.5, (571 - y) / (len(items) - 1))
-        assert step >= 19
-        for i, (anchor, title) in enumerate(items):
-            self.line(M, y - 15, W - M, y - 15)
-            self.text(
-                M,
-                y,
-                str(i + 1).zfill(2) if i < len(pages) else "+",
-                "Strong",
-                9,
-                self.b.accent,
-            )
-            self.text(M + 29, y, title, "DM", 11.8, INK, maxw=LINE - 57)
-            self.text(W - M, y, str(i + 3), "Strong", 10, self.b.accent, "right")
-            self.link("#" + anchor, M, y - 15, LINE, step)
-            y += step
-
-        # A direct link from the contents page works in print, too.
         from reportlab.graphics import renderPDF
         from reportlab.graphics.barcode.qr import QrCodeWidget
         from reportlab.graphics.shapes import Drawing
 
-        target = "https://getfjell.com/library/html/" + self.b.id + ".html#task-1"
-        qr = QrCodeWidget(target, barWidth=84, barHeight=84, barLevel="M")
-        assert y < 468, (self.b.id, y)
-        self.box(M, 478, LINE, 102, "#e8efe6", 6)
-        self.box(M + 9, 487, 84, 84, "#ffffff")
-        self.text(
-            M + 106,
-            506,
-            "Try it online"
-            if self.b.id in {"quickstart", "overview"}
-            else "Open the code",
-            "Strong",
-            13.3,
-            self.b.ink,
-        )
-        self.paragraph(
-            "Scan or click to change the account and see the result in your browser."
-            if self.b.id in {"quickstart", "overview"}
-            else "Scan or click for the commands, expected output and source files.",
-            M + 106,
-            516,
-            228,
-            "DM",
-            11.65,
-            15,
-        )
-        self.text(
-            M + 106, 564, "getfjell.com/books.html", "Strong", 10.3, self.b.accent
-        )
-        d = Drawing(84, 84)
-        d.add(qr)
-        renderPDF.draw(d, self.c, M + 9, H - 571)
-        self.link(target, M, 478, LINE, 102)
-        self.c.showPage()
+        b = self.b
+        for half in range(2):
+            target = "https://getfjell.com/" + (
+                "agents.html" if half else "library/html/" + b.id + ".html#task-1"
+            )
+            title = "Continue reading" if half else "Contents"
+            self.start(2 + half, "more" if half else "contents", title)
+            self.text(M, 87, title, "Heading", 29, b.ink, tracking=-0.7)
+            blurb = (
+                "Scan for the component guides. Match the language and version, then read one API map and its verification steps."
+                if half
+                else b.intro
+            )
+            h = self.paragraph(blurb, M, 102, LINE - 78, size=10.85, lead=13.5)
+            assert h < 54, (b.id, h)
+            size = 63
+            self.box(W - M - size, 61, size, size, "#ffffff")
+            qr = QrCodeWidget(target, barWidth=size, barHeight=size, barLevel="M")
+            d = Drawing(size, size)
+            d.add(qr)
+            renderPDF.draw(d, self.c, W - M - size, H - 61 - size)
+            self.text(
+                W - M - size / 2,
+                135,
+                "GUIDES" if half else "READER",
+                "Strong",
+                8.2,
+                b.accent,
+                "center",
+                0.7,
+            )
+            self.link(target, W - M - size, 61, size, 76)
+            items = [(p.id, p.title) for p in pages]
+            items.append(("sources", "Sources and further reading"))
+            cut = (len(pages) + 1) // 2
+            first = cut if half else 0
+            y = 164
+            for i, (anchor, label) in enumerate(
+                items[first : None if half else cut], first
+            ):
+                self.line(M, y - 12, W - M, y - 12)
+                self.text(
+                    M,
+                    y,
+                    ("i" if not i else str(i).zfill(2)) if i < len(pages) else "+",
+                    "Strong",
+                    8.7,
+                    b.accent,
+                )
+                self.text(M + 26, y, label, "DM", 10.65, INK, maxw=LINE - 54)
+                self.text(W - M, y, str(i + 4), "Strong", 9.6, b.accent, "right")
+                self.link("#" + anchor, M, y - 12, LINE, 17.5)
+                y += 17.5
+            assert y < 586
+            self.text(
+                M,
+                590,
+                "01 – 22   /   Earlier lessons"
+                if half
+                else "23 – 45   /   Continue reading",
+                "Strong",
+                9.8,
+                b.accent,
+            )
+            self.link("#contents" if half else "#more", M, 578, LINE, 19)
+            self.c.showPage()
 
     def table(self, y, rows, scale):
         widths = (0.34, 0.66) if len(rows[0]) == 2 else (0.32, 0.34, 0.34)
@@ -370,7 +377,7 @@ class Press:
         self.text(
             M,
             76,
-            f"{n - 2:02}   /   {page.section.upper()}",
+            f"{n - 4:02}   /   {page.section.upper()}" if n > 4 else "INTRODUCTION",
             "Strong",
             9.3,
             b.accent,
@@ -459,9 +466,11 @@ class Press:
                 self.box(M, y, LINE, h, b.ink, 5)
                 caption = {
                     "sh": "Terminal",
+                    "sh-rust": "Rust terminal",
+                    "sh-python": "Python terminal",
                     "json": "JSON",
                     "output": "Output",
-                    "text": "Output",
+                    "text": "Example",
                 }.get(source, source)
                 if first:
                     caption += f"    /    {first}-{last}"
@@ -570,8 +579,9 @@ class Press:
             y += 45
         self.line(M, y, W - M, y)
         y += 17
-        blurb = f"The examples use synthetic data. Run them from the books repository at tag {VERSION}. Check its manifests and lockfiles for exact package versions. Source releases and previews require a separate adoption decision."
+        blurb = f"Run the synthetic examples at tag {VERSION}. Check the lockfiles for exact versions. For API maps, prompts and verification steps, see github.com/fjellgrunn/agent-guides."
         y += self.paragraph(blurb, M, y, LINE, "DM", 10.85, 14.3, SOFT)
+        self.link("https://github.com/fjellgrunn/agent-guides", M, y - 28, LINE, 28)
         self.text(
             M, y + 25, "github.com/fjellgrunn/books", "Strong", 11.6, self.b.accent
         )
@@ -581,7 +591,7 @@ class Press:
         self.text(
             M,
             575,
-            "Fjell Field Library   /   Second edition   /   2026",
+            "Fjell Field Library   /   Third edition   /   2026",
             "DM",
             10.6,
             SOFT,
@@ -591,9 +601,9 @@ class Press:
     def produce(self, pages):
         self.cover()
         self.contents(pages)
-        for n, page in enumerate(pages, 3):
+        for n, page in enumerate(pages, 4):
             self.chapter(page, n)
-        self.sources(len(pages) + 3)
+        self.sources(len(pages) + 4)
         self.c.save()
         # Rasterize the finished vector cover once for EPUB and the web shelf.
         with pypdfium2.PdfDocument(str(self.path)) as doc:

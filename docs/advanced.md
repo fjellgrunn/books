@@ -2,7 +2,7 @@
 
 These projects use larger datasets and separate fixtures. You can read all five books without them.
 
-Start at the root of the [v0.2.0 checkout](https://github.com/fjellgrunn/books/tree/v0.2.0). Pick one stack. Git and a network connection are required for initial dependency installation. The examples use local fixtures, temporary storage and loopback networking. Keep the lockfiles. The manifests distinguish stable npm packages from Fjell source releases and preview revisions.
+Start at the root of the [v0.3.0 checkout](https://github.com/fjellgrunn/books/tree/v0.3.0). Pick one stack. Git and a network connection are required for initial dependency installation. The examples use local fixtures, temporary storage and loopback networking. Keep the lockfiles. The manifests distinguish stable npm packages from Fjell source releases and preview revisions.
 
 ## Node.js 22.14+ or 24 and TypeScript
 
@@ -10,6 +10,8 @@ Start at the root of the [v0.2.0 checkout](https://github.com/fjellgrunn/books/t
 cd examples/node
 npm ci
 npm test
+node --unhandled-rejections=strict build/sharing.js
+node build/batch.js
 npm run request -- --serve
 ```
 
@@ -26,6 +28,10 @@ python -m pip check
 python examples/python/quick.py
 python examples/python/crossing.py
 python examples/python/office.py
+python examples/python/policy.py
+python examples/python/batch.py
+python examples/roster.py
+python examples/roster_answer.py
 ```
 
 [Compare documents with SQLite rows](../examples/python/crossing.py), then [save two editions in DuckDB](../examples/python/office.py). Inspect the report for the same team, season and registration in each edition. The separate [Database Crossing lab](https://github.com/fjellgrunn/example-crossing) takes the same records through PostgreSQL and MongoDB, with a partial copy and a rolled-back import.
@@ -37,6 +43,8 @@ cd examples/rust
 cargo test --locked
 cargo run --locked --bin quick
 cargo run --locked --bin guarded
+cargo run --locked --bin transfer
+cargo run --locked --bin batch
 ```
 
 [Follow the guarded write](../examples/rust/src/bin/guarded.rs) through memory, a rolled-back transaction and a race between two SQLite connections. The first build also needs a native C toolchain.
@@ -44,3 +52,14 @@ cargo run --locked --bin guarded
 ## All three
 
 After the steps above, return to the repository root with the Python environment active and run `python examples/relay.py`. Each writer sends the same ledger packet to all three readers. All nine paths must agree on entry 0 and a total of −3,550 USD minor units. They must also reject the packet for entry 1 and for entry 0 in another account.
+
+## Evaluate an agent's answer
+
+From the root of the checkout, use a new scratch file for the JSON produced by the proposed batch reader. Keep credentials and customer data out of the fixture.
+
+```sh
+python3 examples/check_answer.py
+python3 examples/check_answer.py answer.json
+```
+
+The first command exercises the checker with one valid value and twelve altered responses. The second checks all twelve positions supplied by your implementation. The checker reads data only. To evaluate scope and failure behavior, also inspect the read trace in each language and run the supplied tests. The [Quick Start exercise](https://getfjell.com/library/html/quickstart.html#task-30) defines the three cases.

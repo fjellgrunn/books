@@ -57,10 +57,60 @@ def check():
     assert outputs.pop(("overview", "task-6")) == run(
         "python", sys.executable, "tables.py"
     )
+    assert outputs.pop(("overview", "task-17")) == run(".", sys.executable, "roster.py")
     assert outputs.pop(("python", "task-6")) == run("python", sys.executable, "edit.py")
     assert outputs.pop(("rust", "task-7")) == run(
         "rust", "cargo", "run", "--quiet", "--locked", "--bin", "edits"
     )
+    assert (
+        run(".", sys.executable, "roster_answer.py")
+        == "6 orders, 2 scopes and an empty season verified"
+    )
+    expected = (
+        '{"A":[1250,null,null,1250],"B":[null,900,null,null],"zero":[0,null,null,0]}'
+    )
+    for variant in [
+        run("node", "node", "build/batch.js"),
+        run("python", sys.executable, "batch.py"),
+        run("rust", "cargo", "run", "--quiet", "--locked", "--bin", "batch"),
+    ]:
+        assert variant == expected
+        measured = subprocess.run(
+            [sys.executable, "examples/check_answer.py", "-"],
+            input=variant,
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        assert measured.stdout.strip() == "All 12 public values match"
+    assert (
+        run(".", sys.executable, "check_answer.py")
+        == "1 valid answer and 12 counterexamples checked"
+    )
+    rejected = subprocess.run(
+        [sys.executable, "examples/check_answer.py", "-"],
+        input=expected.replace("1250", "900", 1),
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert rejected.returncode and "Answer rejected" in rejected.stderr
+    assert (
+        run("node", "node", "--unhandled-rejections=strict", "build/sharing.js")
+        == "Both callers failed, one retry succeeded, scopes stayed separate"
+    )
+    assert run("python", sys.executable, "policy.py").splitlines() == [
+        "policy ok, zero preserved",
+        "one commit, one conflict, B unchanged",
+        "copy, retry and divergent destination checked",
+    ]
+    for number, example in ((20, "guarded"), (27, "transfer")):
+        key = ("rust", f"task-{number}")
+        cmd = ["cargo", "run", "--quiet", "--locked", "--bin", example]
+        assert commands[key] == [" ".join(cmd)]
+        assert outputs.pop(key) == run("rust", *cmd)
     assert not outputs, outputs
     assert run("python", sys.executable, "history.py") == "before 1250\nafter 1300"
     duplicate = run("node", "npm", "run", "storage", "--silent")

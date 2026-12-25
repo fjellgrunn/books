@@ -15,8 +15,8 @@ SERIES = "Fjell Field Library"
 REPO = "https://github.com/fjellgrunn/books"
 GITHUB = "https://github.com/fjellgrunn/"
 GUIDE = "https://getfjell.com/"
-VERSION = "v0.2.0"
-EDITION = 2
+VERSION = "v0.3.0"
+EDITION = 3
 DATE = "2026-12-25"
 
 
@@ -46,8 +46,8 @@ volumes = [
         "Overview",
         "Fjell Basics",
         ("Fjell", "Basics"),
-        "Keys, records and storage",
-        "An account and an entry number identify one record. Use that same key to find the record in JSON, SQL or a cache.",
+        "Design data contracts with a coding agent",
+        "Follow one record from SQL to a browser. Decide which promises travel with the data and give an agent a test for each.",
         "#123f39",
         "#08645a",
         "#f1ca67",
@@ -66,8 +66,8 @@ volumes = [
         "Quick Start",
         "Fjell Quick Start",
         ("Fjell", "Quick Start"),
-        "Read one record in the language you use",
-        "Read entry 0 in account A and expect 1250 cents. Change the account to B and expect 900. Try it online or pick one language below.",
+        "Your first verified change with a coding agent",
+        "Run one lookup, ask Claude Code or ChatGPT for a small change and prove it worked. Pick any one of the three languages.",
         "#71341e",
         "#9d421c",
         "#ffce6c",
@@ -89,8 +89,8 @@ volumes = [
         "Node.js",
         "Fjell for Node.js",
         ("Fjell for", "Node.js"),
-        "Read, filter and save records in TypeScript",
-        "Read two amounts by key. Return just the amount a caller may see. Save the entries to files and check a duplicate create.",
+        "Build and test a TypeScript API with an agent",
+        "Trace a request through TypeScript, a file store and a client cache. Give a coding agent precise work at each boundary.",
         "#182f49",
         "#275878",
         "#ffb86b",
@@ -109,8 +109,8 @@ volumes = [
         "Python",
         "Fjell for Python",
         ("Fjell for", "Python"),
-        "Create, read, update and delete records",
-        "Read an amount with a key. Update it safely and reject a stale delete. The last two chapters cover optional reports and views.",
+        "Guide an agent through storage and reporting",
+        "Start in a clean environment. Test a stale edit, keep a history in DuckDB and decide what a reporting user may see.",
         "#174950",
         "#0a6267",
         "#f8cb77",
@@ -129,8 +129,8 @@ volumes = [
         "Rust",
         "Fjell for Rust",
         ("Fjell for", "Rust"),
-        "Read and edit records in memory and SQLite",
-        "Handle a missing entry, reject an outdated write and run the same changes in a SQLite transaction. Check which records survive rollback.",
+        "Agent-assisted design from keys to transactions",
+        "Read the types before asking an agent to write code. Follow a conflict through memory, SQLite, a transaction and an API.",
         "#55282a",
         "#983927",
         "#ffb164",
@@ -186,7 +186,10 @@ def excerpts(marker="lesson"):
 
 
 def chapters(book):
-    snippets = excerpts()
+    snippets = {
+        **excerpts(),
+        **{"original-" + k: v for k, v in excerpts("book").items()},
+    }
     pages = []
     body = (ROOT / "manuscripts" / (book.id + ".md")).read_text()
     for part in re.split(r"^## ", body, flags=re.MULTILINE):
@@ -230,8 +233,15 @@ def chapters(book):
             else:
                 assert "\n" not in b, b
                 blocks.append(("p", b))
-        pages.append(Page(section, title, blocks, f"task-{len(pages) + 1}"))
-    assert len(pages) > 0
+        pages.append(
+            Page(
+                section,
+                title,
+                blocks,
+                f"task-{len(pages)}" if pages else "introduction",
+            )
+        )
+    assert pages[0].section == "Introduction"
     return pages
 
 

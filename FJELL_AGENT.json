@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "books",
+  "title": "Field Library",
+  "role": "books",
+  "language": "general",
+  "distribution": {
+    "name": "books",
+    "channel": "reference",
+    "version": null,
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Readers and coding agents need the same short path from a question to an executable claim. Pick the chapter that answers the current question.",
+    "skip": "If the issue is solely a changed export, read the exact package declaration and its tests first.",
+    "boundary": "Pin the edition and source revision together. A passage from an earlier edition cannot stand in for a current runtime check."
+  },
+  "integration": {
+    "surface": [
+      "scripts/lookup.py",
+      "docs/routes.json"
+    ],
+    "approach": "Run the local topic lookup with the selected question. Read only the relevant passage initially. Verify its command against the source revision in that edition and cite the chapter.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Find a chapter by task and language. Identify one precondition, run its example from the documented revision and vary one input.",
+    "accept": "The example returns the documented result for the original case and a predicted result for the changed case.",
+    "reject": "Change the parent while preserving local ID 0. If both reads select the same value, inspect the index before trusting the tutorial.",
+    "report": "Cite the volume, chapter, URL, input, actual output and a remaining uncertainty a developer should review."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/books",
+    "revision": "f333a99d148fd0a18c543899f6da4f6b6f16add4",
+    "referenceVersion": null,
+    "path": "scripts/check.py",
+    "sha256": "292afafd85192381c8b55205f5d4f570a25ad1e56aa452581deaca9767e2b8f1",
+    "url": "https://github.com/fjellgrunn/books/blob/f333a99d148fd0a18c543899f6da4f6b6f16add4/scripts/check.py",
+    "requirements": "Read the returned passage and run its example from the same edition. The lookup alone checks no application behavior.",
+    "sourceCommands": [
+      "python3 scripts/lookup.py",
+      "python3 scripts/lookup.py identity --include-text"
+    ]
+  },
+  "related": [
+    "navigator",
+    "example-node",
+    "specification"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
