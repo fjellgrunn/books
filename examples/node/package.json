@@ -1,0 +1,26 @@
+{
+  "name": "fjell-field-library",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "quick": "node build/quick.js",
+    "request": "node build/request.js",
+    "test": "npm run build && npm run quick && npm run request && node --test consumer.test.mjs"
+  },
+  "dependencies": {
+    "@fjell/lib-fs": "5.0.1",
+    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/b73c7a57dffb9bb2b226257810a33ebb00d64fea",
+    "@fjell/store-codec": "https://codeload.github.com/fjellgrunn/store-codec/tar.gz/f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168",
+    "@fjell/types": "5.0.0",
+    "@fjell/validation": "5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

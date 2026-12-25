@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Club Office · Fjell Field Library · Discursive</title>
+<meta name="description" content="Use a small office program to change this season’s shirt, keep the historical one and prepare two reports. Then move a correction from Streamlit to a browser."/>
+<meta name="author" content="Timothy O&#x27;Brien"/>
+<meta name="publisher" content="Discursive"/>
+<link rel="canonical" href="https://getfjell.com/library/html/python.html"/>
+<meta property="og:title" content="The Club Office"/>
+<meta property="og:description" content="Build a roster and publish a match report"/>
+<meta property="og:type" content="book"/>
+<meta property="og:url" content="https://getfjell.com/library/html/python.html"/>
+<meta property="og:image" content="https://getfjell.com/library/cover/python.jpg"/>
+<link rel="icon" type="image/svg+xml" href="assets/fjell.svg"/>
+<link rel="stylesheet" href="assets/reader.css"/>
+<script defer src="assets/reader.js"></script>
+</head>
+<body class="python" id="top">
+<a href="#chapter-1" class="skip">Skip to first chapter</a>
+<header class="mast"><div class="frame">
+<a class="brand" href="https://getfjell.com/"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
+<a class="back" href="https://getfjell.com/books.html">All books</a>
+<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.1.0">Code examples</a>
+</div></header>
+<main>
+<div class="front"><div class="frame">
+<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/python.jpg"/>
+<div class="title"><p class="kicker">Fjell Field Library <span>/</span> 04 <span>/</span> Python</p>
+<h1>The Club Office</h1>
+<p class="subtitle">Build a roster and publish a match report</p>
+<p class="author">By <strong>Timothy O'Brien</strong> · Published by <strong>Discursive</strong></p>
+<div class="actions"><a class="read" href="#chapter-1">Start reading ↓</a>
+<a href="../pdf/fjell-python.pdf" download="">PDF ↓</a>
+<a href="../epub/fjell-python.epub" download="">EPUB ↓</a></div></div></div></div>
+<div class="frame spread">
+<nav id="contents" aria-labelledby="toc-label">
+<h2 id="toc-label">Contents</h2>
+<ol><li><a href="#chapter-1"><span>01</span> Which number is correct?</a></li><li><a href="#chapter-2"><span>02</span> Open a practice office</a></li><li><a href="#chapter-3"><span>03</span> Start with a closed set</a></li><li><a href="#chapter-4"><span>04</span> Two local zeroes</a></li><li><a href="#chapter-5"><span>05</span> Walk one roster</a></li><li><a href="#chapter-6"><span>06</span> Offer a small card</a></li><li><a href="#chapter-7"><span>07</span> Follow a player</a></li><li><a href="#chapter-8"><span>08</span> Name the permission</a></li><li><a href="#chapter-9"><span>09</span> Ask for the impossible</a></li><li><a href="#chapter-10"><span>10</span> Two forms arrive</a></li><li><a href="#chapter-11"><span>11</span> Freeze two editions</a></li><li><a href="#chapter-12"><span>12</span> Keep history closed</a></li><li><a href="#chapter-13"><span>13</span> Answer both callers</a></li><li><a href="#chapter-14"><span>14</span> Become the scorekeeper</a></li><li><a href="#chapter-15"><span>15</span> Open the scoreboard</a></li><li><a href="#chapter-16"><span>16</span> Follow the handoff</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
+<a href="#top" class="up">Back to cover ↑</a>
+</nav>
+<article aria-label="The Club Office">
+<p class="standfirst">Use a small office program to change this season’s shirt, keep the historical one and prepare two reports. Then move a correction from Streamlit to a browser.</p>
+<section id="chapter-1" aria-labelledby="title-1" tabindex="-1">
+<p class="kicker">01 / At the desk</p>
+<h2 id="title-1">Which number is correct?</h2>
+<p>At the final whistle Mina Solberg wore number seven. The kit manager issues her a new shirt in June. An hour later the office gets two calls. A coach wants a team sheet for next weekend. A reporter wants to check the numbers in a photograph of the match.</p>
+<figure class="scene"><img src="assets/pressbox.jpg" alt="Two blank reports and binoculars sit in the press box overlooking a match." width="758" height="502" loading="lazy"/><figcaption>The question “what is her number?” leaves out the most useful part. When did she wear it?</figcaption></figure>
+<p>The coach should see seventeen. The reporter should still see seven. Neither answer should change the shirt worn by Eli Nord on the opposing side.</p>
+<p>This book develops a Python office program with a working roster and two closed editions. We will answer both callers, reject a late correction and publish a separate match review that a Vue application can read. The final challenge is to explain exactly why the two sevens in the photograph survived.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-2" aria-labelledby="title-2" tabindex="-1">
+<p class="kicker">02 / At the desk</p>
+<h2 id="title-2">Open a practice office</h2>
+<p>Use Python 3.11 to 3.14 and Git. Start in a fresh directory. These commands use a POSIX shell. On Windows, activate the virtual environment through its Scripts directory.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone --branch v0.1.0 --depth 1 \
+  https://github.com/fjellgrunn/books.git
+cd books/examples/python
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+python office.py</code></pre></figure>
+<p>The Fjell packages come from pinned Git revisions. DuckDB needs a native driver. The program connects to an in-memory database, uses 27 synthetic Items and leaves no database file behind.</p>
+<figure class="listing"><figcaption>Output</figcaption><pre><code>Harbor 17 | Summit 7 | match 7 | goals 3</code></pre></figure>
+<p>Keep assertions enabled for these exercises. In a deployed application, perform all access and validation checks explicitly. Python can remove assertions when optimization is enabled.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-3" aria-labelledby="title-3" tabindex="-1">
+<p class="kicker">03 / Model</p>
+<h2 id="title-3">Start with a closed set</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L18-L22">examples/python/office.py · L18–22</a></figcaption><pre><code>codec = StoreCodec(model, "cup")
+rows = codec.snapshot(
+    loads((here / "cup-items.json").read_text())
+)
+desk = MemoryStore(rows)</code></pre></figure>
+<p>The domain is a model of the Cup competition. The codec binds that model to a storage scope named <code>cup</code>. The application chooses the scope. A file arriving from another source cannot decide which tenant it belongs to.</p>
+<p>The first read decodes the records. The snapshot step verifies domain constraints and checks relationships across the collection. This is where a dangling player reference or a duplicate composite key should stop an import.</p>
+<ol class="path"><li><small>File</small> <strong>27 Items</strong></li><li><small>Codec</small> <strong>Closed set</strong></li><li><small>Desk</small> <strong>Working copy</strong></li></ol>
+<p>The memory store is our editable desk. Keeping the original set lets us answer questions about the day of the match. With a live external database you would also need a way to obtain a consistent export while other users continue to work.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-4" aria-labelledby="title-4" tabindex="-1">
+<p class="kicker">04 / Model</p>
+<h2 id="title-4">Two local zeroes</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L38-L44">examples/python/office.py · L38–44</a></figcaption><pre><code>home = season("harbor")
+away = season("summit")
+members = desk.children("registration", home)
+zero = home.child("registration", 0)
+other = away.child("registration", 0)
+assert zero != other
+assert len(members) == 4</code></pre></figure>
+<p>The helper <code>season</code> creates a team key, then calls <code>child</code> with kind season and string identifier 2026. The next call to <code>child</code> derives a registration key with two ancestors. Asking the key to construct the path saves us from manually reversing the locations.</p>
+<table><thead><tr><th scope="col">Selection</th><th scope="col">Fully qualified meaning</th></tr></thead><tbody><tr><th scope="row">zero</th><td>Registration 0, 2026 season, Harbor</td></tr><tr><th scope="row">other</th><td>Registration 0, 2026 season, Summit</td></tr></tbody></table>
+<p>The keys differ even though the player positions and shirts happen to match. Comparing just a shirt and a local identifier could silently join a Harbor record to a Summit player.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-5" aria-labelledby="title-5" tabindex="-1">
+<p class="kicker">05 / Reading</p>
+<h2 id="title-5">Walk one roster</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L47-L52">examples/python/office.py · L47–52</a></figcaption><pre><code>first_page = desk.children("registration", home, limit=2)
+rest = desk.children(
+    "registration", home, limit=2, offset=2
+)
+assert first_page + rest == members
+assert all(row.key.parent() == home for row in members)</code></pre></figure>
+<p>The small roster fits in a single default read. To rehearse paging, take two records, skip two and take the next two. The concatenated list must exactly reproduce the original list. Each returned key must also point directly to the requested season.</p>
+<p>This memory implementation orders siblings by key token. In the exercise the shirts arrive as 7, 1, 9 and 4. If the coach wants numerical shirt order, sort explicitly for that presentation. Sorting individual pages can leave the overall list out of order.</p>
+<div class="note"><strong>Moving rosters</strong><p>A player inserted between offset reads may cause a skip or repeat. Read a frozen edition for a publication job, or use the consistency and cursor facilities of your live store.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-6" aria-labelledby="title-6" tabindex="-1">
+<p class="kicker">06 / Reading</p>
+<h2 id="title-6">Offer a small card</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L62-L67">examples/python/office.py · L62–67</a></figcaption><pre><code>record = require(desk, zero)
+card = project(model, record.to_dict(), "roster")
+assert card["fields"] == {
+    "position": "Forward",
+    "shirt": 7,
+}</code></pre></figure>
+<p>The helper <code>require</code> rejects a missing Item and also checks that the result carries the requested key. At a storage boundary, finding a row with the right shape can be much easier than proving it came from the right place.</p>
+<p>The roster view exposes just the two fields needed for a team sheet. Its envelope retains a full key and a view name. Anyone receiving that envelope can see the owning team and season. Treat the identifiers as part of the disclosure decision.</p>
+<div class="note"><strong>One more field</strong><p>Imagine a physio adding a return-to-play date. The roster view should remain unchanged. If a coach needs that date, give the coach a separately authorized view and test it with a real example.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-7" aria-labelledby="title-7" tabindex="-1">
+<p class="kicker">07 / Reading</p>
+<h2 id="title-7">Follow a player</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L71-L73">examples/python/office.py · L71–73</a></figcaption><pre><code>person = require(desk, record.reference("player"))
+public = project(model, person.to_dict(), "directory")
+assert public["fields"]["name"] == "Mina Solberg"</code></pre></figure>
+<p>The registration owns the shirt and points to player p7. The player holds the name. Following the reference lets the office show Mina’s name without copying it into every season.</p>
+<p>It also creates a cost. Four roster rows and one player lookup per row could mean five requests to a remote backend. Eight teams with long histories make a very different workload from this local exercise.</p>
+<h3>A bounded alternative</h3>
+<p>Read one authorized page. Collect distinct player keys. Ask a backend that supports batching for those profiles, then rebuild the display in registration order. Define the response to a missing or restricted profile before implementing the join. An empty name, a withheld row and a failed publication represent different editorial choices.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-8" aria-labelledby="title-8" tabindex="-1">
+<p class="kicker">08 / Editing</p>
+<h2 id="title-8">Name the permission</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L78-L88">examples/python/office.py · L78–88</a></figcaption><pre><code>def edit(old: Item, shirt: int, grant: Key) -&gt; Item:
+    if old.key.parent() != grant:
+        raise PermissionError
+    fields = {"shirt": shirt}
+    raw = patch(model, old.to_dict(), fields, ["shirt"])
+    raw["events"]["updated"]["at"] = (
+        "2026-06-20T10:00:00.000Z"
+    )
+    return Item(raw)</code></pre></figure>
+<p>This practice grant covers one season of one club. The function refuses another club and another year before assembling a candidate. The field list admits only the shirt. The fixture uses a fixed timestamp to make this single correction reproducible.</p>
+<p>A real service should derive the grant from the authenticated caller, load the current Item and check permission at the point of change. Make ownership immutable in a shirt edit. A transfer needs different evidence, different permissions and an explicit decision about previous appearances.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-9" aria-labelledby="title-9" tabindex="-1">
+<p class="kicker">09 / Editing</p>
+<h2 id="title-9">Ask for the impossible</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L101-L108">examples/python/office.py · L101–108</a></figcaption><pre><code>for bad in (0, 100, True):
+    try:
+        edit(record, bad, home)
+    except Invalid:
+        pass
+    else:
+        raise RuntimeError("Invalid shirt accepted")
+assert require(desk, zero) == record</code></pre></figure>
+<p>Registration zero is valid. Shirt zero is outside the allowed range of 1 through 99. Each constraint belongs to a different field, even when the underlying values look similar.</p>
+<p>The last case is especially useful in Python. A boolean passes <code>isinstance(True, int)</code>. Treating it as a shirt would let a form checkbox turn into number one. The domain rejects it. The loop then confirms that the previously observed registration still exists unchanged.</p>
+<div class="note"><strong>Repeat the test</strong><p>Add 1 and 99 to a separate success case. Predict whether either number is already taken. Validating the field range alone cannot guarantee team-wide uniqueness.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-10" aria-labelledby="title-10" tabindex="-1">
+<p class="kicker">10 / Editing</p>
+<h2 id="title-10">Two forms arrive</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L112-L120">examples/python/office.py · L112–120</a></figcaption><pre><code>winner = edit(record, 17, home)
+late = edit(record, 19, home)
+desk.replace(record, winner)
+try:
+    desk.replace(record, late)
+except Conflict:
+    assert require(desk, zero) == winner
+else:
+    raise RuntimeError("The late edit won")</code></pre></figure>
+<p>Two office workers opened the same form. One proposed seventeen and another proposed nineteen. The desk compares the complete expected Item with the stored value while holding its lock. The second worker still expects seven. The discrepancy raises <code>Conflict</code>.</p>
+<ol class="path"><li><small>Original</small> <strong>7</strong></li><li><small>First save</small> <strong>17</strong></li><li><small>Late save</small> <strong>Conflict</strong></li></ol>
+<p>Reread after a conflict. Show the new value and invite a deliberate decision. Retrying the second replacement with a freshly fetched expectation would discard the first worker’s decision without telling either person.</p>
+<p>This exercise is sequential. It reproduces the stale observation precisely, without depending on how the operating system schedules two threads.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-11" aria-labelledby="title-11" tabindex="-1">
+<p class="kicker">11 / Reports</p>
+<h2 id="title-11">Freeze two editions</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L125-L132">examples/python/office.py · L125–132</a></figcaption><pre><code>updated = [require(desk, row.key) for row in rows]
+with duckdb.connect(":memory:") as db:
+    archive = DuckArchive(db, codec)
+    archive.initialize()
+    archive.capture("whistle", rows)
+    archive.capture("june20", updated)
+    before = archive.at("whistle")
+    after = archive.at("june20")</code></pre></figure>
+<p>The first capture uses the untouched collection. The second rereads the same keys after our single edit. No insertions or removals occur in this exercise. If the roster can change membership, take an authoritative export that includes those changes.</p>
+<p>Each capture publishes an edition header and its complete set of rows in one transaction. The two editions have separate names. A reader can request either one and repeat the question later during the life of the connection.</p>
+<div class="note"><strong>Make it durable</strong><p>This in-memory database vanishes at close. For an archive, choose an application-owned file, secure its access, test backups and verify a reopened copy before relying on it.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-12" aria-labelledby="title-12" tabindex="-1">
+<p class="kicker">12 / Reports</p>
+<h2 id="title-12">Keep history closed</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L135-L141">examples/python/office.py · L135–141</a></figcaption><pre><code>try:
+    archive.capture("whistle", updated)
+except Duplicate:
+    pass
+else:
+    raise RuntimeError("Replaced a closed edition")
+assert before.verify() == after.verify() == 27</code></pre></figure>
+<p>Here is a surprisingly useful failure test. Try to publish the new roster under the old edition name. A successful write would make yesterday’s report tell a different story. The program insists on a duplicate error.</p>
+<p>The verification step rereads the rows and checks the count, checksums, identities and relationships. Next the example compares each original key across editions. Only Harbor’s registration zero should differ. Merely counting to 27 twice would miss two players exchanging shirts.</p>
+<div class="note"><strong>Who supplied this file?</strong><p>A checksum helps detect accidental changes. Someone able to rewrite the archive could also recompute a checksum. Protect the publishing path and verify the source before accepting a transferred report.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-13" aria-labelledby="title-13" tabindex="-1">
+<p class="kicker">13 / Reports</p>
+<h2 id="title-13">Answer both callers</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L151-L157">examples/python/office.py · L151–157</a></figcaption><pre><code>game = Key("match", "m42")
+worn = game.child("appearance", 0)
+assert require(before, zero).to_dict()["shirt"] == 7
+assert require(after, zero).to_dict()["shirt"] == 17
+assert require(after, worn).to_dict()["shirt"] == 7
+goals = after.total("appearance", game, "goals")
+assert goals == 3</code></pre></figure>
+<p>The appearance records the shirt worn in match m42. It also references the registration. That link lets us answer who played while the local shirt field preserves what a camera saw. Following the link to fetch the current shirt would give the reporter the wrong answer.</p>
+<p>DuckDB sums the integer goal field for appearances of this one match. Three is the combined total. To obtain a score for each team you must associate each appearance with its side.</p>
+<h3>A counting rule</h3>
+<p>Every captured appearance contributes to this total, even one with a deletion timestamp. Decide which records count before capture. The practice set contains only the intended appearances.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-14" aria-labelledby="title-14" tabindex="-1">
+<p class="kicker">14 / Application</p>
+<h2 id="title-14">Become the scorekeeper</h2>
+<p>Try a separate application with the same match. Start a new terminal in an empty directory. Create a fresh environment because this exercise includes Streamlit.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone --branch v0.1.0 --depth 1 \
+  https://github.com/fjellgrunn/example-matchday.git
+cd example-matchday
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python matchday.py --check
+python -m streamlit run office.py \
+  --server.address 127.0.0.1</code></pre></figure>
+<p>Choose Mina Solberg. The referee has ruled out her goal. Set Goals to zero and save. Compare the two results, then download <code>match-42.json</code>. The first version should still say 2–1. The ruling changes the second to 1–1.</p>
+<div class="note"><strong>A practice role</strong><p>Turn off Referee controls and try to edit again. The toggle simulates a grant for this single session. Anyone who can use this screen can also turn it back on. Keep it local.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-15" aria-labelledby="title-15" tabindex="-1">
+<p class="kicker">15 / Application</p>
+<h2 id="title-15">Open the scoreboard</h2>
+<p>In a second terminal, start at the root of <code>example-matchday</code>. Use Node.js 22.14+ or 24. The browser project uses Vue.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>cd web
+npm ci
+npm run dev</code></pre></figure>
+<p>Open the local URL printed by Vite. Use Open report to choose the downloaded file. Switch between At the whistle and After review. Select Eli Nord, then Mina Solberg.</p>
+<table><thead><tr><th scope="col">Trace</th><th scope="col">Eli</th><th scope="col">Mina</th></tr></thead><tbody><tr><th scope="row">Appearance</th><td>3</td><td>0</td></tr><tr><th scope="row">Registration</th><td>0 at Summit</td><td>0 at Harbor</td></tr><tr><th scope="row">Player</th><td>p11</td><td>p7</td></tr></tbody></table>
+<p>The reader checks both editions before displaying them. The file contains six public appearance cards per edition. A separate approved lineup supplies the names. The browser keeps the uploaded file in the tab.</p>
+<p>Try a new review with a different goal count. The page includes a sample, so changing the result is a good way to prove that your file actually crossed the boundary.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-16" aria-labelledby="title-16" tabindex="-1">
+<p class="kicker">16 / Application</p>
+<h2 id="title-16">Follow the handoff</h2>
+<p>A personal practice session needs no database server. The optional lab in Matchday’s README repeats the workflow with disposable local MongoDB and Redis instances. Read the isolation instructions before starting it.</p>
+<ol class="path"><li><small>MongoDB</small> <strong>Correct</strong></li><li><small>DuckDB</small> <strong>Capture</strong></li><li><small>Redis</small> <strong>Cache</strong></li></ol>
+<p>MongoDB guards a single document replacement. DuckDB freezes each complete edition. Redis holds short-lived copies under separate edition namespaces. A cache miss goes back to the selected edition. It must never quietly fetch the latest live result for a historical question.</p>
+<h3>Your next experiment</h3>
+<p>Print the two team sheets. Mark every value that comes from the working desk in one color and every match fact in another. Now imagine the club changes its name. Should an old match show the old name, the current name, or both?</p>
+<p>Decide that with the reporter before writing the join. A reference identifies a team. Preserving its name as printed on a particular day requires a versioned source or a recorded fact.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="sources" tabindex="-1"><p class="kicker">Notes / 04</p>
+<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.1.0">books repository at v0.1.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
+<ul class="links"><li><a href="https://github.com/fjellgrunn/books/tree/v0.1.0/examples/python">Runnable Python project</a></li><li><a href="https://github.com/fjellgrunn/python-lib">Python domain library</a></li><li><a href="https://github.com/fjellgrunn/python-schema">Schema and projections</a></li><li><a href="https://github.com/fjellgrunn/python-lib-duckdb">DuckDB archive</a></li><li><a href="https://github.com/fjellgrunn/python-streamlit">Streamlit panels</a></li><li><a href="https://github.com/fjellgrunn/example-matchday">Matchday scorekeeper</a></li></ul>
+<p class="credit">Timothy O'Brien · Published by Discursive · First edition, 2026</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+</article></div>
+<nav aria-label="Other volumes" class="frame more"><h2>More from the Field Library</h2>
+<div><a href="overview.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/overview.jpg"/><span>Overview</span>The Shape of an Item</a><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg"/><span>Quick Start</span>Five Records</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg"/><span>Node.js</span>Following a Request</a><a href="rust.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/rust.jpg"/><span>Rust</span>Guarded Writes</a></div></nav>
+</main>
+<footer><div class="frame"><strong>Discursive</strong><a href="#top">Back to cover ↑</a></div></footer>
+<div class="meter" aria-hidden="true"></div>
+<div id="notice" aria-live="polite" role="status"></div>
+</body></html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Following a Request · Fjell Field Library · Discursive</title>
+<meta name="description" content="Trace a single read from Node.js through a real filesystem library and back to a client. Try the wrong team and a duplicate write along the way."/>
+<meta name="author" content="Timothy O&#x27;Brien"/>
+<meta name="publisher" content="Discursive"/>
+<link rel="canonical" href="https://getfjell.com/library/html/node.html"/>
+<meta property="og:title" content="Following a Request"/>
+<meta property="og:description" content="From a typed route to a public team sheet"/>
+<meta property="og:type" content="book"/>
+<meta property="og:url" content="https://getfjell.com/library/html/node.html"/>
+<meta property="og:image" content="https://getfjell.com/library/cover/node.jpg"/>
+<link rel="icon" type="image/svg+xml" href="assets/fjell.svg"/>
+<link rel="stylesheet" href="assets/reader.css"/>
+<script defer src="assets/reader.js"></script>
+</head>
+<body class="node" id="top">
+<a href="#chapter-1" class="skip">Skip to first chapter</a>
+<header class="mast"><div class="frame">
+<a class="brand" href="https://getfjell.com/"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
+<a class="back" href="https://getfjell.com/books.html">All books</a>
+<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.1.0">Code examples</a>
+</div></header>
+<main>
+<div class="front"><div class="frame">
+<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/node.jpg"/>
+<div class="title"><p class="kicker">Fjell Field Library <span>/</span> 03 <span>/</span> Node.js</p>
+<h1>Following a Request</h1>
+<p class="subtitle">From a typed route to a public team sheet</p>
+<p class="author">By <strong>Timothy O'Brien</strong> · Published by <strong>Discursive</strong></p>
+<div class="actions"><a class="read" href="#chapter-1">Start reading ↓</a>
+<a href="../pdf/fjell-node.pdf" download="">PDF ↓</a>
+<a href="../epub/fjell-node.epub" download="">EPUB ↓</a></div></div></div></div>
+<div class="frame spread">
+<nav id="contents" aria-labelledby="toc-label">
+<h2 id="toc-label">Contents</h2>
+<ol><li><a href="#chapter-1"><span>01</span> One shirt, two readers</a></li><li><a href="#chapter-2"><span>02</span> Run the route</a></li><li><a href="#chapter-3"><span>03</span> Three different jobs</a></li><li><a href="#chapter-4"><span>04</span> Say what can vary</a></li><li><a href="#chapter-5"><span>05</span> Keep zero alive</a></li><li><a href="#chapter-6"><span>06</span> Check the entire set</a></li><li><a href="#chapter-7"><span>07</span> Cross the date boundary</a></li><li><a href="#chapter-8"><span>08</span> Name the directories</a></li><li><a href="#chapter-9"><span>09</span> Win the first write</a></li><li><a href="#chapter-10"><span>10</span> Construct a small answer</a></li><li><a href="#chapter-11"><span>11</span> Grant before lookup</a></li><li><a href="#chapter-12"><span>12</span> Decide the status</a></li><li><a href="#chapter-13"><span>13</span> Count the reads</a></li><li><a href="#chapter-14"><span>14</span> Retire a cached answer</a></li><li><a href="#chapter-15"><span>15</span> Handle the failed path</a></li><li><a href="#chapter-16"><span>16</span> Leave a clean field</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
+<a href="#top" class="up">Back to cover ↑</a>
+</nav>
+<article aria-label="Following a Request">
+<p class="standfirst">Trace a single read from Node.js through a real filesystem library and back to a client. Try the wrong team and a duplicate write along the way.</p>
+<section id="chapter-1" aria-labelledby="title-1" tabindex="-1">
+<p class="kicker">01 / The assignment</p>
+<h2 id="title-1">One shirt, two readers</h2>
+<p>It is five minutes before the team walkout. Harbor’s kit manager has replaced a torn number seven with a spare seventeen. The stadium display needs the new number. The team office still needs the original signing date and a link to the player. Which facts should leave the server?</p>
+<figure class="scene"><img src="assets/kit.jpg" alt="Folded shirts lie on a bench in a kit room that opens onto the pitch." width="758" height="502" loading="lazy"/><figcaption>A shirt change affects a single registration. A player can have many registrations across seasons.</figcaption></figure>
+<p>We will build a read path for one contained Item. A TypeScript program loads a checked fixture, creates a real file and serves a roster card over HTTP. A test client reads the card twice. The office makes a correction through the storage API, and a second client checks the answer.</p>
+<p>The hardest line in this program may look like a minor optimization. When we get to the cache, move the team check below the lookup in your head. Consider what a warm cache could reveal to a reader whose access has changed.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-2" aria-labelledby="title-2" tabindex="-1">
+<p class="kicker">02 / The assignment</p>
+<h2 id="title-2">Run the route</h2>
+<p>Use Git, npm and Node.js 22.14 or newer in the 22 or 24 series. The first install fetches packages from npm and two pinned GitHub archives. Start in an empty working directory.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone --branch v0.1.0 --depth 1 \
+  https://github.com/fjellgrunn/books.git
+cd books/examples/node
+npm ci
+npm test</code></pre></figure>
+<p>This builds the ledger from Five Records and the server in <code>request.ts</code>. The server binds to an unused loopback port. A duplicate create is deliberate. You may see error messages naming the operation. Look for the following receipt and a passing client test.</p>
+<figure class="listing"><figcaption>Output</figcaption><pre><code>GET 200 | shirt 7 to 17 | scope 404 | malformed 400</code></pre></figure>
+<div class="note"><strong>Try the service</strong><p>Run <code>node build/request.js --serve</code> and open the printed URL in another window. You enter after the correction. Look for shirt 17, then press Enter in the terminal to shut down.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-3" aria-labelledby="title-3" tabindex="-1">
+<p class="kicker">03 / TypeScript</p>
+<h2 id="title-3">Three different jobs</h2>
+<p>A roster card starts life in <code>cup-items.json</code>, a complete set of 27 synthetic Items. Each arrives as unknown data. The domain in <code>cup.json</code> supplies the field types, ownership rules, reference targets and named views.</p>
+<table><thead><tr><th scope="col">Package</th><th scope="col">Job in this request</th></tr></thead><tbody><tr><th scope="row">@fjell/types</th><td>Express a composite key and Item in TypeScript.</td></tr><tr><th scope="row">@fjell/validation</th><td>Check the key against a coordinate at runtime.</td></tr><tr><th scope="row">@fjell/lib-fs</th><td>Create, fetch and edit a contained record on disk.</td></tr><tr><th scope="row">@fjell/schema</th><td>Check the portable snapshot and build a named projection.</td></tr></tbody></table>
+<p>The first three packages are published Fjell 5 dependencies. Schema is a separate source release pinned by commit. The lockfile also records the archive’s integrity. Keep these two tracks visible in a design review.</p>
+<p>NodeNext resolution lets the emitted project run as native ES modules. A relative import such as <code>./fixture.js</code> in TypeScript already names the JavaScript file Node will load. The compiler checks declarations with strict settings before our first read.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-4" aria-labelledby="title-4" tabindex="-1">
+<p class="kicker">04 / TypeScript</p>
+<h2 id="title-4">Say what can vary</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L29-L40">examples/node/request.ts · L29–40</a></figcaption><pre><code>type RegKey = ComKey&lt;"registration", "season", "team"&gt;;
+type Registration = Item&lt;
+  "registration",
+  "season",
+  "team"
+&gt; &amp; {
+  key: RegKey;
+  shirt: number;
+  position: string;
+  start: string;
+  end: string | null;
+};</code></pre></figure>
+<p>The literal arguments fix the order of kinds. An editor can flag code that puts the team directly above the registration. The type still permits many actual teams and numeric values for different registrations. It cannot decide who is allowed to read a particular one.</p>
+<p>A registration contains facts about playing for this side this season. The player’s enduring identity is a reference. If the player moves on, the old registration remains useful. It tells us which number the player wore for Harbor.</p>
+<div class="note"><strong>Try a type error</strong><p>In a scratch checkout, swap the two literal kinds in <code>RegKey</code> and run <code>npm run build</code>. Inspect the first incompatible location. Restore the original order before continuing.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-5" aria-labelledby="title-5" tabindex="-1">
+<p class="kicker">05 / Routing</p>
+<h2 id="title-5">Keep zero alive</h2>
+<p>The URL starts with the team because people browse a team, a season and then a roster. At the storage boundary we start with the leaf. Read the locations from nearest to furthest.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L53-L67">examples/node/request.ts · L53–67</a></figcaption><pre><code>function registration(
+  team: string,
+  id: number,
+): RegKey {
+  const key: RegKey = {
+    kt: "registration",
+    pk: id,
+    loc: [
+      { kt: "season", lk: "2026" },
+      { kt: "team", lk: team },
+    ],
+  };
+  validateComKey(key, coordinate, "cup");
+  return key;
+}</code></pre></figure>
+<p>The route accepts one zero or a nonzero decimal of at most six digits. Only then does it convert the capture to a number. A truthiness check on <code>pk</code> would discard zero. Converting first would quietly accept aliases such as <code>00</code>.</p>
+<p>The season stays a string. The domain, rather than a guess about the characters in a URL, determines the type of each identifier.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-6" aria-labelledby="title-6" tabindex="-1">
+<p class="kicker">06 / Input</p>
+<h2 id="title-6">Check the entire set</h2>
+<p>Read <code>domain(read("cup"))</code> as a request to validate the model itself. Then <code>snapshot</code> checks the records against that model. A correct record by itself says very little about the completeness of this particular export.</p>
+<ol class="path"><li><small>Team</small> <strong>Harbor</strong></li><li><small>Season</small> <strong>2026</strong></li><li><small>Entry</small> <strong>Registration 0</strong></li></ol>
+<p>Suppose we copy the registration and lose player p7. The key still fits the coordinate. Shirt 7 is still an integer. The registration even has a well-formed reference. The missing target is visible only when we examine the set.</p>
+<p>A closed snapshot makes that check possible. A paged results list usually cannot promise that all its targets are present. Give a page a different contract and a way for its reader to fetch another page.</p>
+<div class="note"><strong>An experiment</strong><p>Work on a copy of the fixture. Remove the player with primary value p7 and run <code>npm run request</code>. Expect the snapshot check to stop the program before a server starts.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-7" aria-labelledby="title-7" tabindex="-1">
+<p class="kicker">07 / Input</p>
+<h2 id="title-7">Cross the date boundary</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L71-L82">examples/node/request.ts · L71–82</a></figcaption><pre><code>function signing(
+  key: RegKey,
+  row: Snapshot,
+): Registration {
+  assert.equal(identity(key), identity(row.key));
+  const { created, updated, deleted } = row.events;
+  assert.equal(deleted.at, null);
+  const events = {
+    created: { at: new Date(created.at) },
+    updated: { at: new Date(updated.at) },
+    deleted: { at: null },
+  };</code></pre></figure>
+<p>The portable profile represents an instant as text. The installed library’s Item declarations expect dates for lifecycle instants. We convert only the two live event values after validation. The program accepts an active registration and rejects a deletion marker at this boundary.</p>
+<p>The signing date is a domain field named <code>start</code>. We keep its prescribed string representation. A blanket conversion of every date-shaped field could silently change the API.</p>
+<p>The rest of <code>signing</code> checks the player key and each field before constructing a new object. It copies only fields this adapter needs.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-8" aria-labelledby="title-8" tabindex="-1">
+<p class="kicker">08 / Persistence</p>
+<h2 id="title-8">Name the directories</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L123-L137">examples/node/request.ts · L123–137</a></figcaption><pre><code>const library = createContainedFilesystemLibrary2&lt;
+  Registration,
+  "registration",
+  "season",
+  "team"
+&gt;(
+  "registration",
+  ["season", "team"],
+  ["registrations", "seasons", "teams"],
+  {
+    globalDirectory: folder,
+    autoCreateDirectories: true,
+  },
+);
+const store = library.operations;</code></pre></figure>
+<p>The 2 in the factory name counts parent levels. The directory names correspond to the three kinds in the coordinate. In this adapter the relative file path follows the location array, then the record itself.</p>
+<figure class="listing"><figcaption>Output</figcaption><pre><code>seasons/2026/teams/harbor/registrations/0.json</code></pre></figure>
+<p>A path is a storage choice. Keep it behind the library. An HTTP client that saves paths would need updating if the same service moved to PostgreSQL.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-9" aria-labelledby="title-9" tabindex="-1">
+<p class="kicker">09 / Persistence</p>
+<h2 id="title-9">Win the first write</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L146-L155">examples/node/request.ts · L146–155</a></figcaption><pre><code>await store.create(row, { key });
+await assert.rejects(
+  store.create({ ...row, shirt: 99 }, { key }),
+  (e: unknown) =&gt;
+    e instanceof Error &amp;&amp;
+    e.cause instanceof Error &amp;&amp;
+    "code" in e.cause &amp;&amp;
+    e.cause.code === "EEXIST",
+);
+assert.equal((await store.get(key))?.shirt, 7);</code></pre></figure>
+<p>A duplicate with a different shirt is a stronger test than a byte-for-byte retry. A store that simply replaced the file could appear to handle the identical retry correctly. Here, rereading number seven proves that number 99 never took its place.</p>
+<p>This particular wrapper retains the filesystem error as the cause. An unexpected failure still fails the test. Checking for any rejected promise would also accept a broken directory or an unavailable disk.</p>
+<div class="note"><strong>After a timeout</strong><p>Read the expected key in the authorized scope. Compare the stored intent with the original request. Treat a divergent record as a conflict. Never assume that a timeout means the first write failed.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-10" aria-labelledby="title-10" tabindex="-1">
+<p class="kicker">10 / Output</p>
+<h2 id="title-10">Construct a small answer</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L109-L118">examples/node/request.ts · L109–118</a></figcaption><pre><code>function card(row: Registration) {
+  const { key, events, shirt, position } = row;
+  const { start, end, refs } = row;
+  const wire = JSON.parse(
+    JSON.stringify({
+      key, events, shirt, position, start, end, refs,
+    }),
+  );
+  return project(model, wire, "roster");
+}</code></pre></figure>
+<p>Dates turn into their JSON representation here. We enumerate the fields needed for a complete portable registration. Schema validates that object again, looks up the named roster view and returns a small envelope.</p>
+<p>That envelope includes the format, full key, view name and exactly two fields, shirt and position. The player reference and signing date stay in the office. Even the lifecycle events stay there.</p>
+<div class="note"><strong>Change the model</strong><p>Imagine adding an emergency contact field. A roster view that lists its public fields remains small by construction. Review any change to that list as an API change.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-11" aria-labelledby="title-11" tabindex="-1">
+<p class="kicker">11 / Output</p>
+<h2 id="title-11">Grant before lookup</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L164-L177">examples/node/request.ts · L164–177</a></figcaption><pre><code>async function roster(team: string, id: number) {
+  if (team !== allowedTeam) return null;
+  const key = registration(team, id);
+  const token = identity(key);
+  const hit = cache.get(token);
+  if (hit) return hit;
+  reads++;
+  const item = await store.get(key);
+  if (!item) return null;
+  const view = card(item);
+  assert.equal(identity(view.key), token);
+  cache.set(token, view);
+  return view;
+}</code></pre></figure>
+<p>There is a single practice grant for Harbor, a single public view and a single model in this process. Those restrictions make an identity token a sufficient cache key here. A miss increments the read counter. An unauthorized request never reaches that counter.</p>
+<p>For a real service, authenticate the caller on every request. Bind a grant to the requested team and season. Partition cached values by tenant, projection, policy version and any caller-specific visibility, or skip shared caching. Test a warm cache after a grant is revoked.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-12" aria-labelledby="title-12" tabindex="-1">
+<p class="kicker">12 / HTTP</p>
+<h2 id="title-12">Decide the status</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L196-L202">examples/node/request.ts · L196–202</a></figcaption><pre><code>const parts = route.exec(req.url ?? "");
+if (!parts) return send(400, {});
+const [, team, id] = parts;
+assert(team &amp;&amp; id !== undefined);
+const view = await roster(team, Number(id));
+if (!view) return send(404, {});
+send(200, view);</code></pre></figure>
+<p>The method check runs first. The route then matches the entire path, including an allowlist of two team slugs and exactly one season. It rejects extra query text. That narrow grammar is useful for this exercise.</p>
+<table><thead><tr><th scope="col">Request</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Harbor, zero</th><td>200 and the public card</td></tr><tr><th scope="row">Summit, zero</th><td>404 and an empty object</td></tr><tr><th scope="row">Harbor, 99</th><td>404 and an empty object</td></tr><tr><th scope="row">Harbor, 00</th><td>400 and an empty object</td></tr><tr><th scope="row">POST</th><td>405 with GET in the Allow header</td></tr></tbody></table>
+<p>A known team outside the grant and a missing record share the same response shape. Matching statuses alone gives no guarantee about response times. A production service needs its own disclosure policy.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-13" aria-labelledby="title-13" tabindex="-1">
+<p class="kicker">13 / Verification</p>
+<h2 id="title-13">Count the reads</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L240-L253">examples/node/request.ts · L240–253</a></figcaption><pre><code>const answer = await request("harbor", "0", 200);
+assert.deepEqual(
+  answer,
+  project(model, raw, "roster"),
+);
+assert.deepEqual(
+  await request("harbor", "0", 200),
+  answer,
+);
+assert.equal(reads, 1);
+await request("summit", "0", 404);
+await request("harbor", "00", 400);
+await request("harbor", "0", 405, "POST");
+assert.equal(reads, 1);</code></pre></figure>
+<p>The first comparison covers the entire JSON value, including the scoped key. A test that checked shirt alone would happily accept the wrong number seven.</p>
+<p>The second successful request must cost no additional filesystem read. After that, the denied team, malformed number and unsupported method must cost none either. Count work where the store is called. A stopwatch would confuse disk caching, test runner load and the actual application cache.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-14" aria-labelledby="title-14" tabindex="-1">
+<p class="kicker">14 / Verification</p>
+<h2 id="title-14">Retire a cached answer</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L257-L264">examples/node/request.ts · L257–264</a></figcaption><pre><code>await store.update(key, { shirt: 17 });
+cache.delete(identity(key));
+const next = await request("harbor", "0", 200);
+assert.deepEqual(
+  next,
+  project(model, { ...raw, shirt: 17 }, "roster"),
+);
+assert.equal(reads, 3);</code></pre></figure>
+<p>There are three reads by this point. The first fetched Harbor’s registration, the second established that 99 was absent, and this one returns the new shirt. The duplicate check ran outside the measured read path.</p>
+<p>The write completes before invalidation. That works for a single sequential exercise. In a busy service, another reader might have started loading the old version before the write and fill the cache after invalidation.</p>
+<ol class="path"><li><small>Reader A</small> <strong>Starts read</strong></li><li><small>Office</small> <strong>Saves 17</strong></li><li><small>Reader A</small> <strong>Returns 7</strong></li></ol>
+<p>For that race, attach a generation to the load. Invalidate by advancing the generation. Accept a fill only if its generation is still current. Coordinate the generation across workers if they share a cache.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-15" aria-labelledby="title-15" tabindex="-1">
+<p class="kicker">15 / Operations</p>
+<h2 id="title-15">Handle the failed path</h2>
+<p>A rejected promise has two audiences. The caller may need a machine-readable reason to decide whether to retry. A person operating the service needs to know which operation failed and how often.</p>
+<p>The example deliberately triggers a duplicate write. It checks the error cause in process and checks that neither output stream contains the synthetic record or a local path. The HTTP handler sends a generic object if an unexpected exception crosses its boundary.</p>
+<h3>Failure after a write</h3>
+<p>A post-create hook might send a message. Suppose the file is written and the notification fails. Retrying the entire operation could duplicate the message, hit the existing file or both. Keep a durable operation identifier and reconcile the committed record before attempting delivery again. Use a transactional outbox where the authoritative database supports it.</p>
+<div class="note"><strong>A useful drill</strong><p>Make your test Item’s <code>toJSON</code> throw during error reporting. The original storage failure must still be available to the caller. Diagnostic code should never need to serialize a record to report an operation.</p></div>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="chapter-16" aria-labelledby="title-16" tabindex="-1">
+<p class="kicker">16 / Operations</p>
+<h2 id="title-16">Leave a clean field</h2>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L286-L293">examples/node/request.ts · L286–293</a></figcaption><pre><code>const folder = await mkdtemp(
+  join(tmpdir(), "fjell-book-"),
+);
+try {
+  await exercise(folder);
+} finally {
+  await rm(folder, { recursive: true });
+}</code></pre></figure>
+<p>The server also owns a resource. Its own <code>finally</code> closes the listener and waits for the close event before the enclosing scope removes the test directory. The external client test gives the process a fresh temporary root and verifies it is empty after shutdown.</p>
+<p>Now visit the interactive URL again. Change the team, try 00, read the original path, and finish with Enter. Which requests reached the store? Predict the number before adding a counter to your own copy.</p>
+<h3>Where to take this</h3>
+<p>Carry the same HTTP tests to a service with a different adapter. Keep the public JSON and ownership checks fixed. Translate the duplicate outcome at the adapter boundary. A new backing store can report a conflict without ever producing a filesystem error code.</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+<section id="sources" tabindex="-1"><p class="kicker">Notes / 03</p>
+<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.1.0">books repository at v0.1.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
+<ul class="links"><li><a href="https://github.com/fjellgrunn/books/tree/v0.1.0/examples/node">Runnable TypeScript project</a></li><li><a href="https://github.com/fjellgrunn/types">Key and Item declarations</a></li><li><a href="https://github.com/fjellgrunn/validation">Validation library</a></li><li><a href="https://github.com/fjellgrunn/lib-fs">Filesystem adapter</a></li><li><a href="https://github.com/fjellgrunn/schema">Portable projections</a></li><li><a href="https://github.com/fjellgrunn/vue">Vue team sheet</a></li></ul>
+<p class="credit">Timothy O'Brien · Published by Discursive · First edition, 2026</p>
+<a class="return" href="#contents">Back to contents ↑</a></section>
+</article></div>
+<nav aria-label="Other volumes" class="frame more"><h2>More from the Field Library</h2>
+<div><a href="overview.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/overview.jpg"/><span>Overview</span>The Shape of an Item</a><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg"/><span>Quick Start</span>Five Records</a><a href="python.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/python.jpg"/><span>Python</span>The Club Office</a><a href="rust.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/rust.jpg"/><span>Rust</span>Guarded Writes</a></div></nav>
+</main>
+<footer><div class="frame"><strong>Discursive</strong><a href="#top">Back to cover ↑</a></div></footer>
+<div class="meter" aria-hidden="true"></div>
+<div id="notice" aria-live="polite" role="status"></div>
+</body></html>

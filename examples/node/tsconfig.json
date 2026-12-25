@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "outDir": "build",
+    "rootDir": ".",
+    "noEmitOnError": true
+  },
+  "include": [
+    "*.ts"
+  ]
+}

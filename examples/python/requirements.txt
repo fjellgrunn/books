@@ -1,0 +1,6 @@
+fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34
+fjell-types @ git+https://github.com/fjellgrunn/python-types@deb16285d7f57ea5e4dc99bd98cae6e60ede4511
+fjell-lib @ git+https://github.com/fjellgrunn/python-lib@de490f7139c5bb06c2ad94a1c955e20b31ee093d
+fjell-schema @ git+https://github.com/fjellgrunn/python-schema@753e07854c97d16976d61db24fa3259d154c6f74
+fjell-store-codec @ git+https://github.com/fjellgrunn/python-store-codec@8a1b1aef788d1c1feeb5e18a62d392ee719eb62b
+fjell-lib-duckdb @ git+https://github.com/fjellgrunn/python-lib-duckdb@d02c242f22c511d2dadc030a72c12581f633135a

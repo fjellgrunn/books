@@ -1,0 +1,12 @@
+# Reader downloads and fonts must retain the bytes in output/catalog.json.
+*.pdf binary
+*.epub binary
+*.jpg binary
+*.ttf binary
+*.woff2 binary
+*.md text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+output/SHA256SUMS text eol=lf

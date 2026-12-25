@@ -1,0 +1,84 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  editions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - name: Check the exact artifacts readers receive
+        run: |
+          python scripts/check.py
+          python scripts/lookup.py concurrency --include-text
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 \
+            https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip \
+            -o "$RUNNER_TEMP/epubcheck.zip"
+          echo "33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  $RUNNER_TEMP/epubcheck.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
+          for f in output/epub/*.epub; do
+            java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" "$f" --failonwarnings
+          done
+      - name: Rebuild from a clean output directory
+        run: |
+          mv output "$RUNNER_TEMP/original"
+          python scripts/press.py
+          python scripts/check.py
+          diff -ru --exclude='*.woff2' "$RUNNER_TEMP/original/html" output/html
+  readers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.11'
+            node: '22'
+            rust: '1.89.0'
+          - python: '3.14'
+            node: '24'
+            rust: stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r examples/python/requirements.txt
+      - run: python -m pip check
+      - run: |
+          python examples/python/quick.py
+          python examples/python/crossing.py
+          python examples/python/office.py
+      - working-directory: examples/node
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm test
+      - working-directory: examples/rust
+        env:
+          TOOLCHAIN: ${{ matrix.rust }}
+        run: |
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component clippy --component rustfmt
+          rustup override set "$TOOLCHAIN"
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo run --locked --bin quick
+          cargo run --locked --bin guarded
+      - run: python examples/relay.py

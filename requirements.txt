@@ -1,0 +1,8 @@
+reportlab==5.2.0
+fonttools==4.69.1
+brotli==1.2.1
+pypdf==7.4.2
+pypdfium2==5.16.0
+Pillow==13.0.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
