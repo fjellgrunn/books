@@ -15,7 +15,8 @@ SERIES = "Fjell Field Library"
 REPO = "https://github.com/fjellgrunn/books"
 GITHUB = "https://github.com/fjellgrunn/"
 GUIDE = "https://getfjell.com/"
-VERSION = "v0.1.0"
+VERSION = "v0.2.0"
+EDITION = 2
 DATE = "2026-12-25"
 
 
@@ -43,10 +44,10 @@ volumes = [
         "overview",
         "01",
         "Overview",
-        "The Shape of an Item",
-        ("The Shape", "of an Item"),
-        "How identity survives a change of storage",
-        "Start with a disputed goal. Follow the decisions that keep the same player, team and match recognizable as the representation changes.",
+        "Fjell Basics",
+        ("Fjell", "Basics"),
+        "Keys, records and storage",
+        "An account and an entry number identify one record. Use that same key to find the record in JSON, SQL or a cache.",
         "#123f39",
         "#08645a",
         "#f1ca67",
@@ -56,29 +57,29 @@ volumes = [
             ("Portable profile and fixtures", GITHUB + "specification"),
             ("Cross-language conformance", GITHUB + "conformance"),
             ("Business answer checks", GITHUB + "contracts"),
-            ("Matchday application", GITHUB + "example-matchday"),
+            ("Run the table example", REPO + f"/tree/{VERSION}/examples/python"),
         ),
     ),
     Volume(
         "quickstart",
         "02",
         "Quick Start",
-        "Five Records",
-        ("Five", "Records"),
-        "Your first Fjell ledger in three languages",
-        "Choose one language and run the ledger. Read the other two when you need to see what an implementation may change and what must survive the trip.",
+        "Fjell Quick Start",
+        ("Fjell", "Quick Start"),
+        "Read one record in the language you use",
+        "Read entry 0 in account A and expect 1250 cents. Change the account to B and expect 900. Try it online or pick one language below.",
         "#71341e",
         "#9d421c",
         "#ffce6c",
         (
             (
-                "Runnable ledger and expected results",
+                "Runnable examples",
                 REPO + f"/tree/{VERSION}/examples",
             ),
-            ("Five records and the domain", REPO + f"/tree/{VERSION}/fixtures"),
-            ("TypeScript Store Codec", GITHUB + "store-codec"),
-            ("Python Store Codec", GITHUB + "python-store-codec"),
-            ("Rust Store Codec", GITHUB + "rust-store-codec"),
+            ("Four sample records and their model", REPO + f"/tree/{VERSION}/fixtures"),
+            ("TypeScript keys and queries", GITHUB + "schema"),
+            ("Python memory store", GITHUB + "python-lib"),
+            ("Rust memory store", GITHUB + "rust-lib"),
             ("Portable Items", GUIDE + "portable.html"),
         ),
     ),
@@ -86,10 +87,10 @@ volumes = [
         "node",
         "03",
         "Node.js",
-        "Following a Request",
-        ("Following", "a Request"),
-        "From a typed route to a public team sheet",
-        "Trace a single read from Node.js through a real filesystem library and back to a client. Try the wrong team and a duplicate write along the way.",
+        "Fjell for Node.js",
+        ("Fjell for", "Node.js"),
+        "Read, filter and save records in TypeScript",
+        "Read two amounts by key. Return just the amount a caller may see. Save the entries to files and check a duplicate create.",
         "#182f49",
         "#275878",
         "#ffb86b",
@@ -99,17 +100,17 @@ volumes = [
             ("Validation library", GITHUB + "validation"),
             ("Filesystem adapter", GITHUB + "lib-fs"),
             ("Portable projections", GITHUB + "schema"),
-            ("Vue team sheet", GITHUB + "vue"),
+            ("16 Node.js examples", GUIDE + "example-node.html"),
         ),
     ),
     Volume(
         "python",
         "04",
         "Python",
-        "The Club Office",
-        ("The Club", "Office"),
-        "Build a roster and publish a match report",
-        "Use a small office program to change this season’s shirt, keep the historical one and prepare two reports. Then move a correction from Streamlit to a browser.",
+        "Fjell for Python",
+        ("Fjell for", "Python"),
+        "Create, read, update and delete records",
+        "Read an amount with a key. Update it safely and reject a stale delete. The last two chapters cover optional reports and views.",
         "#174950",
         "#0a6267",
         "#f8cb77",
@@ -119,17 +120,17 @@ volumes = [
             ("Schema and projections", GITHUB + "python-schema"),
             ("DuckDB archive", GITHUB + "python-lib-duckdb"),
             ("Streamlit panels", GITHUB + "python-streamlit"),
-            ("Matchday scorekeeper", GITHUB + "example-matchday"),
+            ("Python keys and records", GITHUB + "python-types"),
         ),
     ),
     Volume(
         "rust",
         "05",
         "Rust",
-        "Guarded Writes",
-        ("Guarded", "Writes"),
-        "Make a stale edit fail in memory and SQLite",
-        "Run a single Rust contract against two stores. Rehearse a rollback, handle a conflict and prove exactly which record changed.",
+        "Fjell for Rust",
+        ("Fjell for", "Rust"),
+        "Read and edit records in memory and SQLite",
+        "Handle a missing entry, reject an outdated write and run the same changes in a SQLite transaction. Check which records survive rollback.",
         "#55282a",
         "#983927",
         "#ffb164",
@@ -153,7 +154,9 @@ class Page:
     id: str
 
 
-def excerpts():
+def excerpts(marker="lesson"):
+    if marker not in {"book", "lesson"}:
+        raise ValueError("Unknown edition")
     result = {}
     for path in sorted((ROOT / "examples").rglob("*")):
         if (
@@ -167,7 +170,7 @@ def excerpts():
             continue
         lines = path.read_text().splitlines()
         for i, line in enumerate(lines):
-            match = re.fullmatch(r"\s*(?://|#|--) book: (\S+)", line)
+            match = re.fullmatch(rf"\s*(?://|#|--) {marker}: (\S+)", line)
             if not match:
                 continue
             tag = match[1]
@@ -227,7 +230,7 @@ def chapters(book):
             else:
                 assert "\n" not in b, b
                 blocks.append(("p", b))
-        pages.append(Page(section, title, blocks, f"chapter-{len(pages) + 1}"))
+        pages.append(Page(section, title, blocks, f"task-{len(pages) + 1}"))
     assert len(pages) > 0
     return pages
 

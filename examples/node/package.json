@@ -1,6 +1,6 @@
 {
   "name": "fjell-field-library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
   "engines": {
@@ -10,7 +10,11 @@
     "build": "tsc -p tsconfig.json",
     "quick": "node build/quick.js",
     "request": "node build/request.js",
-    "test": "npm run build && npm run quick && npm run request && node --test consumer.test.mjs"
+    "test": "npm run build && node build/first.js && node build/storage.js && npm run quick && npm run request && node --test consumer.test.mjs entries.test.mjs",
+    "first": "npm run build --silent && node build/first.js",
+    "storage": "npm run build --silent && node build/storage.js",
+    "reader": "node reader.mjs",
+    "check:reader": "node reader.mjs --check"
   },
   "dependencies": {
     "@fjell/lib-fs": "5.0.1",
@@ -21,6 +25,7 @@
   },
   "devDependencies": {
     "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
     "typescript": "5.9.3"
   }
 }

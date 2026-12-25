@@ -1,233 +1,106 @@
-## The problem | Two sevens
+## Keys | What is an Item?
 
-The match official crosses out a goal next to the number seven. On one team sheet, seven is Mina Solberg of Harbor. On the other, seven is Eli Nord of Summit. A volunteer opens a laptop, finds a row headed “Registration 0” and hesitates. Both teams have one of those, too.
+An Item is a record with a key, timestamps and your data. Fjell uses the key to identify the same record in a table, a document or an API response.
 
-! players | Two footballers in different jerseys walk toward a mountain pitch. | A jersey helps the crowd follow the match. It would make a terrible permanent address for a player.
+| Account | Entry | Cents |
+| --- | --- | --- |
+| A | 0 | 1250 |
+| B | 0 | 900 |
 
-What exactly did the official correct? Mina still belongs to Harbor’s 2026 squad. She still wore seven that afternoon. She still played. Only the number of goals credited to one appearance changed.
+To read 1250, ask for entry 0 in account A. Asking for entry 0 alone matches both rows.
 
-Before choosing a database, give that appearance a name you could use at the match desk, in the archive and on a phone. Decide which facts belong to it. Then decide which other records a reader may follow from it.
+### Two kinds of Item
 
-> A test for the design | Can the volunteer remove Mina’s goal without touching Eli, either registration or the original result?
+A `PItem` has its own key. Account A has the type `account` and the ID `A`.
 
-## Vocabulary | Three useful nouns
+A `CItem` needs its parent's key as well. Entry 0 belongs to an account. Change the account and you select a different entry.
 
-An Item is the record you hand from one operation to another. It carries an identity, the fields defined by the domain and information about its lifecycle. A complete portable Item can also carry references to other Items.
+@ Account / A > Entry / 0 > Cents / 1250
 
-A primary Item, or PItem, can be addressed by its own kind and identifier in a given scope. A player fits. A player who transfers to a different club remains the same player.
+> When this helps | Use a shared key when multiple parts of your app must agree on which record to read. For one table and one reader, a database constraint may be enough.
 
-A contained Item, or CItem, needs its parent path as well. The 2026 season at Harbor is different from the 2026 season at Summit. A registration belongs to exactly one of those seasons.
+## Structure | Read a key
 
-| Concept | Question it answers |
-| --- | --- |
-| Item | What is the unit I am reading or changing? |
-| PItem | Can I identify it without naming an owner? |
-| CItem | Which owner makes this local identifier meaningful? |
-
-These are modeling terms. Look for a generic Item and a primary or composite key in the language API. You need no extra inheritance hierarchy to express containment.
-
-## Mechanics | Read the address aloud
-
-Read the key below from the record outwards. Registration zero, in season 2026, at Harbor. Each location is one step towards the root. The leaf has a primary value called `pk`. Locations carry the local values of ancestors in `lk`.
+Here is the complete key for entry 0 in account A. You can store it as JSON.
 
 ```json
 {
-  "kt": "registration",
+  "kt": "entry",
   "pk": 0,
-  "loc": [
-    {"kt": "season", "lk": "2026"},
-    {"kt": "team", "lk": "harbor"}
-  ]
+  "loc": [{"kt": "account", "lk": "A"}]
 }
 ```
 
-A route on the web often starts at the root. The key stored in the application begins at the leaf. A conversion between them has to reverse the order once.
+| Field | Meaning |
+| --- | --- |
+| kt | The kind of record |
+| pk | The record's ID within its parent |
+| loc | The parents, starting with the nearest |
+| lk | A parent's ID |
 
-The Cup profile makes the season a string and the registration an integer. Treating both as numbers would change the contract. A truthiness check would throw away zero altogether.
+Changing `"A"` to `"B"` selects the 900-cent entry. Keep the number `0` as a number. The string `"0"` is a different ID.
 
-> Try the substitution | Change only the last location to summit. The new key must reach Eli’s registration, even with the same local number and season.
+### More than one parent
 
-## Relationships | Belongs to, points to
+If entries belong to a statement within an account, list the statement first and the account second. Add a merchant as a separate reference if it has its own identity. Check access to it separately.
 
-Two short walks explain most of the model. In the first, walk upwards until the local number is fully specified.
+## Storage | Use the same key in SQL
 
-@ Registration / 0 > Season / 2026 > Team / Harbor
+Use two columns for the entry key. The database can then reject a second entry 0 for A and still accept entry 0 for B.
 
-In the second, start at an appearance in match 42. Its parent is the match. Its registration link gives you the precise season in which the player represented a club. The registration points to the player.
+{{sql-create}}
 
-@ Appearance / 0 in match 42 > Registration / 0 at Harbor > Player / p7
+This example keeps each complete Item as JSON in `body`. Both key columns come from the same document.
 
-Removing an independent reference from the response might be required by a permission rule. Removing an ancestor from a contained key would make its identity incomplete. If the caller cannot see the owner, use a separate public identifier or withhold the record.
+{{sql-save}}
 
-An appearance can capture the shirt worn that day. Reading today’s shirt through a perfectly valid reference would answer a different question.
+> Scope | This mapping assumes one parent, a text account ID and an integer entry ID. The table contains only entries. A shared table also needs a way to distinguish record types.
 
-> Design exercise | A player joins Summit in July. Which record do you add? Create a Summit registration. Leave the June appearance attached to the earlier Harbor registration.
+## Retrieval | Read the document back
 
-## The laboratory | Follow all 27 records
+Include both columns in the query. The question marks are parameters. The example supplies account A and the number 0.
 
-The example called `crossing.py` uses a small, complete competition. It contains two clubs, two seasons, eight players, eight registrations, one match and six appearances. Count them before you look at the storage layout.
+{{sql-select}}
 
-Start in a fresh Python 3.11 to 3.14 environment with Git available. The program uses an in-memory SQLite database.
+Dropping the account from the query gives two matches. Taking the first one can return someone else's data.
+
+{{sql-count}}
+
+The example checks the entire returned document, including its key and timestamps. It also checks that B's entry is still 900 and A's entry 1 is absent.
+
+## Operations | Create, read, update, delete
+
+The key identifies the record. The store determines which operations it can perform safely.
+
+| Operation | Result to require |
+| --- | --- |
+| Create | Save A/0 once. A second create leaves the first value intact. |
+| Read | Return A/0 for A. Report an absent A/1 separately from a failed request. |
+| Update | Change 1250 to 1300 only if the stored version still matches the one you read. |
+| Delete | Remove the expected A/0. Keep B/0 intact. |
+
+! overview | Two routes across a river and a bridge | After copying data, read both keys again. A count of two cannot tell you whether their values were swapped.
+
+> A key is not a permission | Get the allowed account from the signed-in session before reading the store or cache. Include account, view and access scope in the cache key. Invalidate affected copies after a successful change.
+
+## Try it | Run the SQLite example
+
+Run the table and document checks with Python 3.11 or later and SQLite 3.37 or later. The script uses Python's standard library and a temporary in-memory database.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 \
-  https://github.com/fjellgrunn/books.git
-cd books/examples/python
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python crossing.py
+git clone -b v0.2.0 https://github.com/fjellgrunn/books
+cd books
+python3 examples/python/tables.py
 ```
+
+### Expected output
 
 ```output
-27 Items | 8 SQL registrations | 2 seasons | Mina Solberg
+A 1250
+B 900
+duplicate rejected
 ```
 
-We give the roster a relational representation, rebuild a document per season inside a JSON bundle and reopen it. Each time we compare the complete records by key. Finally we move a registration under a different season without altering a single Item. Watch which check catches the mistake.
+The last line means the primary key protected the first row. Run the command again to start with a fresh database.
 
-## Relational storage | A row with an owner
-
-Each registration needs a unique local identifier within its club season. Express it with a primary key across three columns. Require the owner and the referenced player to exist.
-
-{{ddl}}
-
-The script uses SQLite. In PostgreSQL the same constraints can express this identity. Choose a suitable integer width, a deliberate timestamp representation and matching text comparison rules for the actual deployment.
-
-The exercise keeps event metadata together as JSON and normalizes the fields we want to query. The other kinds remain in the source collection. A real migration must account for every authoritative field, including any history the destination needs.
-
-## Reconstruction | Read a row backwards
-
-Ordinary SQL makes a result look flat. The application still knows which columns form one address. Start at the club, create the season key, then let each child prepend its immediate parent.
-
-{{inflate}}
-
-Read the last line twice. The player gets a primary key of its own. The player column is a foreign key in SQL and becomes a reference in the Item. Appending the player to the registration’s location list would give it a different owner chain.
-
-The program restores the events, dates, shirt and position, then checks the reconstructed set. This is where a database default can cause trouble. If the new schema silently replaces a missing end date with today, a valid-looking row may now describe a player who has left.
-
-> Inspect the diff | Compare records by complete key and all persisted fields. A matching count of eight registrations would miss a swapped player or a changed date.
-
-## Document storage | The second owner
-
-The document version keeps a season and its members together. That makes a roster cheap to read in a single fetch. The registration also carries its own complete key. We now have two statements about ownership, one in the envelope and one in the child.
-
-{{ownercheck}}
-
-The negative test moves a record from Harbor’s members array to Summit’s. Both seasons still exist. Every link still resolves. The set of Items is unchanged. Only the check against the enclosing season can catch the error.
-
-A database with document size limits might store the members separately. Keep the same check wherever the application maps a path, partition or grouping back to an Item.
-
-## Files and objects | What a path can promise
-
-On a filesystem, an application might write one Item per file and spread the files across shards. An object store can make a prefix look like a directory. Neither choice puts a foreign key on the parent.
-
-| Medium | Before replacing a record |
-| --- | --- |
-| Private directory | Check the full key, locking assumptions and atomic replacement behavior. |
-| Object storage | Read the expected generation and make the write conditional on that generation. |
-| Document store | Use the precondition or transaction supported by the chosen adapter. |
-| Relational row | Check the expected revision in the same operation as the update. |
-
-Keep the physical address private. A shard prefix, version number or bucket name can change without the player changing identity.
-
-> Before a move | Retain the old reader until the new one can reopen a fixture from the old layout. Verify a nested zero and its owner. A shared Item model alone cannot locate an old file.
-
-## Operations | What does create mean?
-
-Imagine an official submitting a correction twice because the connection dropped. A create-only operation can refuse the second attempt. It cannot tell the caller whether the first attempt succeeded or someone else already owned that key.
-
-| Intent | Evidence before proceeding |
-| --- | --- |
-| Create | The address is free at the moment of insertion. |
-| Read | This caller can see this Item in this scope. |
-| Replace | The observed revision still matches. |
-| Remove | The caller may delete this exact revision and the dependent-record policy is satisfied. |
-
-After an uncertain write, read the authoritative record. If the same operation can be identified and its effect verified, finish the receipt. If the content conflicts, preserve it and return a conflict for review.
-
-An upsert is appropriate when the application intentionally accepts either state and has decided who wins. A retry by itself supplies no such decision.
-
-## Copies | The cheapest wrong answer
-
-A screen asks for registration zero. A lookup under the number alone returns a perfectly plausible shirt and position. Both number sevens in our Cup play forward. A visual check could pass for months.
-
-Use the complete identity within a trusted scope. Separate projections and callers with different permissions. For a historical report, include the edition. An explicit key can be longer than the record it protects.
-
-@ Lookup / Scope and view > Address / Complete key > Result / One edition
-
-Cache a result only while its meaning is stable. A successful correction might invalidate the live scoreboard. It should leave the original final-whistle edition intact. An expired Redis key merely means that a copy is missing.
-
-> Race two reads | Ask for Harbor and immediately switch to Summit. Have the older reply arrive last. Discard it. A correct cache key alone cannot decide what the user is looking at now.
-
-## Public interfaces | A smaller promise
-
-A roster view exposes a key, a view name and a small set of fields. Here is the part that a player card displays.
-
-```json
-{
-  "shirt": 7,
-  "position": "Forward"
-}
-```
-
-Those two values cannot reconstruct a registration. Where would the player reference, start date and edit history come from? Treat the view as a read contract. Accept a narrow change request for the fields that an authorized editor may change.
-
-The server reads the complete Item, checks the grant and the version the editor saw, validates the proposed change and commits conditionally. It can then produce a new view.
-
-A REST route names the resource in the URL. A graph selection can ask for a registration and related player in one request. Both need the same owner checks. Decide how much work a graph is allowed to perform before following any links.
-
-## Questions | Who scored?
-
-A query for the scorer starts at a specific game. The following lines run against the reconstructed collection. The links answer a historical question even if the player’s current club changes.
-
-{{goal}}
-
-This program has a small, authorized snapshot. A service running the same walk for six thousand appearances should collect distinct registration keys, check the scope of each edge and batch the reads. Measure the resulting number of operations.
-
-A useful migration test asks for the winner as well as the scorer. At the whistle, Harbor leads two goals to one. After a review removes Mina’s goal, the answer is a draw. Both answers belong in a system that records when the official decision became known.
-
-> A harder check | Compare two implementations at the same match date and the same knowledge date. Otherwise two correct queries can appear to disagree.
-
-## Movement | A handoff you can undo
-
-Moving data starts with a question about authority. During the handoff, who may still edit the original? If the answer is everyone, choose a consistent read point and account for changes that arrive later.
-
-@ Inspect / Plan by key > Copy / Keep a receipt > Reopen / Verify answers
-
-A useful plan distinguishes absent records, identical records and conflicting records. Insert the absent ones. Leave identical ones alone. Stop on a conflict until the owner determines which fact should prevail.
-
-Before cutover, read through the destination’s public interface. Compare both the stored Items and a meaningful business answer. Confirm that a denied caller still sees nothing.
-
-Rollback has the same problem in reverse. A receipt can identify the rows a transfer created. If another editor has since changed one, deleting it would erase work outside the transfer. Recheck each expected revision and escalate conflicts.
-
-## Judgment | When to reach for Fjell
-
-Use the smallest part of the model that pays for itself. If a single table and a single process already express every rule, a native query may be enough. A second language, an offline editor or a second storage layout can change that calculation.
-
-| Question | A useful first experiment |
-| --- | --- |
-| Do two stores agree? | Round-trip a closed fixture and compare complete Items. |
-| Does the screen agree? | Compare named views and one denied reference. |
-| Does the answer agree? | Ask who scored before and after the ruling. |
-| Can we recover? | Repeat an interrupted write and rehearse a guarded rollback. |
-
-Give an agent the same evidence. Ask it to name the smallest fitting component, identify one unsupported guarantee and run the experiment. Fjell Navigator can help choose a starting point. The experiment earns the decision.
-
-## Workshop | Change one fact
-
-Try the following on a disposable copy of the fixtures. Predict the result before running the program.
-
-### A transfer
-
-Move Mina to Summit for the next season. The player key stays p7. Add the new season and registration. Keep the earlier appearance linked to Harbor. Extending the fixture also requires updating the expected counts and any assumptions about exactly two groups.
-
-### A second zero
-
-Change a registration’s numeric zero into the string “0”. The Cup domain specifies an integer. Reject it before storing. Coercing the value could quietly make two distinct inputs collide.
-
-### A different answer
-
-Keep all original records. Ask which current registrations wore shirt seven at the match. Now change a season shirt to seventeen and repeat. A correct match report still displays the appearance’s seven. The question determines which field should be read.
-
-The next volume starts smaller. Five ledger records are enough to test almost every choice you just made.
+> Next step | The SQL example explains the mapping. To use a Fjell library, open the Quick Start or go directly to the Node.js, Python or Rust book. Each uses these same records.

@@ -3,252 +3,177 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Guarded Writes · Fjell Field Library · Discursive</title>
-<meta name="description" content="Run a single Rust contract against two stores. Rehearse a rollback, handle a conflict and prove exactly which record changed."/>
+<title>Fjell for Rust · Fjell Field Library · Discursive</title>
+<meta name="description" content="Handle a missing entry, reject an outdated write and run the same changes in a SQLite transaction. Check which records survive rollback."/>
 <meta name="author" content="Timothy O&#x27;Brien"/>
 <meta name="publisher" content="Discursive"/>
 <link rel="canonical" href="https://getfjell.com/library/html/rust.html"/>
-<meta property="og:title" content="Guarded Writes"/>
-<meta property="og:description" content="Make a stale edit fail in memory and SQLite"/>
+<meta property="og:title" content="Fjell for Rust"/>
+<meta property="og:description" content="Read and edit records in memory and SQLite"/>
 <meta property="og:type" content="book"/>
 <meta property="og:url" content="https://getfjell.com/library/html/rust.html"/>
 <meta property="og:image" content="https://getfjell.com/library/cover/rust.jpg"/>
 <link rel="icon" type="image/svg+xml" href="assets/fjell.svg"/>
-<link rel="stylesheet" href="assets/reader.css"/>
+<link rel="stylesheet" href="assets/reader.css?v=2"/>
 <script defer src="assets/reader.js"></script>
 </head>
 <body class="rust" id="top">
-<a href="#chapter-1" class="skip">Skip to first chapter</a>
+<a href="#task-1" class="skip">Skip to first chapter</a>
 <header class="mast"><div class="frame">
 <a class="brand" href="https://getfjell.com/"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
 <a class="back" href="https://getfjell.com/books.html">All books</a>
-<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.1.0">Code examples</a>
+<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.2.0">Code examples</a>
 </div></header>
 <main>
+<div class="old" id="chapter-1"><p>First edition · Two open forms · page 3. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-2"><p>First edition · Build the exercise · page 4. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-3"><p>First edition · Start with a key · page 5. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-4"><p>First edition · Choose a trait boundary · page 6. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-5"><p>First edition · Separate three outcomes · page 7. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-6"><p>First edition · Refuse a stranger · page 8. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-7"><p>First edition · Build a candidate · page 9. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-8"><p>First edition · Make the loser visible · page 10. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-9"><p>First edition · Check the neighbors · page 11. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-10"><p>First edition · Establish a reference · page 12. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-11"><p>First edition · Open the database · page 13. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-12"><p>First edition · Look inside the guard · page 14. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-13"><p>First edition · Rehearse a rollback · page 15. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-14"><p>First edition · Commit with evidence · page 16. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-15"><p>First edition · Release two writers · page 17. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-16"><p>First edition · Try the next medium · page 18. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-rust.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div>
 <div class="front"><div class="frame">
-<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/rust.jpg"/>
+<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/rust.jpg?v=2"/>
 <div class="title"><p class="kicker">Fjell Field Library <span>/</span> 05 <span>/</span> Rust</p>
-<h1>Guarded Writes</h1>
-<p class="subtitle">Make a stale edit fail in memory and SQLite</p>
+<h1>Fjell for Rust</h1>
+<p class="subtitle">Read and edit records in memory and SQLite</p>
 <p class="author">By <strong>Timothy O'Brien</strong> · Published by <strong>Discursive</strong></p>
-<div class="actions"><a class="read" href="#chapter-1">Start reading ↓</a>
-<a href="../pdf/fjell-rust.pdf" download="">PDF ↓</a>
-<a href="../epub/fjell-rust.epub" download="">EPUB ↓</a></div></div></div></div>
+<div class="actions"><a class="read" href="#task-1">Open first example ↓</a>
+<a href="../pdf/fjell-rust.pdf?v=2" download="">PDF ↓</a>
+<a href="../epub/fjell-rust.epub?v=2" download="">EPUB ↓</a></div></div></div></div>
 <div class="frame spread">
 <nav id="contents" aria-labelledby="toc-label">
 <h2 id="toc-label">Contents</h2>
-<ol><li><a href="#chapter-1"><span>01</span> Two open forms</a></li><li><a href="#chapter-2"><span>02</span> Build the exercise</a></li><li><a href="#chapter-3"><span>03</span> Start with a key</a></li><li><a href="#chapter-4"><span>04</span> Choose a trait boundary</a></li><li><a href="#chapter-5"><span>05</span> Separate three outcomes</a></li><li><a href="#chapter-6"><span>06</span> Refuse a stranger</a></li><li><a href="#chapter-7"><span>07</span> Build a candidate</a></li><li><a href="#chapter-8"><span>08</span> Make the loser visible</a></li><li><a href="#chapter-9"><span>09</span> Check the neighbors</a></li><li><a href="#chapter-10"><span>10</span> Establish a reference</a></li><li><a href="#chapter-11"><span>11</span> Open the database</a></li><li><a href="#chapter-12"><span>12</span> Look inside the guard</a></li><li><a href="#chapter-13"><span>13</span> Rehearse a rollback</a></li><li><a href="#chapter-14"><span>14</span> Commit with evidence</a></li><li><a href="#chapter-15"><span>15</span> Release two writers</a></li><li><a href="#chapter-16"><span>16</span> Try the next medium</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
+<ol><li><a href="#task-1"><span>01</span> Read an entry</a></li><li><a href="#task-2"><span>02</span> Build the key</a></li><li><a href="#task-3"><span>03</span> Handle a missing record</a></li><li><a href="#task-4"><span>04</span> Try a duplicate create</a></li><li><a href="#task-5"><span>05</span> Replace and remove</a></li><li><a href="#task-6"><span>06</span> Reuse the write checks</a></li><li><a href="#task-7"><span>07</span> Roll back or commit</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
 <a href="#top" class="up">Back to cover ↑</a>
 </nav>
-<article aria-label="Guarded Writes">
-<p class="standfirst">Run a single Rust contract against two stores. Rehearse a rollback, handle a conflict and prove exactly which record changed.</p>
-<section id="chapter-1" aria-labelledby="title-1" tabindex="-1">
-<p class="kicker">01 / Problem</p>
-<h2 id="title-1">Two open forms</h2>
-<p>Two club officials load the same registration at nine o’clock. One receives a request for shirt seventeen. The other has an older message asking for nineteen. Both forms still show number seven.</p>
-<figure class="scene"><img src="assets/letters.jpg" alt="Two people put their letters into a single red letterbox." width="758" height="502" loading="lazy"/><figcaption>Two writers have read the same record. Which observation should a database trust?</figcaption></figure>
-<p>Saving one form changes the premise of the other. A plain replacement lets the last save win. We want the second official to see a conflict and an invitation to reread.</p>
-<p>We will carry the old Item to the write alongside the proposed Item. A single Rust function will exercise that agreement in memory and in SQLite. A second experiment will give two threads separate connections to a real file. The winner may vary. The number of successful replacements must always be one.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-2" aria-labelledby="title-2" tabindex="-1">
-<p class="kicker">02 / Problem</p>
-<h2 id="title-2">Build the exercise</h2>
-<p>Use Git, Rust 1.89 or newer, Cargo and a C toolchain. The native driver builds its bundled SQLite library. The first run downloads source dependencies and may take a few minutes.</p>
-<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone --branch v0.1.0 --depth 1 \
-  https://github.com/fjellgrunn/books.git
+<article aria-label="Fjell for Rust">
+
+<section id="task-1" aria-labelledby="title-1" tabindex="-1">
+<p class="kicker">01 / Start</p>
+<h2 id="title-1">Read an entry</h2>
+<p>Run three lookups against a memory store. Entry 0 has 1250 cents in account A and 900 in B. Entry 1 is absent.</p>
+<p>Use Git, Cargo, Rust 1.89 or later and a C compiler for the bundled SQLite driver. If you have the Quick Start project open in <code>examples/rust</code>, run only the last command.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone -b v0.2.0 https://github.com/fjellgrunn/books
 cd books/examples/rust
-cargo run --locked --bin guarded
-cargo test --locked --bin guarded</code></pre></figure>
-<p>The binary runs the deterministic stale form exercise. The test runs the two-connection race. The program’s receipt should read as follows.</p>
-<figure class="listing"><figcaption>Output</figcaption><pre><code>Harbor 17 | Summit 7 | match 7 | stale edit refused</code></pre></figure>
-<p>The project uses the Rust 2024 edition. Fjell source dependencies are pinned to Git commits, including preview packages. Cargo.lock records the resolved dependency graph. If Cargo asks to update it during this exercise, check the checkout and toolchain before accepting a change.</p>
+cargo run --quiet --locked --bin first</code></pre></figure>
+<h3>Expected output</h3>
+<figure class="listing"><figcaption>Output</figcaption><pre><code>1250
+900
+missing</code></pre></figure>
+<p>These calls are in <code>src/bin/first.rs</code>. Select the file name above a listing to see the whole program.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L30-L32">examples/rust/src/bin/first.rs · L30–32</a></figcaption><pre><code>show(&amp;mut store, &amp;entry("A", 0)?)?;
+show(&amp;mut store, &amp;entry("B", 0)?)?;
+show(&amp;mut store, &amp;entry("A", 1)?)?;</code></pre></figure>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-3" aria-labelledby="title-3" tabindex="-1">
-<p class="kicker">03 / Model</p>
-<h2 id="title-3">Start with a key</h2>
-<p>The Cup fixture contains 27 related Items. Two teams each have a season called 2026. Each season has a local registration zero. We need keys that preserve both occurrences.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L11-L11">examples/rust/src/bin/guarded.rs · L11–11</a></figcaption><pre><code>Key::new("team", team)?.child("season", "2026")</code></pre></figure>
-<p>Read this expression from left to right. It starts with a team and derives its season. The question mark returns early on a key error. The final call produces a result that the helper returns to its caller.</p>
-<ol class="path"><li><small>Start</small> <strong>Team</strong></li><li><small>Derive</small> <strong>Season</strong></li><li><small>Derive</small> <strong>Registration</strong></li></ol>
-<p>Next we will call <code>child</code> with the integer zero. Do not convert it into text just because the season happens to be text. The key has enough information to distinguish those values.</p>
-<div class="note"><strong>Before storage</strong><p>The program embeds a trusted model and synthetic records with <code>include_str!</code>. It asks the codec to validate the complete snapshot before seeding either store. Rebuild if you change the embedded fixtures.</p></div>
+<section id="task-2" aria-labelledby="title-2" tabindex="-1">
+<p class="kicker">02 / Types</p>
+<h2 id="title-2">Build the key</h2>
+<p>Import <code>Key</code>, <code>Result</code> and <code>loads</code> from <code>fjell_types</code>. A key for a contained entry starts with the account. Use <code>child</code> to add the local number.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L6-L8">examples/rust/src/bin/first.rs · L6–8</a></figcaption><pre><code>fn entry(account: &amp;str, number: i64) -&gt; Result&lt;Key&gt; {
+    Key::new("account", account)?.child("entry", number)
+}</code></pre></figure>
+<p>The question mark propagates a failed account key. The function returns the result of constructing the child. Passing an integer argument keeps zero numeric.</p>
+<h3>Load the four sample Items</h3>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L23-L26">examples/rust/src/bin/first.rs · L23–26</a></figcaption><pre><code>let rows = loads(include_str!(
+    "../../../../fixtures/entries.json"
+))?;
+let mut store = MemoryStore::from_items(&amp;rows)?;</code></pre></figure>
+<p><code>include_str!</code> embeds the file at compile time. <code>loads</code> parses the two accounts and two entries. <code>MemoryStore</code> comes from <code>fjell_lib</code>.</p>
+<ol class="path"><li><small>Account</small> <strong>A</strong></li><li><small>Entry</small> <strong>0</strong></li><li><small>Cents</small> <strong>1250</strong></li></ol>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-4" aria-labelledby="title-4" tabindex="-1">
-<p class="kicker">04 / Model</p>
-<h2 id="title-4">Choose a trait boundary</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L26-L34">examples/rust/src/bin/guarded.rs · L26–34</a></figcaption><pre><code>fn exercise&lt;S: Collection&gt;(
-    store: &amp;mut S,
-    codec: &amp;StoreCodec,
-) -&gt; Result&lt;()&gt; {
-    let home = season("harbor")?;
-    let away = season("summit")?;
-    let a = home.child("registration", 0)?;
-    let b = away.child("registration", 0)?;
-    assert_ne!(a, b);</code></pre></figure>
-<p>A collection can list direct children. In this version it also implements Store, which in turn implements Reader. That lets the generic exercise call <code>children</code>, <code>get</code>, <code>create</code> and <code>replace</code> without knowing anything about a database connection.</p>
-<p>The mutable borrow allows the implementation to advance transaction or client state. It grants exclusive access through that Rust reference for the duration of the call. Another process can still reach the same database. The write itself needs a guard.</p>
+<section id="task-3" aria-labelledby="title-3" tabindex="-1">
+<p class="kicker">03 / Reading</p>
+<h2 id="title-3">Handle a missing record</h2>
+<p>Import <code>Reader</code> from <code>fjell_core</code>. A function that takes <code>&amp;mut impl Reader</code> can read from any store that implements the trait.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/first.rs#L12-L18">examples/rust/src/bin/first.rs · L12–18</a></figcaption><pre><code>fn show(store: &amp;mut impl Reader, key: &amp;Key) -&gt; Result&lt;()&gt; {
+    match store.get(key)? {
+        Some(row) =&gt; println!("{}", row.data()["cents"]),
+        None =&gt; println!("missing"),
+    }
+    Ok(())
+}</code></pre></figure>
+<table><thead><tr><th scope="col">Result from get</th><th scope="col">Action</th></tr></thead><tbody><tr><th scope="row">Ok(Some(row))</th><td>Read the amount. Zero cents is valid.</td></tr><tr><th scope="row">Ok(None)</th><td>Report that the key has no record.</td></tr><tr><th scope="row">Err(error)</th><td>Propagate the error with the question mark.</td></tr></tbody></table>
+<p>The example reads trusted sample rows. For external data, validate the field type before doing arithmetic. A missing field inside an existing record requires separate handling.</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-5" aria-labelledby="title-5" tabindex="-1">
-<p class="kicker">05 / Reading</p>
-<h2 id="title-5">Separate three outcomes</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L44-L51">examples/rust/src/bin/guarded.rs · L44–51</a></figcaption><pre><code>let before = store.get(&amp;a)?.ok_or(Error::Conflict)?;
-let other = store.get(&amp;b)?.ok_or(Error::Conflict)?;
-assert_eq!(before.data()["shirt"], 7);
-assert_eq!(other.data()["shirt"], 7);
-assert_ne!(
-    before.reference("player")?,
-    other.reference("player")?
-);</code></pre></figure>
-<p>The return type of <code>get</code> is <code>Result&lt;Option&lt;Item&gt;&gt;</code>. A missing key is an ordinary possibility. A failed query is another outcome entirely. The exercise propagates the latter with the first question mark, then converts an absent required fixture row into a conflict.</p>
-<table><thead><tr><th scope="col">Result</th><th scope="col">Meaning for an API</th></tr></thead><tbody><tr><th scope="row">Ok with a value</th><td>Check the record and construct the allowed view.</td></tr><tr><th scope="row">Ok with no value</th><td>Apply the service’s absence policy.</td></tr><tr><th scope="row">Error</th><td>Classify the failure before deciding whether to retry.</td></tr></tbody></table>
-<p>Both shirts are seven. Comparing player references gives us independent evidence that the lookups reached distinct records.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-6" aria-labelledby="title-6" tabindex="-1">
-<p class="kicker">06 / Creating</p>
-<h2 id="title-6">Refuse a stranger</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L54-L58">examples/rust/src/bin/guarded.rs · L54–58</a></figcaption><pre><code>assert!(matches!(
-    store.create(&amp;corrected(&amp;before, 99)?),
+<section id="task-4" aria-labelledby="title-4" tabindex="-1">
+<p class="kicker">04 / Writes</p>
+<h2 id="title-4">Try a duplicate create</h2>
+<p>Run the second example from the same folder. It checks the same writes in memory and in SQLite.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>cargo run --quiet --locked --bin edits</code></pre></figure>
+<p>Start with the Item for A/0. Keep the original for comparison. Update a copy, including its event time.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L16-L21">examples/rust/src/bin/edits.rs · L16–21</a></figcaption><pre><code>let mut data = old.data().clone();
+data["cents"] = json!(1300);
+data["events"]["updated"]["at"] =
+    json!("2026-01-02T00:00:00.000Z");
+let new = Item::new(data)?;
+assert_eq!(old.key(), new.key());</code></pre></figure>
+<p>The key already exists. <code>create</code> must report <code>Duplicate</code> and preserve the stored value.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L25-L29">examples/rust/src/bin/edits.rs · L25–29</a></figcaption><pre><code>assert!(matches!(
+    store.create(&amp;new),
     Err(Error::Duplicate)
 ));
-assert_eq!(store.get(&amp;a)?.as_ref(), Some(&amp;before));</code></pre></figure>
-<p>The seeded registration already exists. We submit another Item with the same key and shirt 99. The pattern requires the duplicate variant. An unrelated database error cannot satisfy this test. Rereading the entire original Item guards against an implementation that overwrites the row before reporting a conflict.</p>
-<p>The SQLite adapter inserts with a conflict clause on the primary token. An insert that affects no row returns a duplicate. The database arbitrates competing creates.</p>
-<div class="note"><strong>Retry after uncertainty</strong><p>If a connection fails during a create, reread the authorized key and reconcile intent. A duplicate can mean a previous attempt succeeded. It can also mean an entirely different writer got there first.</p></div>
+assert_eq!(store.get(&amp;a)?.as_ref(), Some(&amp;old));</code></pre></figure>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-7" aria-labelledby="title-7" tabindex="-1">
-<p class="kicker">07 / Replacing</p>
-<h2 id="title-7">Build a candidate</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L17-L21">examples/rust/src/bin/guarded.rs · L17–21</a></figcaption><pre><code>let mut next = before.data().clone();
-next["shirt"] = json!(shirt);
-next["events"]["updated"]["at"] =
-    json!("2026-06-20T10:00:00.000Z");
-Item::new(next)</code></pre></figure>
-<p>Cloning the JSON value preserves the entire old record for comparison. We change a single domain field and its update instant. Constructing an Item checks the general record structure. The codec then checks the candidate against the Cup domain.</p>
-<p>The example fixes the update instant to one practice date. Both competing proposals use it. A timestamp alone would therefore be an especially poor way to distinguish the proposals.</p>
-<h3>Test the upper bound</h3>
-<p>The domain allows shirts from one through 99. The program can construct a structurally valid Item with shirt 100, then verifies that the codec refuses to pack it. A database that accepts JSON cannot infer that business rule on its own.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-8" aria-labelledby="title-8" tabindex="-1">
-<p class="kicker">08 / Replacing</p>
-<h2 id="title-8">Make the loser visible</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L61-L69">examples/rust/src/bin/guarded.rs · L61–69</a></figcaption><pre><code>let first = corrected(&amp;before, 17)?;
-let late = corrected(&amp;before, 19)?;
-codec.pack(&amp;first)?;
-codec.pack(&amp;late)?;
-store.replace(&amp;before, &amp;first)?;
+<section id="task-5" aria-labelledby="title-5" tabindex="-1">
+<p class="kicker">05 / Conflicts</p>
+<h2 id="title-5">Replace and remove</h2>
+<p>The <code>Store</code> trait takes the old Item as the expected version. Replace 1250 with 1300. A second call based on 1250 must fail.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L33-L38">examples/rust/src/bin/edits.rs · L33–38</a></figcaption><pre><code>store.replace(&amp;old, &amp;new)?;
 assert!(matches!(
-    store.replace(&amp;before, &amp;late),
+    store.replace(&amp;old, &amp;old),
     Err(Error::Conflict)
-));</code></pre></figure>
-<p>The first replacement carries the original observation and the candidate with shirt seventeen. The second carries the same original observation and shirt nineteen. It loses because the stored value has changed.</p>
-<ol class="path"><li><small>Read</small> <strong>7</strong></li><li><small>Save</small> <strong>17</strong></li><li><small>Save from 7</small> <strong>Conflict</strong></li></ol>
-<p>Keep the old Item until the replacement finishes. If the user still wants nineteen, present the current team sheet and ask for a fresh decision. An automatic loop that substitutes the latest expectation would turn a guarded edit into a last-writer-wins policy.</p>
+));
+assert_eq!(store.get(&amp;a)?.as_ref(), Some(&amp;new));</code></pre></figure>
+<p>A stale delete should fail for the same reason. Only a delete based on the saved version should succeed. Here <code>b</code> is the key for B/0 and <code>sibling</code> is its original value.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L42-L45">examples/rust/src/bin/edits.rs · L42–45</a></figcaption><pre><code>assert!(matches!(store.remove(&amp;old), Err(Error::Conflict)));
+store.remove(&amp;new)?;
+assert!(store.get(&amp;a)?.is_none());
+assert_eq!(store.get(&amp;b)?, sibling);</code></pre></figure>
+<div class="note"><strong>Handling a conflict</strong><p>Read the latest version before deciding whether to apply the change. An automatic retry with a new expected value could discard another writer's work.</p></div>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-9" aria-labelledby="title-9" tabindex="-1">
-<p class="kicker">09 / Replacing</p>
-<h2 id="title-9">Check the neighbors</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L72-L78">examples/rust/src/bin/guarded.rs · L72–78</a></figcaption><pre><code>assert_eq!(store.get(&amp;a)?, Some(first));
-assert_eq!(store.get(&amp;b)?, Some(other));
-let game = Key::new("match", "m42")?;
-let worn = game.child("appearance", 0)?;
-let row = store.get(&amp;worn)?.ok_or(Error::Conflict)?;
-assert_eq!(row.data()["shirt"], 7);
-assert_eq!(row.reference("registration")?, Some(a));</code></pre></figure>
-<p>An edit can look correct while damaging another row. Our second assertion compares Summit’s complete registration with its original value. That catches incorrect selection by the local number alone.</p>
-<p>The next pair of assertions answers a historical question. At match m42, appearance zero recorded shirt seven. The reference from the appearance to the registration still resolves to Harbor’s key. The link survives the edit while the appearance keeps the old number.</p>
-<div class="note"><strong>A further exercise</strong><p>Try swapping the two registration keys in your local copy. Which assertion fails first? Ask whether a single test against a single team would have given you the same warning.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-10" aria-labelledby="title-10" tabindex="-1">
-<p class="kicker">10 / Adapters</p>
-<h2 id="title-10">Establish a reference</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L102-L103">examples/rust/src/bin/guarded.rs · L102–103</a></figcaption><pre><code>let mut practice = MemoryStore::from_items(&amp;rows)?;
-exercise(&amp;mut practice, &amp;codec)?;</code></pre></figure>
-<p>A memory store makes a useful reference because we can afford to create a fresh one for every test. The code checks the same domain rows, duplicate handling and conditional replacements we expect from the SQL adapter.</p>
-<p>The roster query asks for up to four direct children of Harbor’s season. The exercise checks the count and verifies every returned parent. In a larger league, ask for subsequent pages and state how your reader sees a consistent roster across them.</p>
-<h3>What the reference cannot prove</h3>
-<p>An in-memory success tells us little about locks, persistence after restart, transaction isolation or the cost of copying a body to another process. Those properties depend on the medium. Keep the generic exercise small enough to reuse, then test the medium on its own terms.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-11" aria-labelledby="title-11" tabindex="-1">
-<p class="kicker">11 / Adapters</p>
-<h2 id="title-11">Open the database</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L106-L112">examples/rust/src/bin/guarded.rs · L106–112</a></figcaption><pre><code>let mut db = Connection::open_in_memory()?;
-SqliteStore(&amp;db).initialize()?;
-let seed = db.transaction()?;
+<section id="task-6" aria-labelledby="title-6" tabindex="-1">
+<p class="kicker">06 / SQLite</p>
+<h2 id="title-6">Reuse the write checks</h2>
+<p>The <code>exercise</code> function in <code>src/bin/edits.rs</code> takes <code>&amp;mut impl Store</code>. It runs the duplicate, replacement and deletion checks. Start with the in-memory implementation.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L56-L58">examples/rust/src/bin/edits.rs · L56–58</a></figcaption><pre><code>let mut memory = MemoryStore::from_items(&amp;rows)?;
+exercise(&amp;mut memory)?;
+println!("memory ok");</code></pre></figure>
+<p>Now create a temporary SQLite database. <code>SqliteStore</code> comes from <code>fjell_lib_sql</code> and <code>Connection</code> from <code>rusqlite</code>. Save the original four records.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L62-L67">examples/rust/src/bin/edits.rs · L62–67</a></figcaption><pre><code>let mut db = Connection::open_in_memory()?;
+let mut store = SqliteStore(&amp;db);
+store.initialize()?;
 for row in &amp;rows {
-    SqliteStore(&amp;seed).create(row)?;
-}
-seed.commit()?;</code></pre></figure>
-<p>The SQL adapter accepts a borrowed connection. Here the connection belongs to the binary. The program initializes a fresh in-memory database, opens a transaction and seeds all the rows. The explicit commit makes them available to the next transaction.</p>
-<table><thead><tr><th scope="col">Column</th><th scope="col">Purpose in the adapter</th></tr></thead><tbody><tr><th scope="row">token</th><td>Binary-collated identity and primary key</td></tr><tr><th scope="row">kt</th><td>Record kind for collection queries</td></tr><tr><th scope="row">owner</th><td>Parent token or the empty primary marker</td></tr><tr><th scope="row">body</th><td>Full Item as JSON text</td></tr></tbody></table>
-<p>An index on kind, owner and token supports direct children in token order. Existing normalized tables require their own mapping. Initialize only in an empty, dedicated schema.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-12" aria-labelledby="title-12" tabindex="-1">
-<p class="kicker">12 / Adapters</p>
-<h2 id="title-12">Look inside the guard</h2>
-<p>The SQLite implementation reads the stored body and compares the parsed Item with the caller’s expectation. Equal JSON can have different whitespace. Saving the original text avoids predicting which spelling was written.</p>
-<p>The subsequent update checks every address column and the exact body text observed by that read. The shape of the parameterized statement is shown below.</p>
-<figure class="listing"><figcaption>SQL</figcaption><pre><code>UPDATE fjell_items SET body = ?
-WHERE token = ? AND kt = ? AND owner = ?
-  AND body = ?</code></pre></figure>
-<p>When another writer changes the body between those steps, the old text no longer matches. An update affecting zero rows returns a conflict.</p>
-<div class="note"><strong>A limit of value comparison</strong><p>A value might change and then return to exactly the earlier value before the save. If every intervening edit matters, require a monotonic revision or an append-only history at the authoritative store. A timestamp chosen by a client is insufficient.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-13" aria-labelledby="title-13" tabindex="-1">
-<p class="kicker">13 / Transactions</p>
-<h2 id="title-13">Rehearse a rollback</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L115-L120">examples/rust/src/bin/guarded.rs · L115–120</a></figcaption><pre><code>let trial = db.transaction()?;
-exercise(&amp;mut SqliteStore(&amp;trial), &amp;codec)?;
-trial.rollback()?;
-let key = season("harbor")?.child("registration", 0)?;
-let original = SqliteStore(&amp;db).get(&amp;key)?;
-assert_eq!(original.ok_or("missing")?.data()["shirt"], 7);</code></pre></figure>
-<p>Inside the trial transaction the same generic exercise sees seventeen. After the rollback we query through the original connection and require seven. Checking both sides catches a write performed outside the intended transaction.</p>
-<p>The store borrows the transaction while the exercise runs. Once the call returns, the owner can consume the transaction with <code>rollback</code>. That ownership boundary is a good place to decide what should happen after an application error.</p>
-<div class="note"><strong>Beyond the database</strong><p>Rollback cannot retract an email or a scoreboard update already sent to a browser. Record publication work durably with the committed change, then deliver it through a separately recoverable step.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-14" aria-labelledby="title-14" tabindex="-1">
-<p class="kicker">14 / Transactions</p>
-<h2 id="title-14">Commit with evidence</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L123-L127">examples/rust/src/bin/guarded.rs · L123–127</a></figcaption><pre><code>let actual = db.transaction()?;
-exercise(&amp;mut SqliteStore(&amp;actual), &amp;codec)?;
-actual.commit()?;
-let saved = SqliteStore(&amp;db).get(&amp;key)?.ok_or("missing")?;
-assert_eq!(saved.data()["shirt"], 17);</code></pre></figure>
-<p>The second transaction starts with the original fixture because the rehearsal rolled back. The exercise repeats the competing edit, then the transaction owner commits. The next read sees the new shirt outside the transaction.</p>
-<h3>What if the answer is lost?</h3>
-<p>A client can lose its connection while a remote database is acknowledging a commit. Treat that as an uncertain outcome. Record an operation identifier with the change and reconcile it on a fresh connection before repeating any side effects.</p>
-<p>The in-memory SQLite example proves the transaction boundary. To ask what a new process could read after a close, we need a file. The companion test creates one in a private temporary directory and opens it from independent connections.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-15" aria-labelledby="title-15" tabindex="-1">
-<p class="kicker">15 / Concurrency</p>
-<h2 id="title-15">Release two writers</h2>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L176-L181">examples/rust/src/bin/guarded.rs · L176–181</a></figcaption><pre><code>gate.wait();
-match SqliteStore(&amp;db).replace(&amp;old, &amp;next) {
-    Ok(()) =&gt; Some(next),
-    Err(Error::Conflict) =&gt; None,
-    Err(e) =&gt; panic!("{e}"),
+    store.create(row)?;
 }</code></pre></figure>
-<p>The test prepares two SQLite connections, loads the old registration from each and constructs two valid proposals. Each thread owns its connection. An in-process barrier ensures both proposals are ready before either calls <code>replace</code>.</p>
-<p>Only the expected conflict counts as a lost race. A busy database, an unexpected validation failure or a thread panic fails the test. A ten-second SQLite busy timeout gives the short competing statements room to finish.</p>
-<ol class="path"><li><small>Two clients</small> <strong>Read 7</strong></li><li><small>Gate</small> <strong>Both ready</strong></li><li><small>File</small> <strong>One winner</strong></li></ol>
-<p>Join both workers. Require exactly one returned Item. Reopen the database and compare every key with the seeded rows, substituting the winner only for Harbor’s registration zero. That final sweep checks persistence and collateral changes together.</p>
+<figure class="scene"><img src="assets/rust.jpg" alt="A hot piece of metal being shaped on an anvil" width="758" height="502" loading="lazy"/><figcaption>The function runs unchanged against both stores. Only SQLite participates in the transaction on the next page.</figcaption></figure>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-16" aria-labelledby="title-16" tabindex="-1">
-<p class="kicker">16 / Beyond SQLite</p>
-<h2 id="title-16">Try the next medium</h2>
-<p>The Rust SQL repository includes a PostgreSQL implementation behind its own feature. Its store can borrow a client or a transaction. Start with a disposable database and the repository’s integration test instructions. Review the feature selection and database permissions before pointing at any shared environment.</p>
-<table><thead><tr><th scope="col">Preserve</th><th scope="col">Test again on the target</th></tr></thead><tbody><tr><th scope="row">Complete identity</th><td>Collation, key encoding and owner index</td></tr><tr><th scope="row">Duplicate rejection</th><td>Unique constraint and transaction outcome</td></tr><tr><th scope="row">Guarded replacement</th><td>Isolation, contention and retry policy</td></tr><tr><th scope="row">Public view</th><td>Allowed fields and exact response shape</td></tr></tbody></table>
-<p>A PostgreSQL transaction can have different failure semantics from a SQLite transaction. Classify serialization failures separately from a stale business decision. Retrying a transaction may be appropriate. Replacing the old observation with a newer one requires new intent.</p>
-<div class="note"><strong>The handoff</strong><p>Give the next implementer the fixture, the generic exercise and the independent-client test. Ask for the final Harbor registration, the untouched Summit registration and the historical appearance. Require those answers before comparing performance.</p></div>
+<section id="task-7" aria-labelledby="title-7" tabindex="-1">
+<p class="kicker">07 / Transactions</p>
+<h2 id="title-7">Roll back or commit</h2>
+<p>Begin a transaction, run the writes and undo them. Read every original Item through the connection after rollback.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L71-L78">examples/rust/src/bin/edits.rs · L71–78</a></figcaption><pre><code>let trial = db.transaction()?;
+exercise(&amp;mut SqliteStore(&amp;trial))?;
+trial.rollback()?;
+for row in &amp;rows {
+    let saved = SqliteStore(&amp;db).get(row.key())?;
+    assert_eq!(saved.as_ref(), Some(row));
+}
+println!("rollback restored all four records");</code></pre></figure>
+<p>Repeat the writes in a fresh transaction. Commit them and check that A/0 is gone. The program also checks the three other Items.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/rust/src/bin/edits.rs#L82-L86">examples/rust/src/bin/edits.rs · L82–86</a></figcaption><pre><code>let change = db.transaction()?;
+exercise(&amp;mut SqliteStore(&amp;change))?;
+change.commit()?;
+let key = Key::new("account", "A")?.child("entry", 0)?;
+assert!(SqliteStore(&amp;db).get(&amp;key)?.is_none());</code></pre></figure>
+<h3>Expected output</h3>
+<figure class="listing"><figcaption>Output</figcaption><pre><code>memory ok
+rollback restored all four records
+commit removed only A/0</code></pre></figure>
+<p>This example uses one connection. To test concurrent writers, run <code>cargo test --locked</code>. The separate race test opens two SQLite connections.</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
 <section id="sources" tabindex="-1"><p class="kicker">Notes / 05</p>
-<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.1.0">books repository at v0.1.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
-<ul class="links"><li><a href="https://github.com/fjellgrunn/books/tree/v0.1.0/examples/rust">Runnable Rust project</a></li><li><a href="https://github.com/fjellgrunn/rust-types">Key and Item types</a></li><li><a href="https://github.com/fjellgrunn/rust-core">Reader and Store contracts</a></li><li><a href="https://github.com/fjellgrunn/rust-lib">In-memory implementation</a></li><li><a href="https://github.com/fjellgrunn/rust-lib-sql">SQLite and PostgreSQL adapter</a></li><li><a href="https://github.com/fjellgrunn/rust-store-codec">Storage envelope</a></li></ul>
-<p class="credit">Timothy O'Brien · Published by Discursive · First edition, 2026</p>
+<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.2.0">books repository at v0.2.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
+<ul class="links"><li><a href="https://github.com/fjellgrunn/books/tree/v0.2.0/examples/rust">Runnable Rust project</a></li><li><a href="https://github.com/fjellgrunn/rust-types">Key and Item types</a></li><li><a href="https://github.com/fjellgrunn/rust-core">Reader and Store contracts</a></li><li><a href="https://github.com/fjellgrunn/rust-lib">In-memory implementation</a></li><li><a href="https://github.com/fjellgrunn/rust-lib-sql">SQLite and PostgreSQL adapter</a></li><li><a href="https://github.com/fjellgrunn/rust-store-codec">Storage envelope</a></li></ul>
+<p class="credit">Timothy O'Brien · Published by Discursive · Second edition, 2026</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
 </article></div>
 <nav aria-label="Other volumes" class="frame more"><h2>More from the Field Library</h2>
-<div><a href="overview.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/overview.jpg"/><span>Overview</span>The Shape of an Item</a><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg"/><span>Quick Start</span>Five Records</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg"/><span>Node.js</span>Following a Request</a><a href="python.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/python.jpg"/><span>Python</span>The Club Office</a></div></nav>
+<div><a href="overview.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/overview.jpg?v=2"/><span>Overview</span>Fjell Basics</a><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg?v=2"/><span>Quick Start</span>Fjell Quick Start</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg?v=2"/><span>Node.js</span>Fjell for Node.js</a><a href="python.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/python.jpg?v=2"/><span>Python</span>Fjell for Python</a></div></nav>
 </main>
 <footer><div class="frame"><strong>Discursive</strong><a href="#top">Back to cover ↑</a></div></footer>
 <div class="meter" aria-hidden="true"></div>

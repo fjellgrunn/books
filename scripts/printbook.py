@@ -21,6 +21,7 @@ from library import (
 )
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics as metrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
@@ -159,7 +160,10 @@ class Press:
 
     def image(self, path, x, y, w, h):
         if self.live:
-            self.c.drawImage(str(path), x, H - y - h, w, h)
+            # Embed by content so a checkout's absolute path cannot affect the PDF.
+            self.c.drawImage(
+                ImageReader(BytesIO(path.read_bytes())), x, H - y - h, w, h
+            )
 
     def mark(self, x, top, size, contrast, detail):
         self.c.saveState()
@@ -217,10 +221,10 @@ class Press:
         )
         self.line(M, 65, W - M, 65, b.spot, 0.75)
         for i, title in enumerate(b.lines):
-            size = min(69, LINE / width(title, "Heading", 1))
+            size = min(63, LINE / width(title, "Heading", 1))
             self.text(
                 M - 2,
-                132 + i * 60,
+                126 + i * 66,
                 title,
                 "Heading",
                 size,
@@ -236,7 +240,7 @@ class Press:
         self.box(0, 542, W, 4, b.spot)
         self.text(M, 588, AUTHOR, "Heading", 24, WHITE, tracking=-0.5)
         self.text(
-            M, 617, "FIRST EDITION     /     2026", "Strong", 9, b.spot, tracking=1.2
+            M, 617, "SECOND EDITION     /     2026", "Strong", 9, b.spot, tracking=1.2
         )
         self.text(W - M, 615, PUBLISHER, "Strong", 15.5, WHITE, "right", -0.4)
         self.link("#contents", 0, 0, W, H)
@@ -288,6 +292,45 @@ class Press:
             self.text(W - M, y, str(i + 3), "Strong", 10, self.b.accent, "right")
             self.link("#" + anchor, M, y - 15, LINE, step)
             y += step
+
+        # A direct link from the contents page works in print, too.
+        from reportlab.graphics import renderPDF
+        from reportlab.graphics.barcode.qr import QrCodeWidget
+        from reportlab.graphics.shapes import Drawing
+
+        target = "https://getfjell.com/library/html/" + self.b.id + ".html#task-1"
+        qr = QrCodeWidget(target, barWidth=84, barHeight=84, barLevel="M")
+        assert y < 468, (self.b.id, y)
+        self.box(M, 478, LINE, 102, "#e8efe6", 6)
+        self.box(M + 9, 487, 84, 84, "#ffffff")
+        self.text(
+            M + 106,
+            506,
+            "Try it online"
+            if self.b.id in {"quickstart", "overview"}
+            else "Open the code",
+            "Strong",
+            13.3,
+            self.b.ink,
+        )
+        self.paragraph(
+            "Scan or click to change the account and see the result in your browser."
+            if self.b.id in {"quickstart", "overview"}
+            else "Scan or click for the commands, expected output and source files.",
+            M + 106,
+            516,
+            228,
+            "DM",
+            11.65,
+            15,
+        )
+        self.text(
+            M + 106, 564, "getfjell.com/books.html", "Strong", 10.3, self.b.accent
+        )
+        d = Drawing(84, 84)
+        d.add(qr)
+        renderPDF.draw(d, self.c, M + 9, H - 571)
+        self.link(target, M, 478, LINE, 102)
         self.c.showPage()
 
     def table(self, y, rows, scale):
@@ -361,9 +404,7 @@ class Press:
                 aw = ah * 758 / 502
                 self.image(ART / (block[1] + ".jpg"), M, y, aw, ah)
                 x = M + aw + 15
-                self.text(
-                    x, y + 14, "FIELD NOTE", "Strong", 8.7, b.accent, tracking=0.8
-                )
+                self.text(x, y + 14, "TIP", "Strong", 8.7, b.accent, tracking=0.8)
                 h = self.paragraph(
                     block[3], x, y + 23, W - x - M, "DM", 10.9 * scale, 14 * scale, SOFT
                 )
@@ -416,7 +457,12 @@ class Press:
                 lead = size * 1.323
                 h = 31 + lead * len(code)
                 self.box(M, y, LINE, h, b.ink, 5)
-                caption = source
+                caption = {
+                    "sh": "Terminal",
+                    "json": "JSON",
+                    "output": "Output",
+                    "text": "Output",
+                }.get(source, source)
                 if first:
                     caption += f"    /    {first}-{last}"
                 self.text(
@@ -535,7 +581,7 @@ class Press:
         self.text(
             M,
             575,
-            "Fjell Field Library   /   First edition   /   2026",
+            "Fjell Field Library   /   Second edition   /   2026",
             "DM",
             10.6,
             SOFT,

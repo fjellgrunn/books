@@ -213,7 +213,32 @@ def verify():
             assert refs == [item["sha256"] for item in info["excerpts"]]
         check_epub(book, pages)
         print(book.title, "passed all three editions")
-    assert cited == set(snippets) and len(snippets) >= 40
+    assert cited == set(snippets) and len(snippets) == 42
+    assert docs["edition"] == 2 and docs["source"].endswith("/tree/v0.2.0")
+    early = json.loads((ROOT / "docs/first-edition.json").read_bytes())
+    assert len(early["excerpts"]) == 43
+    assert {
+        f"https://github.com/fjellgrunn/books/blob/v0.1.0/{path}#L{first}-L{last}": hashlib.sha256(
+            code.encode()
+        ).hexdigest()
+        for code, path, first, last in excerpts("book").values()
+    } == early["excerpts"]
+    for book in volumes:
+        html = BeautifulSoup(
+            (OUT / "html" / (book.id + ".html")).read_bytes(), "html.parser"
+        )
+        old = early["chapters"][book.id]
+        assert len(html.select(".old")) == len(old)
+        for i, page in enumerate(old, 1):
+            prev = html.select_one("#chapter-" + str(i))
+            assert page["title"] in prev.text and f"page {page['page']}." in prev.text
+            assert prev.a["href"].endswith("/v0.1.0/" + book.name + ".pdf")
+        assert len(html.select("[data-lookup]")) == int(
+            book.id in {"quickstart", "overview"}
+        )
+        assert len(html.select("script[src='assets/lookup.js']")) == len(
+            html.select("[data-lookup]")
+        )
     assert len(routes()) >= 10
     for topic in routes():
         route = find(topic)
@@ -223,7 +248,7 @@ def verify():
         seen = set()
         for chapter, full in zip(route["reading"], expanded["reading"], strict=True):
             assert full.pop("blocks") and full == chapter
-            assert chapter["url"].endswith("#chapter-" + str(chapter["number"]))
+            assert chapter["url"].endswith("#task-" + str(chapter["number"]))
             assert chapter["id"] not in seen
             seen.add(chapter["id"])
         assert len(seen) >= 2

@@ -35,6 +35,16 @@ jobs:
           python scripts/press.py
           python scripts/check.py
           diff -ru --exclude='*.woff2' "$RUNNER_TEMP/original/html" output/html
+          mkdir "$RUNNER_TEMP/repeat"
+          cp -r assets docs examples fixtures manuscripts scripts "$RUNNER_TEMP/repeat"
+          python "$RUNNER_TEMP/repeat/scripts/press.py"
+          diff -qr output "$RUNNER_TEMP/repeat/output"
+      - name: Check the interactive example and existing bookmarks in Chrome
+        run: |
+          python -m pip install playwright==1.66.1
+          export FJELL_BROWSER_CHROMIUM="$(command -v google-chrome)"
+          test -x "$FJELL_BROWSER_CHROMIUM"
+          python scripts/check_reader.py
   readers:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -59,6 +69,13 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install --upgrade pip
+      - name: Run the first Python example without optional dependencies
+        run: |
+          python -m pip install -r examples/python/first.txt
+          python -m pip check
+          python examples/python/first.py
+          python examples/python/edit.py
+          python examples/python/tables.py
       - run: python -m pip install -r examples/python/requirements.txt
       - run: python -m pip check
       - run: |
@@ -70,6 +87,7 @@ jobs:
           npm ci
           npm audit --audit-level=high
           npm test
+          npm run check:reader
       - working-directory: examples/rust
         env:
           TOOLCHAIN: ${{ matrix.rust }}
@@ -81,4 +99,5 @@ jobs:
           cargo test --locked
           cargo run --locked --bin quick
           cargo run --locked --bin guarded
+      - run: python scripts/check_examples.py
       - run: python examples/relay.py

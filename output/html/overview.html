@@ -3,243 +3,170 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>The Shape of an Item · Fjell Field Library · Discursive</title>
-<meta name="description" content="Start with a disputed goal. Follow the decisions that keep the same player, team and match recognizable as the representation changes."/>
+<title>Fjell Basics · Fjell Field Library · Discursive</title>
+<meta name="description" content="An account and an entry number identify one record. Use that same key to find the record in JSON, SQL or a cache."/>
 <meta name="author" content="Timothy O&#x27;Brien"/>
 <meta name="publisher" content="Discursive"/>
 <link rel="canonical" href="https://getfjell.com/library/html/overview.html"/>
-<meta property="og:title" content="The Shape of an Item"/>
-<meta property="og:description" content="How identity survives a change of storage"/>
+<meta property="og:title" content="Fjell Basics"/>
+<meta property="og:description" content="Keys, records and storage"/>
 <meta property="og:type" content="book"/>
 <meta property="og:url" content="https://getfjell.com/library/html/overview.html"/>
 <meta property="og:image" content="https://getfjell.com/library/cover/overview.jpg"/>
 <link rel="icon" type="image/svg+xml" href="assets/fjell.svg"/>
-<link rel="stylesheet" href="assets/reader.css"/>
-<script defer src="assets/reader.js"></script>
+<link rel="stylesheet" href="assets/reader.css?v=2"/>
+<script defer src="assets/reader.js"></script><script defer src="assets/lookup.js"></script>
 </head>
 <body class="overview" id="top">
-<a href="#chapter-1" class="skip">Skip to first chapter</a>
+<a href="#task-1" class="skip">Skip to first chapter</a>
 <header class="mast"><div class="frame">
 <a class="brand" href="https://getfjell.com/"><img src="assets/fjell.svg" width="38" height="38" alt=""/>Fjell</a>
 <a class="back" href="https://getfjell.com/books.html">All books</a>
-<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.1.0">Code examples</a>
+<a class="source" href="https://github.com/fjellgrunn/books/tree/v0.2.0">Code examples</a>
 </div></header>
 <main>
+<div class="old" id="chapter-1"><p>First edition · Two sevens · page 3. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-2"><p>First edition · Three useful nouns · page 4. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-3"><p>First edition · Read the address aloud · page 5. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-4"><p>First edition · Belongs to, points to · page 6. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-5"><p>First edition · Follow all 27 records · page 7. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-6"><p>First edition · A row with an owner · page 8. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-7"><p>First edition · Read a row backwards · page 9. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-8"><p>First edition · The second owner · page 10. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-9"><p>First edition · What a path can promise · page 11. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-10"><p>First edition · What does create mean? · page 12. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-11"><p>First edition · The cheapest wrong answer · page 13. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-12"><p>First edition · A smaller promise · page 14. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-13"><p>First edition · Who scored? · page 15. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-14"><p>First edition · A handoff you can undo · page 16. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-15"><p>First edition · When to reach for Fjell · page 17. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div><div class="old" id="chapter-16"><p>First edition · Change one fact · page 18. <a href="https://github.com/fjellgrunn/books/releases/download/v0.1.0/fjell-overview.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div>
 <div class="front"><div class="frame">
-<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/overview.jpg"/>
+<img class="cover" fetchpriority="high" width="864" height="1296" alt="" src="../cover/overview.jpg?v=2"/>
 <div class="title"><p class="kicker">Fjell Field Library <span>/</span> 01 <span>/</span> Overview</p>
-<h1>The Shape of an Item</h1>
-<p class="subtitle">How identity survives a change of storage</p>
+<h1>Fjell Basics</h1>
+<p class="subtitle">Keys, records and storage</p>
 <p class="author">By <strong>Timothy O'Brien</strong> · Published by <strong>Discursive</strong></p>
-<div class="actions"><a class="read" href="#chapter-1">Start reading ↓</a>
-<a href="../pdf/fjell-overview.pdf" download="">PDF ↓</a>
-<a href="../epub/fjell-overview.epub" download="">EPUB ↓</a></div></div></div></div>
+<div class="actions"><a class="read" href="#task-1">Open first example ↓</a>
+<a href="../pdf/fjell-overview.pdf?v=2" download="">PDF ↓</a>
+<a href="../epub/fjell-overview.epub?v=2" download="">EPUB ↓</a></div></div></div></div>
 <div class="frame spread">
 <nav id="contents" aria-labelledby="toc-label">
 <h2 id="toc-label">Contents</h2>
-<ol><li><a href="#chapter-1"><span>01</span> Two sevens</a></li><li><a href="#chapter-2"><span>02</span> Three useful nouns</a></li><li><a href="#chapter-3"><span>03</span> Read the address aloud</a></li><li><a href="#chapter-4"><span>04</span> Belongs to, points to</a></li><li><a href="#chapter-5"><span>05</span> Follow all 27 records</a></li><li><a href="#chapter-6"><span>06</span> A row with an owner</a></li><li><a href="#chapter-7"><span>07</span> Read a row backwards</a></li><li><a href="#chapter-8"><span>08</span> The second owner</a></li><li><a href="#chapter-9"><span>09</span> What a path can promise</a></li><li><a href="#chapter-10"><span>10</span> What does create mean?</a></li><li><a href="#chapter-11"><span>11</span> The cheapest wrong answer</a></li><li><a href="#chapter-12"><span>12</span> A smaller promise</a></li><li><a href="#chapter-13"><span>13</span> Who scored?</a></li><li><a href="#chapter-14"><span>14</span> A handoff you can undo</a></li><li><a href="#chapter-15"><span>15</span> When to reach for Fjell</a></li><li><a href="#chapter-16"><span>16</span> Change one fact</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
+<ol><li><a href="#task-1"><span>01</span> What is an Item?</a></li><li><a href="#task-2"><span>02</span> Read a key</a></li><li><a href="#task-3"><span>03</span> Use the same key in SQL</a></li><li><a href="#task-4"><span>04</span> Read the document back</a></li><li><a href="#task-5"><span>05</span> Create, read, update, delete</a></li><li><a href="#task-6"><span>06</span> Run the SQLite example</a></li><li><a href="#sources"><span>+</span> Sources and further reading</a></li></ol>
 <a href="#top" class="up">Back to cover ↑</a>
 </nav>
-<article aria-label="The Shape of an Item">
-<p class="standfirst">Start with a disputed goal. Follow the decisions that keep the same player, team and match recognizable as the representation changes.</p>
-<section id="chapter-1" aria-labelledby="title-1" tabindex="-1">
-<p class="kicker">01 / The problem</p>
-<h2 id="title-1">Two sevens</h2>
-<p>The match official crosses out a goal next to the number seven. On one team sheet, seven is Mina Solberg of Harbor. On the other, seven is Eli Nord of Summit. A volunteer opens a laptop, finds a row headed “Registration 0” and hesitates. Both teams have one of those, too.</p>
-<figure class="scene"><img src="assets/players.jpg" alt="Two footballers in different jerseys walk toward a mountain pitch." width="758" height="502" loading="lazy"/><figcaption>A jersey helps the crowd follow the match. It would make a terrible permanent address for a player.</figcaption></figure>
-<p>What exactly did the official correct? Mina still belongs to Harbor’s 2026 squad. She still wore seven that afternoon. She still played. Only the number of goals credited to one appearance changed.</p>
-<p>Before choosing a database, give that appearance a name you could use at the match desk, in the archive and on a phone. Decide which facts belong to it. Then decide which other records a reader may follow from it.</p>
-<div class="note"><strong>A test for the design</strong><p>Can the volunteer remove Mina’s goal without touching Eli, either registration or the original result?</p></div>
+<article aria-label="Fjell Basics">
+
+<section id="task-1" aria-labelledby="title-1" tabindex="-1">
+<p class="kicker">01 / Keys</p>
+<h2 id="title-1">What is an Item?</h2>
+<p>An Item is a record with a key, timestamps and your data. Fjell uses the key to identify the same record in a table, a document or an API response.</p>
+<div data-lookup hidden>
+  <fieldset>
+    <legend>Try the lookup</legend>
+    <div class="inputs">
+      <label for="owner"
+        >Account
+        <select id="owner">
+          <option>A</option>
+          <option>B</option>
+        </select>
+      </label>
+      <label for="local-id"
+        >Entry
+        <select id="local-id">
+          <option>0</option>
+          <option>1</option>
+        </select>
+      </label>
+      <div>Result<output for="owner local-id" aria-live="polite"></output></div>
+    </div>
+    <details>
+      <summary>Show this key</summary>
+      <pre class="entry-key"></pre>
+      <a href="assets/schema-license.txt">Fjell Schema license</a>
+    </details>
+  </fieldset>
+</div>
+
+<table><thead><tr><th scope="col">Account</th><th scope="col">Entry</th><th scope="col">Cents</th></tr></thead><tbody><tr><th scope="row">A</th><td>0</td><td>1250</td></tr><tr><th scope="row">B</th><td>0</td><td>900</td></tr></tbody></table>
+<p>To read 1250, ask for entry 0 in account A. Asking for entry 0 alone matches both rows.</p>
+<h3>Two kinds of Item</h3>
+<p>A <code>PItem</code> has its own key. Account A has the type <code>account</code> and the ID <code>A</code>.</p>
+<p>A <code>CItem</code> needs its parent's key as well. Entry 0 belongs to an account. Change the account and you select a different entry.</p>
+<ol class="path"><li><small>Account</small> <strong>A</strong></li><li><small>Entry</small> <strong>0</strong></li><li><small>Cents</small> <strong>1250</strong></li></ol>
+<div class="note"><strong>When this helps</strong><p>Use a shared key when multiple parts of your app must agree on which record to read. For one table and one reader, a database constraint may be enough.</p></div>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-2" aria-labelledby="title-2" tabindex="-1">
-<p class="kicker">02 / Vocabulary</p>
-<h2 id="title-2">Three useful nouns</h2>
-<p>An Item is the record you hand from one operation to another. It carries an identity, the fields defined by the domain and information about its lifecycle. A complete portable Item can also carry references to other Items.</p>
-<p>A primary Item, or PItem, can be addressed by its own kind and identifier in a given scope. A player fits. A player who transfers to a different club remains the same player.</p>
-<p>A contained Item, or CItem, needs its parent path as well. The 2026 season at Harbor is different from the 2026 season at Summit. A registration belongs to exactly one of those seasons.</p>
-<table><thead><tr><th scope="col">Concept</th><th scope="col">Question it answers</th></tr></thead><tbody><tr><th scope="row">Item</th><td>What is the unit I am reading or changing?</td></tr><tr><th scope="row">PItem</th><td>Can I identify it without naming an owner?</td></tr><tr><th scope="row">CItem</th><td>Which owner makes this local identifier meaningful?</td></tr></tbody></table>
-<p>These are modeling terms. Look for a generic Item and a primary or composite key in the language API. You need no extra inheritance hierarchy to express containment.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-3" aria-labelledby="title-3" tabindex="-1">
-<p class="kicker">03 / Mechanics</p>
-<h2 id="title-3">Read the address aloud</h2>
-<p>Read the key below from the record outwards. Registration zero, in season 2026, at Harbor. Each location is one step towards the root. The leaf has a primary value called <code>pk</code>. Locations carry the local values of ancestors in <code>lk</code>.</p>
+<section id="task-2" aria-labelledby="title-2" tabindex="-1">
+<p class="kicker">02 / Structure</p>
+<h2 id="title-2">Read a key</h2>
+<p>Here is the complete key for entry 0 in account A. You can store it as JSON.</p>
 <figure class="listing"><figcaption>JSON</figcaption><pre><code>{
-  "kt": "registration",
+  "kt": "entry",
   "pk": 0,
-  "loc": [
-    {"kt": "season", "lk": "2026"},
-    {"kt": "team", "lk": "harbor"}
-  ]
+  "loc": [{"kt": "account", "lk": "A"}]
 }</code></pre></figure>
-<p>A route on the web often starts at the root. The key stored in the application begins at the leaf. A conversion between them has to reverse the order once.</p>
-<p>The Cup profile makes the season a string and the registration an integer. Treating both as numbers would change the contract. A truthiness check would throw away zero altogether.</p>
-<div class="note"><strong>Try the substitution</strong><p>Change only the last location to summit. The new key must reach Eli’s registration, even with the same local number and season.</p></div>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">kt</th><td>The kind of record</td></tr><tr><th scope="row">pk</th><td>The record's ID within its parent</td></tr><tr><th scope="row">loc</th><td>The parents, starting with the nearest</td></tr><tr><th scope="row">lk</th><td>A parent's ID</td></tr></tbody></table>
+<p>Changing <code>"A"</code> to <code>"B"</code> selects the 900-cent entry. Keep the number <code>0</code> as a number. The string <code>"0"</code> is a different ID.</p>
+<h3>More than one parent</h3>
+<p>If entries belong to a statement within an account, list the statement first and the account second. Add a merchant as a separate reference if it has its own identity. Check access to it separately.</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-4" aria-labelledby="title-4" tabindex="-1">
-<p class="kicker">04 / Relationships</p>
-<h2 id="title-4">Belongs to, points to</h2>
-<p>Two short walks explain most of the model. In the first, walk upwards until the local number is fully specified.</p>
-<ol class="path"><li><small>Registration</small> <strong>0</strong></li><li><small>Season</small> <strong>2026</strong></li><li><small>Team</small> <strong>Harbor</strong></li></ol>
-<p>In the second, start at an appearance in match 42. Its parent is the match. Its registration link gives you the precise season in which the player represented a club. The registration points to the player.</p>
-<ol class="path"><li><small>Appearance</small> <strong>0 in match 42</strong></li><li><small>Registration</small> <strong>0 at Harbor</strong></li><li><small>Player</small> <strong>p7</strong></li></ol>
-<p>Removing an independent reference from the response might be required by a permission rule. Removing an ancestor from a contained key would make its identity incomplete. If the caller cannot see the owner, use a separate public identifier or withhold the record.</p>
-<p>An appearance can capture the shirt worn that day. Reading today’s shirt through a perfectly valid reference would answer a different question.</p>
-<div class="note"><strong>Design exercise</strong><p>A player joins Summit in July. Which record do you add? Create a Summit registration. Leave the June appearance attached to the earlier Harbor registration.</p></div>
+<section id="task-3" aria-labelledby="title-3" tabindex="-1">
+<p class="kicker">03 / Storage</p>
+<h2 id="title-3">Use the same key in SQL</h2>
+<p>Use two columns for the entry key. The database can then reject a second entry 0 for A and still accept entry 0 for B.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L12-L19">examples/python/tables.py · L12–19</a></figcaption><pre><code>db.execute("""
+    CREATE TABLE entries (
+        account TEXT NOT NULL,
+        number INTEGER NOT NULL,
+        body TEXT NOT NULL,
+        PRIMARY KEY (account, number)
+    ) STRICT
+""")</code></pre></figure>
+<p>This example keeps each complete Item as JSON in <code>body</code>. Both key columns come from the same document.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L24-L29">examples/python/tables.py · L24–29</a></figcaption><pre><code>key = item["key"]
+account = key["loc"][0]["lk"]
+db.execute(
+    "INSERT INTO entries VALUES (?, ?, ?)",
+    (account, key["pk"], json.dumps(item)),
+)</code></pre></figure>
+<div class="note"><strong>Scope</strong><p>This mapping assumes one parent, a text account ID and an integer entry ID. The table contains only entries. A shared table also needs a way to distinguish record types.</p></div>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-5" aria-labelledby="title-5" tabindex="-1">
-<p class="kicker">05 / The laboratory</p>
-<h2 id="title-5">Follow all 27 records</h2>
-<p>The example called <code>crossing.py</code> uses a small, complete competition. It contains two clubs, two seasons, eight players, eight registrations, one match and six appearances. Count them before you look at the storage layout.</p>
-<p>Start in a fresh Python 3.11 to 3.14 environment with Git available. The program uses an in-memory SQLite database.</p>
-<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone --branch v0.1.0 --depth 1 \
-  https://github.com/fjellgrunn/books.git
-cd books/examples/python
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python crossing.py</code></pre></figure>
-<figure class="listing"><figcaption>Output</figcaption><pre><code>27 Items | 8 SQL registrations | 2 seasons | Mina Solberg</code></pre></figure>
-<p>We give the roster a relational representation, rebuild a document per season inside a JSON bundle and reopen it. Each time we compare the complete records by key. Finally we move a registration under a different season without altering a single Item. Watch which check catches the mistake.</p>
+<section id="task-4" aria-labelledby="title-4" tabindex="-1">
+<p class="kicker">04 / Retrieval</p>
+<h2 id="title-4">Read the document back</h2>
+<p>Include both columns in the query. The question marks are parameters. The example supplies account A and the number 0.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L49-L55">examples/python/tables.py · L49–55</a></figcaption><pre><code>query = """
+    SELECT body FROM entries
+    WHERE account = ? AND number = ?
+"""
+text = db.execute(query, ("A", 0)).fetchone()[0]
+item = json.loads(text)
+assert item["cents"] == 1250</code></pre></figure>
+<p>Dropping the account from the query gives two matches. Taking the first one can return someone else's data.</p>
+<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.2.0/examples/python/tables.py#L67-L71">examples/python/tables.py · L67–71</a></figcaption><pre><code>same_id = db.execute(
+    "SELECT account FROM entries WHERE number = 0 "
+    "ORDER BY account"
+).fetchall()
+assert same_id == [("A",), ("B",)]</code></pre></figure>
+<p>The example checks the entire returned document, including its key and timestamps. It also checks that B's entry is still 900 and A's entry 1 is absent.</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-6" aria-labelledby="title-6" tabindex="-1">
-<p class="kicker">06 / Relational storage</p>
-<h2 id="title-6">A row with an owner</h2>
-<p>Each registration needs a unique local identifier within its club season. Express it with a primary key across three columns. Require the owner and the referenced player to exist.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L29-L41">examples/python/crossing.py · L29–41</a></figcaption><pre><code>CREATE TABLE registrations(
-  club TEXT NOT NULL,
-  season TEXT NOT NULL,
-  number INTEGER NOT NULL,
-  player TEXT NOT NULL REFERENCES players,
-  shirt INTEGER NOT NULL CHECK(shirt BETWEEN 1 AND 99),
-  position TEXT NOT NULL,
-  starts TEXT NOT NULL,
-  ends TEXT,
-  events TEXT NOT NULL,
-  PRIMARY KEY(club,season,number),
-  FOREIGN KEY(club,season) REFERENCES seasons
-);</code></pre></figure>
-<p>The script uses SQLite. In PostgreSQL the same constraints can express this identity. Choose a suitable integer width, a deliberate timestamp representation and matching text comparison rules for the actual deployment.</p>
-<p>The exercise keeps event metadata together as JSON and normalizes the fields we want to query. The other kinds remain in the source collection. A real migration must account for every authoritative field, including any history the destination needs.</p>
+<section id="task-5" aria-labelledby="title-5" tabindex="-1">
+<p class="kicker">05 / Operations</p>
+<h2 id="title-5">Create, read, update, delete</h2>
+<p>The key identifies the record. The store determines which operations it can perform safely.</p>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">Result to require</th></tr></thead><tbody><tr><th scope="row">Create</th><td>Save A/0 once. A second create leaves the first value intact.</td></tr><tr><th scope="row">Read</th><td>Return A/0 for A. Report an absent A/1 separately from a failed request.</td></tr><tr><th scope="row">Update</th><td>Change 1250 to 1300 only if the stored version still matches the one you read.</td></tr><tr><th scope="row">Delete</th><td>Remove the expected A/0. Keep B/0 intact.</td></tr></tbody></table>
+<figure class="scene"><img src="assets/overview.jpg" alt="Two routes across a river and a bridge" width="758" height="502" loading="lazy"/><figcaption>After copying data, read both keys again. A count of two cannot tell you whether their values were swapped.</figcaption></figure>
+<div class="note"><strong>A key is not a permission</strong><p>Get the allowed account from the signed-in session before reading the store or cache. Include account, view and access scope in the cache key. Invalidate affected copies after a successful change.</p></div>
 <a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-7" aria-labelledby="title-7" tabindex="-1">
-<p class="kicker">07 / Reconstruction</p>
-<h2 id="title-7">Read a row backwards</h2>
-<p>Ordinary SQL makes a result look flat. The application still knows which columns form one address. Start at the club, create the season key, then let each child prepend its immediate parent.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L74-L77">examples/python/crossing.py · L74–77</a></figcaption><pre><code>team = Key("team", r["club"])
-owner = team.child("season", r["season"])
-key = owner.child("registration", r["number"])
-player = Key("player", r["player"])</code></pre></figure>
-<p>Read the last line twice. The player gets a primary key of its own. The player column is a foreign key in SQL and becomes a reference in the Item. Appending the player to the registration’s location list would give it a different owner chain.</p>
-<p>The program restores the events, dates, shirt and position, then checks the reconstructed set. This is where a database default can cause trouble. If the new schema silently replaces a missing end date with today, a valid-looking row may now describe a player who has left.</p>
-<div class="note"><strong>Inspect the diff</strong><p>Compare records by complete key and all persisted fields. A matching count of eight registrations would miss a swapped player or a changed date.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-8" aria-labelledby="title-8" tabindex="-1">
-<p class="kicker">08 / Document storage</p>
-<h2 id="title-8">The second owner</h2>
-<p>The document version keeps a season and its members together. That makes a roster cheap to read in a single fetch. The registration also carries its own complete key. We now have two statements about ownership, one in the envelope and one in the child.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L175-L185">examples/python/crossing.py · L175–185</a></figcaption><pre><code>season = Item(group["season"])
-if season.key.kt != "season":
-    raise ValueError("Expected season")
-rows.append(season)
-for data in group["members"]:
-    member = Item(data)
-    if member.key.kt != "registration":
-        raise ValueError("Expected registration")
-    if member.key.parent() != season.key:
-        raise ValueError("Misplaced registration")
-    rows.append(member)</code></pre></figure>
-<p>The negative test moves a record from Harbor’s members array to Summit’s. Both seasons still exist. Every link still resolves. The set of Items is unchanged. Only the check against the enclosing season can catch the error.</p>
-<p>A database with document size limits might store the members separately. Keep the same check wherever the application maps a path, partition or grouping back to an Item.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-9" aria-labelledby="title-9" tabindex="-1">
-<p class="kicker">09 / Files and objects</p>
-<h2 id="title-9">What a path can promise</h2>
-<p>On a filesystem, an application might write one Item per file and spread the files across shards. An object store can make a prefix look like a directory. Neither choice puts a foreign key on the parent.</p>
-<table><thead><tr><th scope="col">Medium</th><th scope="col">Before replacing a record</th></tr></thead><tbody><tr><th scope="row">Private directory</th><td>Check the full key, locking assumptions and atomic replacement behavior.</td></tr><tr><th scope="row">Object storage</th><td>Read the expected generation and make the write conditional on that generation.</td></tr><tr><th scope="row">Document store</th><td>Use the precondition or transaction supported by the chosen adapter.</td></tr><tr><th scope="row">Relational row</th><td>Check the expected revision in the same operation as the update.</td></tr></tbody></table>
-<p>Keep the physical address private. A shard prefix, version number or bucket name can change without the player changing identity.</p>
-<div class="note"><strong>Before a move</strong><p>Retain the old reader until the new one can reopen a fixture from the old layout. Verify a nested zero and its owner. A shared Item model alone cannot locate an old file.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-10" aria-labelledby="title-10" tabindex="-1">
-<p class="kicker">10 / Operations</p>
-<h2 id="title-10">What does create mean?</h2>
-<p>Imagine an official submitting a correction twice because the connection dropped. A create-only operation can refuse the second attempt. It cannot tell the caller whether the first attempt succeeded or someone else already owned that key.</p>
-<table><thead><tr><th scope="col">Intent</th><th scope="col">Evidence before proceeding</th></tr></thead><tbody><tr><th scope="row">Create</th><td>The address is free at the moment of insertion.</td></tr><tr><th scope="row">Read</th><td>This caller can see this Item in this scope.</td></tr><tr><th scope="row">Replace</th><td>The observed revision still matches.</td></tr><tr><th scope="row">Remove</th><td>The caller may delete this exact revision and the dependent-record policy is satisfied.</td></tr></tbody></table>
-<p>After an uncertain write, read the authoritative record. If the same operation can be identified and its effect verified, finish the receipt. If the content conflicts, preserve it and return a conflict for review.</p>
-<p>An upsert is appropriate when the application intentionally accepts either state and has decided who wins. A retry by itself supplies no such decision.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-11" aria-labelledby="title-11" tabindex="-1">
-<p class="kicker">11 / Copies</p>
-<h2 id="title-11">The cheapest wrong answer</h2>
-<p>A screen asks for registration zero. A lookup under the number alone returns a perfectly plausible shirt and position. Both number sevens in our Cup play forward. A visual check could pass for months.</p>
-<p>Use the complete identity within a trusted scope. Separate projections and callers with different permissions. For a historical report, include the edition. An explicit key can be longer than the record it protects.</p>
-<ol class="path"><li><small>Lookup</small> <strong>Scope and view</strong></li><li><small>Address</small> <strong>Complete key</strong></li><li><small>Result</small> <strong>One edition</strong></li></ol>
-<p>Cache a result only while its meaning is stable. A successful correction might invalidate the live scoreboard. It should leave the original final-whistle edition intact. An expired Redis key merely means that a copy is missing.</p>
-<div class="note"><strong>Race two reads</strong><p>Ask for Harbor and immediately switch to Summit. Have the older reply arrive last. Discard it. A correct cache key alone cannot decide what the user is looking at now.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-12" aria-labelledby="title-12" tabindex="-1">
-<p class="kicker">12 / Public interfaces</p>
-<h2 id="title-12">A smaller promise</h2>
-<p>A roster view exposes a key, a view name and a small set of fields. Here is the part that a player card displays.</p>
-<figure class="listing"><figcaption>JSON</figcaption><pre><code>{
-  "shirt": 7,
-  "position": "Forward"
-}</code></pre></figure>
-<p>Those two values cannot reconstruct a registration. Where would the player reference, start date and edit history come from? Treat the view as a read contract. Accept a narrow change request for the fields that an authorized editor may change.</p>
-<p>The server reads the complete Item, checks the grant and the version the editor saw, validates the proposed change and commits conditionally. It can then produce a new view.</p>
-<p>A REST route names the resource in the URL. A graph selection can ask for a registration and related player in one request. Both need the same owner checks. Decide how much work a graph is allowed to perform before following any links.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-13" aria-labelledby="title-13" tabindex="-1">
-<p class="kicker">13 / Questions</p>
-<h2 id="title-13">Who scored?</h2>
-<p>A query for the scorer starts at a specific game. The following lines run against the reconstructed collection. The links answer a historical question even if the player’s current club changes.</p>
-<figure class="listing"><figcaption><a href="https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L212-L217">examples/python/crossing.py · L212–217</a></figcaption><pre><code>game = Key("match", "m42")
-worn = result[game.child("appearance", 0)]
-reg = result[worn.reference("registration")]
-player = result[reg.reference("player")]
-card = project(MODEL, player.to_dict(), "directory")
-assert card["fields"]["name"] == "Mina Solberg"</code></pre></figure>
-<p>This program has a small, authorized snapshot. A service running the same walk for six thousand appearances should collect distinct registration keys, check the scope of each edge and batch the reads. Measure the resulting number of operations.</p>
-<p>A useful migration test asks for the winner as well as the scorer. At the whistle, Harbor leads two goals to one. After a review removes Mina’s goal, the answer is a draw. Both answers belong in a system that records when the official decision became known.</p>
-<div class="note"><strong>A harder check</strong><p>Compare two implementations at the same match date and the same knowledge date. Otherwise two correct queries can appear to disagree.</p></div>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-14" aria-labelledby="title-14" tabindex="-1">
-<p class="kicker">14 / Movement</p>
-<h2 id="title-14">A handoff you can undo</h2>
-<p>Moving data starts with a question about authority. During the handoff, who may still edit the original? If the answer is everyone, choose a consistent read point and account for changes that arrive later.</p>
-<ol class="path"><li><small>Inspect</small> <strong>Plan by key</strong></li><li><small>Copy</small> <strong>Keep a receipt</strong></li><li><small>Reopen</small> <strong>Verify answers</strong></li></ol>
-<p>A useful plan distinguishes absent records, identical records and conflicting records. Insert the absent ones. Leave identical ones alone. Stop on a conflict until the owner determines which fact should prevail.</p>
-<p>Before cutover, read through the destination’s public interface. Compare both the stored Items and a meaningful business answer. Confirm that a denied caller still sees nothing.</p>
-<p>Rollback has the same problem in reverse. A receipt can identify the rows a transfer created. If another editor has since changed one, deleting it would erase work outside the transfer. Recheck each expected revision and escalate conflicts.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-15" aria-labelledby="title-15" tabindex="-1">
-<p class="kicker">15 / Judgment</p>
-<h2 id="title-15">When to reach for Fjell</h2>
-<p>Use the smallest part of the model that pays for itself. If a single table and a single process already express every rule, a native query may be enough. A second language, an offline editor or a second storage layout can change that calculation.</p>
-<table><thead><tr><th scope="col">Question</th><th scope="col">A useful first experiment</th></tr></thead><tbody><tr><th scope="row">Do two stores agree?</th><td>Round-trip a closed fixture and compare complete Items.</td></tr><tr><th scope="row">Does the screen agree?</th><td>Compare named views and one denied reference.</td></tr><tr><th scope="row">Does the answer agree?</th><td>Ask who scored before and after the ruling.</td></tr><tr><th scope="row">Can we recover?</th><td>Repeat an interrupted write and rehearse a guarded rollback.</td></tr></tbody></table>
-<p>Give an agent the same evidence. Ask it to name the smallest fitting component, identify one unsupported guarantee and run the experiment. Fjell Navigator can help choose a starting point. The experiment earns the decision.</p>
-<a class="return" href="#contents">Back to contents ↑</a></section>
-<section id="chapter-16" aria-labelledby="title-16" tabindex="-1">
-<p class="kicker">16 / Workshop</p>
-<h2 id="title-16">Change one fact</h2>
-<p>Try the following on a disposable copy of the fixtures. Predict the result before running the program.</p>
-<h3>A transfer</h3>
-<p>Move Mina to Summit for the next season. The player key stays p7. Add the new season and registration. Keep the earlier appearance linked to Harbor. Extending the fixture also requires updating the expected counts and any assumptions about exactly two groups.</p>
-<h3>A second zero</h3>
-<p>Change a registration’s numeric zero into the string “0”. The Cup domain specifies an integer. Reject it before storing. Coercing the value could quietly make two distinct inputs collide.</p>
-<h3>A different answer</h3>
-<p>Keep all original records. Ask which current registrations wore shirt seven at the match. Now change a season shirt to seventeen and repeat. A correct match report still displays the appearance’s seven. The question determines which field should be read.</p>
-<p>The next volume starts smaller. Five ledger records are enough to test almost every choice you just made.</p>
+<section id="task-6" aria-labelledby="title-6" tabindex="-1">
+<p class="kicker">06 / Try it</p>
+<h2 id="title-6">Run the SQLite example</h2>
+<p>Run the table and document checks with Python 3.11 or later and SQLite 3.37 or later. The script uses Python's standard library and a temporary in-memory database.</p>
+<figure class="listing"><figcaption>Terminal</figcaption><pre><code>git clone -b v0.2.0 https://github.com/fjellgrunn/books
+cd books
+python3 examples/python/tables.py</code></pre></figure>
+<h3>Expected output</h3>
+<figure class="listing"><figcaption>Output</figcaption><pre><code>A 1250
+B 900
+duplicate rejected</code></pre></figure>
+<p>The last line means the primary key protected the first row. Run the command again to start with a fresh database.</p>
+<div class="note"><strong>Next step</strong><p>The SQL example explains the mapping. To use a Fjell library, open the Quick Start or go directly to the Node.js, Python or Rust book. Each uses these same records.</p></div>
 <a class="return" href="#contents">Back to contents ↑</a></section>
 <section id="sources" tabindex="-1"><p class="kicker">Notes / 01</p>
-<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.1.0">books repository at v0.1.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
-<ul class="links"><li><a href="https://getfjell.com/items.html">Item model and containment</a></li><li><a href="https://getfjell.com/item-bridge.html">Storage and the Item contract</a></li><li><a href="https://github.com/fjellgrunn/specification">Portable profile and fixtures</a></li><li><a href="https://github.com/fjellgrunn/conformance">Cross-language conformance</a></li><li><a href="https://github.com/fjellgrunn/contracts">Business answer checks</a></li><li><a href="https://github.com/fjellgrunn/example-matchday">Matchday application</a></li></ul>
-<p class="credit">Timothy O'Brien · Published by Discursive · First edition, 2026</p>
+<h2>Sources and further reading</h2><p>All examples use synthetic data. Use the <a href="https://github.com/fjellgrunn/books/tree/v0.2.0">books repository at v0.2.0</a> for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
+<ul class="links"><li><a href="https://getfjell.com/items.html">Item model and containment</a></li><li><a href="https://getfjell.com/item-bridge.html">Storage and the Item contract</a></li><li><a href="https://github.com/fjellgrunn/specification">Portable profile and fixtures</a></li><li><a href="https://github.com/fjellgrunn/conformance">Cross-language conformance</a></li><li><a href="https://github.com/fjellgrunn/contracts">Business answer checks</a></li><li><a href="https://github.com/fjellgrunn/books/tree/v0.2.0/examples/python">Run the table example</a></li></ul>
+<p class="credit">Timothy O'Brien · Published by Discursive · Second edition, 2026</p>
 <a class="return" href="#contents">Back to contents ↑</a></section>
 </article></div>
 <nav aria-label="Other volumes" class="frame more"><h2>More from the Field Library</h2>
-<div><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg"/><span>Quick Start</span>Five Records</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg"/><span>Node.js</span>Following a Request</a><a href="python.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/python.jpg"/><span>Python</span>The Club Office</a><a href="rust.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/rust.jpg"/><span>Rust</span>Guarded Writes</a></div></nav>
+<div><a href="quickstart.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/quickstart.jpg?v=2"/><span>Quick Start</span>Fjell Quick Start</a><a href="node.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/node.jpg?v=2"/><span>Node.js</span>Fjell for Node.js</a><a href="python.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/python.jpg?v=2"/><span>Python</span>Fjell for Python</a><a href="rust.html"><img width="120" height="180" loading="lazy" alt="" src="../cover/rust.jpg?v=2"/><span>Rust</span>Fjell for Rust</a></div></nav>
 </main>
 <footer><div class="frame"><strong>Discursive</strong><a href="#top">Back to cover ↑</a></div></footer>
 <div class="meter" aria-hidden="true"></div>

@@ -1,0 +1,372 @@
+{
+  "version": "v0.1.0",
+  "chapters": {
+    "overview": [
+      {
+        "title": "Two sevens",
+        "page": 3
+      },
+      {
+        "title": "Three useful nouns",
+        "page": 4
+      },
+      {
+        "title": "Read the address aloud",
+        "page": 5
+      },
+      {
+        "title": "Belongs to, points to",
+        "page": 6
+      },
+      {
+        "title": "Follow all 27 records",
+        "page": 7
+      },
+      {
+        "title": "A row with an owner",
+        "page": 8
+      },
+      {
+        "title": "Read a row backwards",
+        "page": 9
+      },
+      {
+        "title": "The second owner",
+        "page": 10
+      },
+      {
+        "title": "What a path can promise",
+        "page": 11
+      },
+      {
+        "title": "What does create mean?",
+        "page": 12
+      },
+      {
+        "title": "The cheapest wrong answer",
+        "page": 13
+      },
+      {
+        "title": "A smaller promise",
+        "page": 14
+      },
+      {
+        "title": "Who scored?",
+        "page": 15
+      },
+      {
+        "title": "A handoff you can undo",
+        "page": 16
+      },
+      {
+        "title": "When to reach for Fjell",
+        "page": 17
+      },
+      {
+        "title": "Change one fact",
+        "page": 18
+      }
+    ],
+    "quickstart": [
+      {
+        "title": "Choose your route",
+        "page": 3
+      },
+      {
+        "title": "Run the TypeScript version",
+        "page": 4
+      },
+      {
+        "title": "Run in a clean environment",
+        "page": 5
+      },
+      {
+        "title": "Run the locked binary",
+        "page": 6
+      },
+      {
+        "title": "Why five records?",
+        "page": 7
+      },
+      {
+        "title": "Read the domain",
+        "page": 8
+      },
+      {
+        "title": "TypeScript and the key",
+        "page": 9
+      },
+      {
+        "title": "Python and the owner",
+        "page": 10
+      },
+      {
+        "title": "Rust and the result",
+        "page": 11
+      },
+      {
+        "title": "Make a smaller answer",
+        "page": 12
+      },
+      {
+        "title": "Count the right money",
+        "page": 13
+      },
+      {
+        "title": "Deliver the wrong packet",
+        "page": 14
+      },
+      {
+        "title": "Pass the packet on",
+        "page": 15
+      },
+      {
+        "title": "Take one real question",
+        "page": 16
+      }
+    ],
+    "node": [
+      {
+        "title": "One shirt, two readers",
+        "page": 3
+      },
+      {
+        "title": "Run the route",
+        "page": 4
+      },
+      {
+        "title": "Three different jobs",
+        "page": 5
+      },
+      {
+        "title": "Say what can vary",
+        "page": 6
+      },
+      {
+        "title": "Keep zero alive",
+        "page": 7
+      },
+      {
+        "title": "Check the entire set",
+        "page": 8
+      },
+      {
+        "title": "Cross the date boundary",
+        "page": 9
+      },
+      {
+        "title": "Name the directories",
+        "page": 10
+      },
+      {
+        "title": "Win the first write",
+        "page": 11
+      },
+      {
+        "title": "Construct a small answer",
+        "page": 12
+      },
+      {
+        "title": "Grant before lookup",
+        "page": 13
+      },
+      {
+        "title": "Decide the status",
+        "page": 14
+      },
+      {
+        "title": "Count the reads",
+        "page": 15
+      },
+      {
+        "title": "Retire a cached answer",
+        "page": 16
+      },
+      {
+        "title": "Handle the failed path",
+        "page": 17
+      },
+      {
+        "title": "Leave a clean field",
+        "page": 18
+      }
+    ],
+    "python": [
+      {
+        "title": "Which number is correct?",
+        "page": 3
+      },
+      {
+        "title": "Open a practice office",
+        "page": 4
+      },
+      {
+        "title": "Start with a closed set",
+        "page": 5
+      },
+      {
+        "title": "Two local zeroes",
+        "page": 6
+      },
+      {
+        "title": "Walk one roster",
+        "page": 7
+      },
+      {
+        "title": "Offer a small card",
+        "page": 8
+      },
+      {
+        "title": "Follow a player",
+        "page": 9
+      },
+      {
+        "title": "Name the permission",
+        "page": 10
+      },
+      {
+        "title": "Ask for the impossible",
+        "page": 11
+      },
+      {
+        "title": "Two forms arrive",
+        "page": 12
+      },
+      {
+        "title": "Freeze two editions",
+        "page": 13
+      },
+      {
+        "title": "Keep history closed",
+        "page": 14
+      },
+      {
+        "title": "Answer both callers",
+        "page": 15
+      },
+      {
+        "title": "Become the scorekeeper",
+        "page": 16
+      },
+      {
+        "title": "Open the scoreboard",
+        "page": 17
+      },
+      {
+        "title": "Follow the handoff",
+        "page": 18
+      }
+    ],
+    "rust": [
+      {
+        "title": "Two open forms",
+        "page": 3
+      },
+      {
+        "title": "Build the exercise",
+        "page": 4
+      },
+      {
+        "title": "Start with a key",
+        "page": 5
+      },
+      {
+        "title": "Choose a trait boundary",
+        "page": 6
+      },
+      {
+        "title": "Separate three outcomes",
+        "page": 7
+      },
+      {
+        "title": "Refuse a stranger",
+        "page": 8
+      },
+      {
+        "title": "Build a candidate",
+        "page": 9
+      },
+      {
+        "title": "Make the loser visible",
+        "page": 10
+      },
+      {
+        "title": "Check the neighbors",
+        "page": 11
+      },
+      {
+        "title": "Establish a reference",
+        "page": 12
+      },
+      {
+        "title": "Open the database",
+        "page": 13
+      },
+      {
+        "title": "Look inside the guard",
+        "page": 14
+      },
+      {
+        "title": "Rehearse a rollback",
+        "page": 15
+      },
+      {
+        "title": "Commit with evidence",
+        "page": 16
+      },
+      {
+        "title": "Release two writers",
+        "page": 17
+      },
+      {
+        "title": "Try the next medium",
+        "page": 18
+      }
+    ]
+  },
+  "excerpts": {
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L29-L41": "7ca393841031feb269189e6560d44f5deffbbcbccd129e9df7720e1f7e8c9c33",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L74-L77": "3f120f353df4d1e57177b9d7a8cefc93210b3707eaa23f3fb0ca2b7e1b3fee4b",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L175-L185": "5703d65d206931b6061b16fa592730801f66562d6bbce2afcc5f8a4834213112",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L212-L217": "5b105225144d66fd2109dbcd76f8c57b7a7bca5249fc0101c887829e0badc610",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/quick.ts#L13-L28": "61f09381bd92407c1271a62661c89e0b01d24e17938e597661a2ed4076e4f127",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/quick.py#L18-L26": "321b03a1d0fc6016b447b6bf0f5eb75ae800fb1b83f27f318ea5fae580808d6e",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/quick.rs#L14-L24": "8036521c82eecae5af8e45a8ea674b1e062064ad4c2476a566f765eb7068d4cb",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/quick.py#L33-L39": "25146e4b5b94b3ae250ad6d6f29d890d02904eb720c2f31b9d8673de6895db50",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/quick.py#L43-L48": "6db1cd9c5493f90cdeb5210e5918fde3ce078a276db037416d36c3057e2d5003",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L29-L40": "afe4dbce86b72ac6a65019dcd18094b94a99a61b5fe6e6a44a7a3c525f25101b",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L53-L67": "c7e5854af5577c630d54d97f9b4e4fd52ca7e84051a12f963982fbceb2ff1d64",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L71-L82": "c0bea67db8cef8b28abdea3aa1b1bc48e92670fec1256c54502b4b28a3cac68b",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L123-L137": "b594e2c8824a9ba051ef75c91a2ba0c1a5304cb3d78f65524914e9881fcd02d8",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L146-L155": "31eb0c558afdd65867aed96bb2d63f57ef1ddb7eea2dc81f9b055cc60c0d6d61",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L109-L118": "42411b01f2c5f63e46d40e035650c67863d71ee083be5d5f888e58f8f6f1df33",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L164-L177": "e4d10f583246f04b222ccd067c32e473d526e45c18efc997029303f55f7cde4c",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L196-L202": "5192fff05e21ff440e9a289c2f3c56e7269931b5459fac3bb4aa3c7ce75d67f9",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L240-L253": "9ebfaace37798fe6f0796060df5cdea6b2687c917d7daa692f041e06a66889c3",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L257-L264": "c6dc8ade74502822cf0dbbcade2038078cf3ba1a1d04013c8117f2a86f42442e",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L286-L293": "35e736ca6466e372f0dc3e42432104cfe79be20f1c3b09616e6b6cde4a4dfffe",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L18-L22": "9b3c4426cdae881547e1e138fa0322d8458fc5395b1831454bd60942f779c35d",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L38-L44": "340f4132dad713ec3843c3e58c1c40cf502350afe535b1172930c28a02ab5461",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L47-L52": "edde34ee2531f35f784362a87484b9c28fc56cd0d3d764ae2a935cd4f4843a41",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L62-L67": "302fbf2804a146790d1034dd4f963149d4f9bb46f4056a9721b09bf0ef9a0b8f",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L71-L73": "338d92827c951fad2f4dbe3cd92ecc2435d336f83023b4f647a3cc9879ce4ef1",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L78-L88": "4de51352384d3deb0995377878b5c5680df1a2ba02170a77bbfe675551bcd536",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L101-L108": "ead8d672d2b62e8ad9ebea61c56727ab8bba37e8d6ebf7b1629a19fef88bc2e4",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L112-L120": "7000fc9cdc6777eb424bdfb7299ffb9293dc2c42f665a0e75b7acadbb3317ac8",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L125-L132": "6fd129dde84741131cc01f8fa721e68d86a9b5072a74b40a72e482311d5369b9",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L135-L141": "0f0763f77626bd59d684cfb3fe30f604b852111d86105b8d7890785eab01d89c",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L151-L157": "15ca4b2221a74b7a5add5c6079aa8042133f37433e5fc9bcdb72c40770cf89ec",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L11-L11": "1b964af57f74c15021ca0cfb18f8de027cf190f4748fd811321a8021eab9ea30",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L26-L34": "42882d779649882ec255d8f7ddfd24d5a14028625f0252aa811217f9f928113b",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L44-L51": "638d669c54edcca0bfc2230f7fbba1873d449238a362a7e051f8e6e34ab5126c",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L54-L58": "abfb65f01ac491251e584e024e6efd3d0106a7afe371751c505ea19b8d783082",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L17-L21": "2613a13e49155e7034a8325b262e6c5918c6e84df9fc54408c23c26bd95b017d",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L61-L69": "ed3a09f332f7b4eb8c79eecd981faa786e143a8dab167a387aaf46602379a688",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L72-L78": "7f159bc0c3889028485f24bc7d70287d17e15a993ee67d9d89f25a8cffe9b5b0",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L102-L103": "0c8626bcf1117542b282feb56c1f5ad7d988425784c6f3c780fce1563b5d90e8",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L106-L112": "0799f728bb171ca061503d6624e2e03e6a123c943d3a2e8423250df8794fe181",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L115-L120": "6a25133a3e3f34ce9c6ce43d89eaebb7192ab87e0e65efef0ee2f409ab1b904c",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L123-L127": "ac51e4ecfb4e4243c63d63061ea7c5d0c149b8efeccc393d5e9b2f8ce46e13ff",
+    "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L176-L181": "3af271a994fe3470106d8e6b27e6e2cb222de6c41250997d50a276982133c3f6"
+  }
+}
