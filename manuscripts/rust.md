@@ -1,21 +1,17 @@
-## Introduction | Let the types guide the work
+## Introduction | Rust Item contracts and SQL stores
 
-A compiler can tell an agent that an argument has the wrong type. It cannot tell you that an update reached the wrong team or that a retry repeated a side effect. For those questions you need a contract and a counterexample.
+Fjell for Rust represents application records as Items with typed keys, event metadata and application fields. Build an independent key with `Key::new` from `fjell_types`. Use `child` to add a local ID beneath an existing parent key.
 
-We will read a Fjell key, distinguish absence from failure and apply conditional writes to a memory store and a SQLite database. Then we will ask what would change at a service boundary, where the caller may disappear before the transaction finishes.
+Import `Reader` from `fjell_core` and call `get(&key)` on a mutable store. It returns `Result<Option<Item>>`. `Store` adds conditional writes and `Collection` lists children. This volume runs those contracts against `MemoryStore` and `SqliteStore`.
 
-> First prompt | Read the public signatures used by this binary. Mark which values the caller owns and which it borrows. For each fallible operation, predict one error worth preserving all the way to the caller. Do not edit the code yet.
+The SQL adapter uses the connection or transaction supplied by the caller. PostgreSQL has a separate feature and driver. Use Rust 1.89 or later, Cargo, Git and a C compiler for the bundled SQLite dependency. The book binaries require no database server.
 
-Use Rust 1.89 or later, Cargo, Git and a C compiler. The examples use local storage. The locked dependencies and enabled features are part of the evidence. A successful host build alone says little about a browser or a different database driver.
+## First read | Run three lookups by key
 
-## First read | Read an entry
-
-Run three lookups against a memory store. Entry 0 has 1250 cents in account A and 900 in B. Entry 1 is absent.
-
-Use Git, Cargo, Rust 1.89 or later and a C compiler for the bundled SQLite driver. If you have the Quick Start project open in `examples/rust`, run only the last command.
+Use Git, Cargo and Rust 1.89 or later. A C compiler builds the bundled SQLite dependency. If setup is complete, use only the last command from `examples/rust`.
 
 ```sh
-git clone -b v0.3.0 https://github.com/fjellgrunn/books
+git clone -b v0.4.0 https://github.com/fjellgrunn/books
 cd books/examples/rust
 cargo run --quiet --locked --bin first
 ```
@@ -28,29 +24,23 @@ cargo run --quiet --locked --bin first
 missing
 ```
 
-These calls are in `src/bin/first.rs`. Select the file name above a listing to see the whole program.
-
 {{rs-read}}
 
-## Types | Build the key
+The binary reads `MemoryStore`. A/0 and B/0 have different amounts. A/1 is absent.
 
-Import `Key`, `Result` and `loads` from `fjell_types`. A key for a contained entry starts with the account. Use `child` to add the local number.
+## Types | Construct a contained key
+
+`Key::new` constructs the parent. Call `child` with the contained kind and local ID. The `?` propagates a key construction error, and the integer argument keeps zero numeric.
 
 {{rs-key}}
 
-The question mark propagates a failed account key. The function returns the result of constructing the child. Passing an integer argument keeps zero numeric.
-
-### Load the four sample Items
+`include_str!` embeds the fixture at compile time. `loads` decodes two accounts and two entries for `MemoryStore::from_items`.
 
 {{rs-load}}
 
-`include_str!` embeds the file at compile time. `loads` parses the two accounts and two entries. `MemoryStore` comes from `fjell_lib`.
+## Reading | Handle Result and Option separately
 
-@ Account / A > Entry / 0 > Cents / 1250
-
-## Reading | Handle a missing record
-
-Import `Reader` from `fjell_core`. A function that takes `&mut impl Reader` can read from any store that implements the trait.
+Import `Reader` from `fjell_core`. A function taking `&mut impl Reader` can borrow any store implementing that trait. It borrows a key and receives an owned Item when present.
 
 {{rs-find}}
 
@@ -60,55 +50,49 @@ Import `Reader` from `fjell_core`. A function that takes `&mut impl Reader` can 
 | Ok(None) | Report that the key has no record. |
 | Err(error) | Propagate the error with the question mark. |
 
-The example reads trusted sample rows. For external data, validate the field type before doing arithmetic. A missing field inside an existing record requires separate handling.
+This helper tests trusted fixture rows. For external data, handle a missing or mistyped amount inside a present Item as an invalid field, not an absent record.
 
-## Writes | Try a duplicate create
+## Writing | Reject an existing key on create
 
-Run the second example from the same folder. It checks the same writes in memory and in SQLite.
+Run the duplicate, replace and remove example in memory and SQLite. Build a candidate from a copy of the original Item data and change the amount and update event while preserving identity.
 
 ```sh
 cargo run --quiet --locked --bin edits
 ```
 
-Start with the Item for A/0. Keep the original for comparison. Update a copy, including its event time.
-
 {{rs-candidate}}
-
-The key already exists. `create` must report `Duplicate` and preserve the stored value.
 
 {{rs-duplicate}}
 
-## Conflicts | Replace and remove
+`Store::create(&item)` rejects an existing key with `Error::Duplicate`. Read the original after the attempted duplicate.
 
-The `Store` trait takes the old Item as the expected version. Replace 1250 with 1300. A second call based on 1250 must fail.
+## Writing | Conditional replace and remove
+
+Pass the borrowed original and candidate to `replace`. The first call commits 1300. A second call still using the old snapshot returns `Error::Conflict`.
 
 {{rs-stale}}
 
-A stale delete should fail for the same reason. Only a delete based on the saved version should succeed. Here `b` is the key for B/0 and `sibling` is its original value.
+`remove(&expected)` also compares the snapshot. Verify stale removal fails, current removal succeeds and the other parent retains its entry.
 
 {{rs-remove}}
 
-> Handling a conflict | Read the latest version before deciding whether to apply the change. An automatic retry with a new expected value could discard another writer's work.
+Reload current state before deciding whether to retry. A fresh precondition alone does not make an old edit valid.
 
-## SQLite | Reuse the write checks
+## SQLite | Supply a connection to SqliteStore
 
-The `exercise` function in `src/bin/edits.rs` takes `&mut impl Store`. It runs the duplicate, replacement and deletion checks. Start with the in-memory implementation.
+The generic `exercise` accepts a `Store`. Run it with a `MemoryStore` seeded from the fixture. Then initialize the SQL adapter using a `rusqlite` connection and create the same initial Items.
 
 {{rs-memory}}
 
-Now create a temporary SQLite database. `SqliteStore` comes from `fjell_lib_sql` and `Connection` from `rusqlite`. Save the original four records.
-
 {{rs-sql}}
 
-! rust | A hot piece of metal being shaped on an anvil | The function runs unchanged against both stores. Only SQLite participates in the transaction on the next page.
+! rust | A hot piece of metal being shaped on an anvil | The operations are checked against both stores. The caller controls the transaction only for the SQLite run.
 
-## Transactions | Roll back or commit
+## SQLite | Verify rollback and commit
 
-Begin a transaction, run the writes and undo them. Read every original Item through the connection after rollback.
+Wrap the first set of writes in a transaction, roll it back and re-read all four Items. In a new transaction, repeat the writes and commit. The program verifies that only A/0 is removed.
 
 {{rs-rollback}}
-
-Repeat the writes in a fresh transaction. Commit them and check that A/0 is gone. The program also checks the three other Items.
 
 {{rs-commit}}
 
@@ -120,26 +104,22 @@ rollback restored all four records
 commit removed only A/0
 ```
 
-Run `cargo test --locked` for the race test with two SQLite connections.
+## Dependencies | Locate the pinned Rust API
 
-## Orientation | Find the exact crate
-
-You have just run a working example. Now give your coding agent enough information to extend it. Start in the root of the books checkout. The helper uses Python 3.11 or later. Each printed path points into the revision used for this edition.
+From the books root, use the guide reader with Python 3.11 or later. The guide identifies the relevant API and evidence revision. Confirm the resolved source in `examples/rust/Cargo.lock`.
 
 ```sh
 python3 scripts/brief.py rust-core --section api
 python3 scripts/brief.py rust-lib-sql --section use
 ```
 
-Cargo uses the package name `fjell-lib-sql`. Rust spells the crate `fjell_lib_sql` in a `use` statement. The Git repository is `rust-lib-sql`. An agent that searches for only one spelling can miss the implementation or invent a package source.
+The Cargo package is `fjell-lib-sql`, the Rust import is `fjell_lib_sql` and the source repository is `rust-lib-sql`. Check enabled features before assuming the crate exports an adapter.
 
-> Prompt for Claude Code | Read the manifest, lockfile and the two guides above. Identify the package, revision, features and public trait needed for a read by key. Cite the definition and one caller. Leave the dependency files untouched.
+> Optional agent exercise | Read the pinned trait and one caller. Report the package, revision, enabled feature and read signature without changing the lockfile.
 
-If you have no Python interpreter, read `docs/context/rust-core/agent/api.md` directly and compare its revision with `examples/rust/Cargo.lock`.
+## Dependencies | Inspect features and duplicate crates
 
-## Orientation | Check the feature graph
-
-A familiar type can disappear because the crate was built with the wrong features. From `examples/rust` inspect the package that supplies the SQL driver and the packages that enabled it. Keep the lockfile fixed.
+Run these commands in `examples/rust`. The inverse feature tree shows which dependency enabled SQLite. Multiple package sources or versions can produce distinct Rust types with the same spelling.
 
 ```sh
 cargo tree --locked -e features -i fjell-lib-sql
@@ -147,25 +127,17 @@ cargo tree --locked -d
 cargo check --locked --all-targets
 ```
 
-The inverse tree should show the SQLite feature. The second command reports packages built in multiple versions. Two definitions of `Key` from different sources can have identical fields yet remain different Rust types. A conversion through JSON can hide the reason a trait bound failed.
+Use the first diagnostic and Cargo package IDs to locate both definitions. Preserve the lockfile for reproduction. Checking all host targets does not cross-compile or execute browser code.
 
-> Agent brief | If compilation fails, quote the first diagnostic. Trace both type definitions to their package IDs in Cargo metadata. Propose the smallest change that restores one identity. Ask before changing a revision.
+## Exercise | Validate a fallible optional amount
 
-The last command checks local targets such as binaries and tests. It uses the selected compilation platform. Cross-compilation needs a separate target check.
+Extend the read helper in a disposable binary to return a fallible optional integer. Preserve zero, report a valid missing Item separately and reject a present Item with an invalid amount.
 
-## Orientation | Give ChatGPT a bounded task
+Use a string containing digits as a negative case. Compare the implementation with `amount` in `src/bin/batch.rs`. Keep backend failure distinct from a successful miss.
 
-For a conversation without repository access, provide the relevant definition, a caller and an observed result. Upload the API guide, `first.rs` and a synthetic fixture. Leave out the working directory, registry configuration and any live account data.
+## Ownership | Distinguish receiver, key and result
 
-> Paste into ChatGPT | A read currently prints an amount or the word missing. Design a helper returning a fallible optional integer. Preserve a real zero and reject a malformed amount. Show the changes in this one binary, a test for each outcome and the command I can run. Cite the supplied signature for get. Label any assumption you could not verify.
-
-### Read the proposed diff
-
-Expect one additional distinction. If the Item exists but its field is invalid, a caller must be able to tell that apart from an absent Item. Ask which line rejects a string containing digits. In a second pass compare the answer with `amount` in `src/bin/batch.rs`.
-
-## Ownership | Separate the two borrows
-
-The receiver in `Reader::get` is mutable. A client can advance protocol state or participate in a transaction while performing a read. The caller also lends a key for the duration of the call. The returned Item, if present, is owned.
+The mutable receiver permits the implementation to advance driver state or borrow a transaction. The call borrows its key. A successful result owns its Item independently of those two borrows.
 
 ```text
 &mut reader    exclusive access during the call
@@ -173,15 +145,11 @@ The receiver in `Reader::get` is mutable. A client can advance protocol state or
 Option<Item>   a value the caller can keep
 ```
 
-That last property makes the stale write exercise possible. We retain the first value, read again and present the original as an expectation. We can still use both snapshots after the borrow of the store ends.
+Retain the first snapshot across another store call for a later precondition. Return an owned integer if the caller needs only the amount. A field borrowed from a temporary Item cannot outlive the Item.
 
-> Review question | If an assistant proposes storing a reference to a field of a temporary Item, ask which binding keeps that Item alive until the field is consumed.
+## Interfaces | Use the narrowest caller contract
 
-Prefer returning an owned integer for an amount. It is small, easy to compare and carries no dependency on the lifetime of a database client.
-
-## Ownership | Choose a trait by evidence
-
-Consider a function that displays a balance, a second that changes it and a third that exports entries under one account. List the operations each calls before writing a generic signature.
+Choose a bound from the actual operations used by the caller. In the pinned version `Collection` extends `Store` and `Store` extends `Reader`. `Collection` therefore grants access to write methods in Rust code.
 
 | Required operation | Smallest useful bound here |
 | --- | --- |
@@ -189,15 +157,11 @@ Consider a function that displays a balance, a second that changes it and a thir
 | Compare and replace a saved Item | `Store` |
 | List direct children under a key | `Collection` |
 
-The bounds are cumulative. In the pinned release `Collection` extends `Store` and `Store` extends `Reader`. A generic export bound by `Collection` therefore has access to writes too. This matters when the user meant to delegate only a report.
+For a read-only report, pass authorized rows or expose a restricted interface if the caller should not receive a store. Enforce permissions at the service and database boundaries independently of Rust trait bounds.
 
-> Agent brief | Design the report around a function that yields already authorized rows. Keep the collection handle inside a trusted caller. Demonstrate the report with a slice of synthetic Items.
+## Decoding | Missing, invalid and failed reads
 
-A narrow Rust interface helps reviewers see intended use. Enforce actual permission at the service and database boundaries as well.
-
-## Decoding | Preserve the three outcomes
-
-The expression `store.get(key)?` removes one layer of the return type. An error leaves the current function immediately. A successful lookup leaves an `Option<Item>` to inspect. There is still work to do after finding a row.
+`store.get(key)?` propagates backend errors and leaves an `Option<Item>`. On a hit, validate the amount before returning it. Avoid `.ok().flatten()` when backend failure must remain distinguishable from absence.
 
 | Input | Outcome of the amount helper |
 | --- | --- |
@@ -206,80 +170,69 @@ The expression `store.get(key)?` removes one layer of the return type. An error 
 | A record with a text amount | `Err(Error::Invalid("cents"))` |
 | A failed query | The adapter error propagates |
 
-An agent may suggest chaining `.ok().flatten()` to simplify the first expression. That loses the information needed to distinguish a failed backend from a successful miss. A cache could then retain the failure as an empty result.
+Inject `"cents": "0"` in a disposable fixture and require rejection. Check that numeric zero remains present. A cache should not retain a failed read as a successful negative result.
 
-### Try a small mutation
+## Decoding | Enforce a portable numeric range
 
-In a temporary checkout give the helper a row with `"cents": "0"`. Predict which branch runs. Confirm the original fixture still yields numeric zero in the edited copy used by `batch`.
-
-## Decoding | Define the wire limit
-
-A request is a list of account and entry pairs. Deserializing into `Vec<(String, i64)>` checks the shape and rejects fractional values. A second check enforces a rule shared with the JavaScript caller. The largest acceptable ID here is 9,007,199,254,740,991.
+The request list decodes into `Vec<(String, i64)>`. After decoding, enforce the accepted account and ID range. This fixture's maximum is 9,007,199,254,740,991 so the ID can round-trip through JavaScript numbers.
 
 ```json
 [["A", 0], ["B", 0], ["A", 1], ["A", 0]]
 ```
 
-An integer can fit in Rust yet fail to survive a round trip through a JavaScript number. If the business needs larger identifiers, define a text identifier contract and migrate each endpoint deliberately. Converting only the incoming request to a string changes the Fjell key.
+Test numeric zero, the last allowed integer, the first rejected integer, `false`, quoted zero and a fraction. A text ID would require a different key contract across callers. A real HTTP route should bound body size and row count before allocating a large list.
 
-> Prompt for a test | Use the requests function in batch.rs. Test zero, the last accepted integer and the first rejected integer. Repeat with false, a quoted zero and a fractional number. Explain which layer rejects each case.
+## Authorization | Pass the grant independently
 
-An HTTP service also needs a body size and row count limit before allocating a large request.
-
-## Authorization | Keep the grant separate
-
-A request can name several accounts. The grant in this exercise names one account. It is supplied independently by the trusted caller. Read the loop before inspecting its tests.
+Use a trusted grant supplied separately from the validated batch. Check it before calling the mutable reader closure. The request can name several accounts and cannot authorize itself.
 
 {{rs-batch}}
 
-A denied slot becomes empty and the loop continues. An error from an allowed read ends the whole batch. The closure accepts repeated mutable calls, so it can own a connection or record observations. Neither responsibility belongs in the request decoder.
+A denied slot produces an empty result. A failed authorized read ends the batch. The closure can own a connection or record attempts without giving the request decoder access to either.
 
+## Authorization | Verify the actual lookup trace
 
-## Authorization | Record attempted reads
-
-Two implementations can return the same four values while one quietly fetches a row outside the grant. Inspect the calls separately. Here `first` is A/0 and `absent` is A/1. The sample includes a request for B/0 in the second position.
+Record complete keys passed to the reader. The direct loop for an A grant reads A/0 twice and A/1 once. It never reads B/0, even though B/0 exists.
 
 {{rs-spy}}
-
-An empty result at position two says nothing about whether the program tried to read B. The second assertion provides the missing observation. Run the test for the opposite grant too. Only B/0 should reach the reader.
 
 ```sh
 cargo run --quiet --locked --bin batch
 cargo test --locked --bin batch
 ```
 
-Each occurrence of A/0 causes a read here. Treat that count as a property of this implementation. A later optimization needs an updated cost test and the same scope guarantee.
+Test B as the grant too. The exact call count describes the loop. A future batch optimization still needs the separate assertion that denied keys never reach the reader.
 
-## Authorization | Exercise a failure path
+## Authorization | Verify denied and failed read paths
 
-In a denied request the reader must never be called. In an allowed request the reader can fail. The tests in `batch.rs` exploit the fact that a closure can return an error without connecting to a database.
+The denied case uses a closure that panics if called. The allowed failure case returns a known error and verifies its original variant and reason.
 
 ```sh
 cargo test --locked --bin batch denied_requests
 cargo test --locked --bin batch invalid_ids
 ```
 
-The first test uses a closure whose body is `unreachable!()`. A denial returned after reading would panic inside that closure. The second test returns a known error on an allowed key and checks the error variant and reason.
+> Optional agent exercise | Fail the second authorized read in a three-read sequence. Assert that the third call does not happen and the original error is returned.
 
-> Agent exercise | Create a three-request test where the second authorized call fails. Count reads and prove the third request never reaches the closure. State what happens to the first result. Do not change the response type.
+The function drops its local partial result on error. It cannot undo reads already performed.
 
-A caller receives one error because the local result vector is dropped on return. Any I/O already performed remains observable. This distinction matters if someone turns the loop into a write operation.
+## Identity | Build nested parent keys
 
-## Modeling | Use two levels of containment
+A primary Item is keyed independently. A contained Item needs its local ID and all parent locations. A contained parent can itself have children. Calling `child` constructs the path from the outside in. `loc()` returns nearest parent first.
 
-Now switch from entries to season rosters. The model in `fixtures/cup.json` gives each team a season with a text ID. A season contains registrations with numeric IDs. Different teams can reuse the same season and registration numbers.
+### Worked example
 
 @ Team / harbor > Season / "2026" > Registration / 0
 
-A team is a primary Item, or PItem. Its key stands on its own. A registration is a contained Item, or CItem. Its key needs the full parent path. A season plays two roles. It lives under a team and also owns the registrations listed for that season.
-
 {{original-season}}
 
-Repeated calls to `child` build the path from the outside in. Read `loc()` on the registration and expect the season first, then the team. The closest parent is the first location. Applying `parent()` twice should recover the original team key.
+For a registration below a season, expect season then team in `loc`. Applying `parent()` twice recovers the original team key.
 
-## Modeling | Separate identity from history
+## Identity | Current records and events
 
-A player can register again. Reusing the player's key as the registration key would tie the two lifetimes together. An appearance under a match has a third lifetime. It records the shirt worn at that match.
+A relationship record can reference an independent entity without sharing its key or lifecycle. A completed event can retain a distinct record of a field that changes on the current relationship.
+
+### Worked example
 
 | Fact | Place to look |
 | --- | --- |
@@ -287,15 +240,11 @@ A player can register again. Reusing the player's key as the registration key wo
 | Who is registered this season? | Children of the full season key |
 | What shirt was worn in match m42? | The value saved on the appearance |
 
-When Harbor corrects shirt 7 to 17, the match still records 7. Fetching today's registration to display yesterday's shirt would change the historical answer without editing the match.
+Harbor's current registration changes from 7 to 17. The completed match appearance remains 7. Trace the appearance and registration with their complete keys before following the independent player reference.
 
-> Agent brief | Trace the reference from match m42, appearance zero to a registration and then a player. Show the parent keys at each step. Mark every field that must stay unchanged after a shirt correction.
+## Validation | Validate Items with StoreCodec
 
-Use the full Item key as evidence. Matching shirt numbers offer very little information about identity.
-
-## Modeling | Validate before storing
-
-Run the full correction from `examples/rust`. The program constructs a `StoreCodec` from the Cup schema and the namespace `practice`. It parses the supplied records and validates a snapshot before seeding the stores.
+`StoreCodec` validates the snapshot before writes. `Item::new` checks general Item structure. The domain adds separate constraints on application fields.
 
 ```sh
 cargo run --quiet --locked --bin guarded
@@ -305,55 +254,41 @@ cargo run --quiet --locked --bin guarded
 Harbor 17 | Summit 7 | match 7 | stale edit refused
 ```
 
-The helper that builds a candidate copies the original Item data and replaces two values. That preserves the reference to the player. This controlled fixture uses a fixed time so readers can reproduce the exact comparison.
-
 {{original-corrected}}
 
-`Item::new` checks the Item structure. The Cup model adds a separate rule limiting shirt numbers to 1 through 99. The final check in the program builds a structurally valid candidate with shirt 100 and expects `codec.pack` to reject it.
+The roster example preserves the player reference when editing the shirt and update event. The codec rejects a structurally valid candidate with shirt 100 because the fixture domain allows only 1 through 99.
 
-## Modeling | Test both sides of the change
+## Verification | Check keys and references
 
-The same generic exercise runs first on the memory store, then inside SQLite transactions. Its first job is to prove that the two records selected by the program are genuinely different.
+Run the same generic check against memory and SQLite transactions. Compare full keys before a write and verify that the returned Items have the distinct references expected at those keys.
+
+### Worked example
 
 {{original-observe}}
 
-Both rows have a shirt value of 7. A check of the shirt alone would allow the test to pass even if both reads returned a copy of one registration. The player references distinguish the two rows before any write.
+Both returned registrations have shirt 7. That field alone does not verify the parent scope. Replace the second team with the first in a disposable test and identify which key or reference comparison fails.
 
-> Prompt for review | Replace the second team name with the first only in a disposable test copy. Find the earliest assertion that fails. Now restore the names and consider a store that ignores the grandparent. Which observation catches that fault?
+## Queries | Page by kind and full parent key
 
-Read `exercise` from the start. The direct comparison of keys protects the fixture setup. The comparison of the returned references checks what the store resolved.
-
-## Modeling | Keep each list within a season
-
-The `Collection` trait supports listing direct children. The first argument selects the kind. The second supplies the parent. The final two arguments specify page size and offset. This is the call made by the exercise.
+`children` takes a kind, optional full parent, limit and offset. Passing `None` selects primary records of that kind. Filter at the store boundary before applying the page size.
 
 ```text
 store.children("registration", Some(&home), 4, 0)?
 ```
 
-Passing `None` asks for primary records of the specified kind. To list a season's registrations, the client needs that precise season. A filter over a page of both teams can leave gaps or imply the wrong total even when the displayed names look plausible.
+For this fixture, compare two pages of two with one page of four under the same season. Repeat for the other team and check that the full keys are disjoint. The API orders by key token. A different display sort must order the eligible set before paging.
 
-### A stronger test
+## Concurrency | Guard competing replacements
 
-Request two records at a time from an unchanged fixture. Collect their complete keys. Compare their order and membership with the single page of four. Repeat under Summit. Assert that no key appears on both lists.
-
-The contract orders keys by token. If the display needs a ranking by player name, specify how the entire eligible result is sorted before applying the page boundary.
-
-## Concurrency | Make two valid proposals
-
-Start with one snapshot called `before`. Two callers prepare different legal corrections. The codec can accept both changes individually. That alone cannot decide which change should become current.
+Validate both proposed Items before attempting the conflicting writes. A valid candidate can still fail because its expected snapshot is no longer current.
 
 {{original-compete}}
 
-Only the first comparison uses the current stored value. The second still refers to shirt 7. Returning `Conflict` gives the caller a chance to review the change to 17 before deciding whether 19 is still appropriate.
+The fixture writes 17 first and rejects 19 with `Conflict`. Both candidates have the same update event time. Reverse the order in a test and verify the complete winner, not just its timestamp.
 
-> Agent brief | Reverse the order of the two replacements in a test. Keep the same expected snapshot in both calls. Assert which Item wins and compare the entire winning value with the stored Item.
+## SQLite | Guard UPDATE by stored body
 
-Comparing only a timestamp is a weak test here. Both proposals deliberately have the same update time. Complete state distinguishes them even when a clock cannot.
-
-## Concurrency | See the SQL condition
-
-The SQLite adapter stores a key token, kind, parent token and full body. In a replacement it decodes the saved body for comparison with the expected Item. It then supplies the exact stored text to a conditional update. This is the shape of that statement.
+The adapter stores the full key token, kind, parent token and body. It decodes the saved body and compares the Item with the caller's expectation. The conditional update uses the exact stored text to catch a change between comparison and write.
 
 ```sql
 UPDATE fjell_items
@@ -362,42 +297,31 @@ WHERE token = ? AND kt = ?
   AND owner = ? AND body = ?
 ```
 
-The logical comparison accepts equivalent encodings of the same Item. The text predicate catches a change between the read and the update. If the row no longer matches, zero rows change and the adapter returns a conflict.
+The adapter checks affected rows. If nothing matches, it reports a conflict. Updating by token alone would allow a concurrent replacement to be lost. A byte-for-byte restoration can still evade value comparison. Use an independent revision if intervening changes matter.
 
-> Ask the agent | Find the original function and the affected-row check in the pinned SQL source. Why would comparing only the key in the update lose a concurrent edit?
+## SQLite | Test two independent connections
 
-A change followed by an exact restoration of the prior value can evade value comparison. Use an independent revision when every intervening change matters.
-
-## Concurrency | Coordinate two connections
-
-A sequential test fixes the winner. A race test permits either winner and rejects a pair of successes. The test in `guarded.rs` opens two connections to a temporary database file and prepares both proposals before starting the writes.
+The race test opens two connections to a temporary SQLite file. Both prepare from the old Item before either reaches the write. A shared barrier releases both attempts.
 
 {{original-racing}}
-
-The two workers wait on the same barrier. Each owns its connection and its proposed Item. A successful replacement yields a candidate winner. Only an explicit conflict counts as the expected loss.
 
 ```sh
 cargo test --locked --bin guarded two_connections
 ```
 
-The busy timeout allows time for a competing SQLite write. A driver error still fails the test. Counting any error as a conflict would allow a broken connection to masquerade as correct concurrency control.
+Only `Conflict` is the expected loss. The busy timeout gives a competing write time to finish. Any other driver error fails the test. Either candidate may win.
 
-## Concurrency | Reopen after both writers
+## SQLite | Reopen and verify committed state
 
-Joining a worker makes its return value available to the test. It does not establish what a new client will read. The race test counts successful results, waits for both workers to finish and opens a new connection to the temporary file.
+Count one successful replacement and join both threads. Reopen the database in a fresh connection and compare every row against the original set with one winning Item substituted.
 
 @ Join / One winner > Reopen / Fresh handle > Compare / Every row
 
-The expected dataset comes from the original fixture with one substitution. Every untouched row must still match its old value. In particular, Summit's registration and the match appearance remain at 7. The winning proposal determines whether Harbor now shows 17 or 19.
+The sibling registration and completed appearance remain unchanged in the fixture. The check verifies visibility across connections. It does not simulate a crash, recovery or power-loss durability.
 
-> Review prompt | Point to the assertion that fails if both writes succeed. Point to another that fails if the losing value is stored. What failure could escape a test that inspected only the return values?
+## Transfer | Copy and verify a single Item
 
-This checks visibility after reopening the database. Evidence about power loss, filesystem durability and recovery after a process crash needs a different experiment.
-
-
-## Transfer | Define a verified copy
-
-Moving a record between storage media raises a question about ownership. Is the destination a replica, a temporary cache or the new authority? Begin with a copy. Both stores keep their records. Later steps can decide whether to switch reads.
+`copy_verified` from `fjell_core` borrows a mutable source `Reader`, a mutable destination `Store` and a key. It checks source identity, attempts creation and compares readback from both stores. Use authoritative readers for these comparisons.
 
 ```sh
 cargo run --quiet --locked --bin transfer
@@ -407,49 +331,35 @@ cargo run --quiet --locked --bin transfer
 Drift rolled back, retry matched, divergence refused
 ```
 
-In this edition `fjell_core::copy_verified` takes a mutable reader, a mutable destination store and a borrowed key. It reads the source, checks identity, attempts to create a destination Item and compares the records read back from both sides.
+The helper leaves the source record in place. It does not transfer write authority or make two stores commit atomically.
 
-> Agent brief | Read copy_verified and list the conditions under which it can return true, false or an error. Mark the first line that can change destination state. Which later comparisons might fail?
+## Transfer | Detect source drift deterministically
 
-Use authoritative reads for both sides. A stale cache can report a stable value after a change and defeat the purpose of the second read.
-
-## Transfer | Make a moving source repeatable
-
-A source can change between two reads. Sleeping for a few milliseconds makes a poor regression test. Supply a reader whose answer depends on the read count. In `transfer.rs` the first row holds 1250 cents and the later one holds 1300.
+Use a `Reader` whose result varies by call count. This supplies a reproducible change between the helper's first and second source reads without depending on timing.
 
 {{rs-drift}}
 
-The two responses have the same key. Returning a different key would exercise a different guard. The fixture increments the count before selecting the answer so the first response comes from `first`.
+Both Items have the same key and event times. The stub changes only `cents`, so the test compares full snapshots rather than timestamps. A different returned key exercises a separate identity check. Keep the actual two-connection test independent of this stub.
 
-This technique isolates a precise interleaving while avoiding a timing dependency. Keep the separate two-connection test for actual driver scheduling.
+## Transfer | Roll back a partially applied copy
 
-## Transfer | Inspect a failed destination
-
-Start a transaction on an empty SQLite destination. Lend it to the adapter for the duration of the copy. The source changes during the second read. Observe what has happened inside the transaction before rolling back.
+Give the SQLite adapter a borrowed transaction and copy from the changing source. The conflict occurs after the old Item was inserted. Inspect that staged value before rolling the transaction back.
 
 {{rs-unwind}}
 
-The conflict reaches the caller after the first version has already been inserted. The caller still controls the transaction. Checking for absence through the original connection after rollback proves the partial copy no longer appears.
+The caller retains transaction control. Verify the record is absent through the original connection after rollback. With a nontransactional destination, reconcile observed versions. Blind deletion can remove a later writer's value.
 
-> Claude Code prompt | Locate the last use of staged before rollback consumes the transaction. Predict the compiler diagnostic if I use staged again afterward. Explain which borrow prevents that edit.
+## Transfer | Classify a retry and a divergence
 
-For a destination without transactions, record the affected key and observed versions for reconciliation. A blind delete could remove a different writer's later work.
-
-## Transfer | Distinguish retries from edits
-
-Now use a stable source. Explicitly copy the account and then its entry to a new destination transaction. A call for the entry alone would leave the account uncopied. Containment identifies a relationship. The application chooses the transfer set.
+Copy the parent and entry explicitly. A call for one key does not copy related records. An initial create returns true. A matching retry returns false and preserves the stored value.
 
 {{rs-transfer}}
 
-The first result for each key is true. The immediate retry returns false because an identical record already exists. An existing row with a different amount would fail the comparison.
+The example then changes the source to 1300. The divergent retry fails, leaving the destination at 1250. Define which store owns writes before attempting any reconciliation.
 
-### Try a conflicting replay
+## Migration | Verify a consistent collection copy
 
-The last part of the program changes the source to 1300 and repeats the copy. The new source value survives. The destination keeps 1250. If an agent proposes overwriting it, ask which policy established that the source still wins after two systems diverge.
-
-## Transfer | Plan a collection cutover
-
-A collection copy can pass every per-key check while producing a combination that never existed together. Suppose one transaction moves 50 cents between two entries. If a copier reads the debit before that transaction and the credit afterward, the sum can grow.
+A scan that reads across a concurrent transaction can produce a set that never existed together. Use a database snapshot or pause writes. Verify required parents and references and compare both key sets and complete payloads.
 
 | Boundary | Evidence to retain |
 | --- | --- |
@@ -457,25 +367,19 @@ A collection copy can pass every per-key check while producing a combination tha
 | During | Successful creates, identical replays and conflicts |
 | After | Key comparison, total and reference checks at one boundary |
 
-Arrange a stable snapshot or pause writes for the exercise. Include parents and required references, then verify that every original key resolves to the expected full value. Compare the aggregate as a second check. Matching totals alone would miss a swap of owners.
+Keep the original read authority until verification succeeds. Define how to resume and classify unexpected destination rows. Matching aggregates are a secondary check and do not prove that data stayed under the correct keys.
 
-> Agent brief | Sketch how to keep reads on the original source until verification succeeds. Include a stop condition for unexpected destination rows and a procedure for resuming after interruption.
+## Storage | Check physical keys per adapter
 
-## Transfer | Adapt to another medium
-
-The filesystem adapter in `fjellgrunn/rust-lib-fs` derives a sharded file path from the full key token. A local registration number alone would put two teams in the same file. The record body still carries the full key so a reader can check it against the requested identity.
+The separate `rust-lib-fs` adapter derives a sharded file path from the complete key token. It stores the full logical key in the body for identity checks. The adapter assumes a trusted directory and cooperating writers.
 
 @ Full key / Both parents > Adapter / Local path > File / Full Item
 
-The adapter assumes a trusted local directory and cooperating writers. An object store exposes a different concurrency mechanism. Check the documented generation or version condition before promising conditional replacement there.
+An object store uses different write conditions, such as an object generation. Test duplicate create, stale replace and full-key readback against the chosen backend. The SQLite exercise does not establish filesystem or object-storage guarantees.
 
-> Agent brief | Compare the file and object storage guides. Choose one disposable location and specify tests for duplicate create, stale replace and readback under two different parents. Identify which test needs a real service.
+## PostgreSQL | Item and relational tables
 
-This book exercises the SQLite destination. Treat filesystem and object storage as separate adapter evaluations. A passing SQL test cannot establish their durability or permission behavior.
-
-## PostgreSQL | Choose the right representation
-
-PostgreSQL can hold Fjell Items in the adapter's own table. It can also host an application with existing account, statement and entry tables. These designs have different integration costs.
+The pinned `PostgresStore` uses an adapter-owned `fjell_items` table holding token, kind, owner and body. The owner index supports direct-child queries. This is distinct from mapping Items onto existing application tables.
 
 | Starting point | First implementation step |
 | --- | --- |
@@ -483,13 +387,11 @@ PostgreSQL can hold Fjell Items in the adapter's own table. It can also host an 
 | Existing normalized schema | Map keys to primary and foreign key columns. |
 | Existing read-only report | Project explicit fields from a view and test scope. |
 
-The pinned `PostgresStore` uses a table named `fjell_items`. Each row carries token, kind, owner and body. Its membership index helps find direct children. Initializing that structure will not teach a driver how to join pre-existing business tables.
+For a relational schema, specify unique constraints for the full identity and map references and event times explicitly. An adapter that initializes `fjell_items` does not write joins for existing account and entry tables.
 
-> Prompt for a design review | Given a synthetic table definition, show the unique constraint that separates entry zero under two owners. Where do event times and references round-trip? List fields that cannot yet be reconstructed.
+## PostgreSQL | Use one transaction handle
 
-## PostgreSQL | Borrow the transaction
-
-Enable the `postgres` feature in a separate integration project. The SQL crate's `PostgresStore` takes a mutable reference to a client implementing `postgres::GenericClient`. A transaction qualifies. Make its lifetime visible in the calling function.
+Enable the `postgres` feature in a separate integration project. `PostgresStore` borrows a mutable `postgres::GenericClient`. Pass a transaction when all writes need the same commit boundary.
 
 ```text
 Acquire one client
@@ -500,13 +402,11 @@ Acquire one client
 Read again through a fresh client
 ```
 
-If a second helper obtains another connection from a pool, its work can fall outside the transaction. Ask the agent to trace the handle all the way to each write. Add a deliberate failure between two changes and confirm that neither becomes visible.
+Ensure each helper uses that handle rather than acquiring a different pool connection. Inject failure between two writes and verify neither is visible afterward. Record server version, isolation and errors. SQLite conflict behavior is not evidence for PostgreSQL transaction behavior.
 
-Use a disposable database and isolated schema for these checks. Record the server version and isolation level. Repeat the conflict test and inspect the driver error on a serialization failure. A different engine can reject the transaction earlier than SQLite does.
+## Application example | Run the PostgreSQL demo
 
-## Service | Run a real application
-
-The companion project `fjellgrunn/example-rust-react` connects a Rust service and a React statement view to PostgreSQL. Use a fresh directory with Docker Compose v2, Git, Node.js 24 and the Rust toolchain. These commands start a local database and serve synthetic data.
+The companion `fjellgrunn/example-rust-react` project supplies a Rust service, PostgreSQL storage and a React statement view. Use a fresh checkout with Docker Compose v2, Git, Node.js 24 and Rust. Follow its local synthetic setup.
 
 ```sh
 git clone https://github.com/fjellgrunn/example-rust-react
@@ -518,13 +418,11 @@ npm --prefix web run build
 cargo run --locked
 ```
 
-Open `http://127.0.0.1:4317/`. Record the checkout revision with your observations. The hosted browser preview uses an in-memory fixture, so use the local stack for a persistence test.
+Open `http://127.0.0.1:4317/`. The hosted preview uses memory and does not verify persistence. Record the local source revision. Stop the server and run `docker compose down` when finished. The volume remains for later runs.
 
-Stop the server with Ctrl+C and run `docker compose down` when finished. The volume keeps your data between sessions. On a subsequent run read the current revision before interpreting an edit.
+## Application example | Read a REST Item by full key
 
-## Service | Trace a REST read
-
-Leave the local application running. In another terminal, use the demo header and address one entry by its account, statement month and local number. The service binds a fixed demo principal to account `acct-7`.
+With the local companion service running, bind the demo principal to account `acct-7` and identify an entry by account, statement month and numeric local ID.
 
 ```sh
 root=http://127.0.0.1:4317/api/accounts
@@ -532,16 +430,11 @@ path=acct-7/statements/2026-11/entries/0
 curl -fsS -H 'X-Fjell-Demo: ledger' "$root/$path"
 ```
 
-Look for a numeric primary key of zero, a statement location and an account location. The amount is −1250 minor units. This ledger records a purchase with a sign. The simpler fixture used earlier recorded a positive amount.
+Expect numeric key zero, statement and account locations, and −1250 minor units for the purchase. Check account authorization, ID parsing and returned projection in `src/api.rs`, `src/data.rs` and `src/projection.rs`. The demo header is not production authentication.
 
-> Agent prompt | Trace the request from src/api.rs through src/data.rs to src/projection.rs. Identify the check for the account, the conversion of the entry number and the fields admitted to the public response.
+## Application example | Compare the GraphQL projection
 
-The demo header is a local guard. A deployed API needs a verified identity and a policy derived from it.
-
-
-## Service | Read the GraphQL projection
-
-Inspect `docs/schema.graphql` in the companion project. This selection requests just enough data to compare the ledger rows with a REST response. Send it as the query field in the JSON request shown in `docs/interfaces.md`.
+Use `docs/schema.graphql` and the request in `docs/interfaces.md` to submit this selection. The nested merchant can be absent or unavailable under the access policy.
 
 ```text
 query {
@@ -555,15 +448,11 @@ query {
 }
 ```
 
-A merchant may be absent. The service decides whether it can follow that reference. Asking for a nested field does not confer permission to see its target.
+Check GraphQL errors before comparing the result. At the same database state, find entry zero by full key and compare amount, category and revision with REST. Confirm the schema and selected response do not expose the internal memo.
 
-### Check your comparison
+## Application example | Submit a stale write
 
-Find entry zero by complete key. Compare the amount, category and revision at an unchanged database state. Check for GraphQL errors first. A successful HTTP exchange alone can contain a failed operation. Use the server schema to explain why an internal memo is outside this selection.
-
-## Service | Make two editors disagree
-
-Open the same local statement in two browser tabs. Read entry zero in each and confirm their revisions agree. Select REST in one and GraphQL in the other before making either edit. Keep the second form open with its original revision.
+Load the same entry revision in two clients. Commit one edit and submit the other using the original revision. The expected conflict prevents the second edit from overwriting the first.
 
 | Action | Expected observation |
 | --- | --- |
@@ -571,25 +460,19 @@ Open the same local statement in two browser tabs. Read entry zero in each and c
 | Submit a different category with the old revision | GraphQL returns the code `CONFLICT`. |
 | Read again through either API | The REST category survives and the amount is unchanged. |
 
-Use the sample requests in `docs/interfaces.md` to supply an explicit old revision if the UI has already refreshed. Reverse the transports and expect HTTP 409 for a stale REST edit.
+Use `docs/interfaces.md` to submit an explicit old revision if the UI refreshes. Reverse the transports and expect HTTP 409 for stale REST. Verify the winning revision from a fresh read. Keep unsaved form state distinct from confirmed data.
 
-> Agent brief | In the React view, locate the code deciding when to refresh a stale form. Propose a test that keeps the user's unsaved choice visible without presenting it as committed data.
+## Application example | Measure scoped reference reads
 
-## Service | Bound the cost of traversal
-
-The companion statement projection uses four scoped reads for account, statement, entries and a small public merchant directory. Two purchases can point to the same merchant. A resolver that fetches the merchant independently for each row would make read cost grow with the number of purchases.
+The companion statement projection uses four scoped reads for account, statement, entries and a small public merchant directory. It avoids one lookup for each repeated merchant reference.
 
 @ Statement / One scope > Entries / Shared merchants > View / Selected fields
 
-Loading a whole directory makes sense only while that directory is small and visible to the caller. If merchants become private, deduplicate the authorized reference keys and fetch them in bounded groups. Keep each permission decision visible in the test.
+Measure query count and rows read as entry count and distinct references grow. An entire directory remains appropriate only while it is small and visible to the caller. Otherwise fetch distinct permitted reference keys in bounded groups and preserve the projection.
 
-> Prompt for a performance test | Count store calls while doubling the entry count and keeping the merchant set fixed. Then vary the number of distinct merchants. Record rows read as well as query count. Compare the projected JSON with the prior response.
+## Runtime | Limit blocking database work
 
-A single query that returns a large unused directory can still be too expensive.
-
-## Runtime | Respect the blocking boundary
-
-The sample uses a synchronous PostgreSQL client from asynchronous handlers. Follow the `run` method in `src/data.rs`. It obtains a permit before entering `spawn_blocking`. The task owns that permit while it connects, runs the operation and finishes the transaction.
+The companion async handlers use the synchronous PostgreSQL client inside `spawn_blocking`. Its `run` method acquires a permit first. The blocking task owns the permit while it connects and completes the operation in a transaction.
 
 | Resource | What limits it |
 | --- | --- |
@@ -597,15 +480,11 @@ The sample uses a synchronous PostgreSQL client from asynchronous handlers. Foll
 | Waiting for a database lock | A local lock timeout |
 | Running an SQL statement | A local statement timeout |
 
-The sample uses repeatable read. A caller who disconnects cannot infer that a running blocking task also stopped. An edit may commit after a browser abandons the request.
+The sample uses repeatable read. A disconnected caller cannot assume the task stopped or that the write did not commit. Inspect the committed revision before retrying. Budget connections and shutdown independently of request timeouts.
 
-> Claude Code prompt | Trace who owns the permit, client and transaction when the awaiting task goes away. Create a diagram of the possible outcomes. Propose a way to reconcile the saved revision before repeating the command.
+## Runtime | Verify the build target
 
-For a real service, budget database connections and shutdown time independently of the request timeout.
-
-## Runtime | Name the compilation target
-
-An agent may see the same roster in a browser and a native binary and assume the database client can run in both places. Divide the program at the first operation that needs an operating system service.
+Keep native database access on the server. Check which Cargo features and targets compile shared domain code and which artifacts run in the browser.
 
 | Work | Where to test |
 | --- | --- |
@@ -613,30 +492,22 @@ An agent may see the same roster in a browser and a native binary and assume the
 | Open SQLite or connect to PostgreSQL | A native process with that driver |
 | Load a Wasm module and display rows | The browser with the deployed assets |
 
-A host `cargo check` cannot exercise the browser loader. A WebAssembly build alone cannot show whether the server serves the binary from the correct path or whether the JavaScript glue agrees with it.
+A host `cargo check` does not exercise a browser loader. A WebAssembly build does not show that the server serves matching assets. Verify requested asset paths, response types and rendered data in a clean browser when that target is part of the application.
 
-> Agent brief | Inspect the example's actual target and feature graph. Call the query from a clean browser session. Capture the requested asset paths, response types and visible result. Distinguish a load failure from a valid empty list.
+## Verification | Compare portable batch results
 
-## Review | Compare three implementations
-
-Return to the books checkout and open `examples/rust`. Run the Rust batch through the answer checker used by the other two language editions. This requires Python 3.11 or later. Stop if either command fails.
+Run the Rust program and the shared Python checker from `examples/rust`. Use Python 3.11 or later. Inspect either command's failure before interpreting the result.
 
 ```sh
 cargo run --quiet --locked --bin batch > answer.json
 python3 ../check_answer.py answer.json
 ```
 
-The checker validates twelve positions across the two grants and the zero-value case. A JSON Boolean, a string containing digits or an unexpected property fails the check. An extra internal field is a public contract change even when every displayed amount is correct.
+The checker covers twelve positions, including two grants and the zero amount. It rejects wrong types and extra properties. Pair output checks with the read trace because matching JSON does not prove correct authorization. Remove the generated answer file afterward.
 
-### State the limit of that evidence
+## Verification | Check the Rust toolchain
 
-The same JSON can come from a constant, an unauthorized fetch followed by filtering or a correctly scoped lookup. Pair the black-box result with the read observations from `batch.rs`. Ask for that second kind of evidence in any translation of the code to another language.
-
-Delete the generated answer file after the exercise.
-
-## Review | Ask for a reproducible handoff
-
-An assistant can leave useful evidence for a second agent without exporting the whole chat. Preserve the command, fixture revision, observed output and what remains uncertain. From `examples/rust` run these checks after reviewing the proposed patch.
+From `examples/rust`, run the formatter, lints and tests with the recorded Rust toolchain and pinned dependencies. Record command exit statuses and any untested resources.
 
 ```sh
 cargo fmt --check
@@ -646,32 +517,26 @@ cargo run --quiet --locked --bin guarded
 cargo run --quiet --locked --bin transfer
 ```
 
-The local tests exercise synthetic inputs, including real SQLite connections. They do not start the companion server. Keep separate evidence for the HTTP request, the GraphQL response and any check of the React view.
+Local tests cover synthetic data and SQLite connections. They do not start the companion PostgreSQL server. The REST, GraphQL and React checks require that separate environment.
 
-> Fresh chat prompt | Review the attached patch without reading the previous agent's conclusions. Identify the strongest untested claim about storage or permission. Cite one line of code and design a failing example. Report only commands you actually ran and call out skipped services.
+## Exercise | Stop on the first read error
 
-A good handoff lets the next reviewer challenge a specific claim in minutes.
-
-## Exercise | Stop at the first failed read
-
-Finish the earlier exercise on partial failure. A request for A/0 succeeds with zero. B/0 must be denied without a read. A/1 encounters a backend failure. A/2 would be valid but must never run. Give the agent the existing `batch` signature and these inputs.
+Use grant A. A/0 returns zero, B/0 is denied, A/1 fails and A/2 must never run. Use a reader that records its complete keys and fails on its second actual call.
 
 ```json
 [["A", 0], ["B", 0], ["A", 1], ["A", 2]]
 ```
 
-> Paste into Claude Code or ChatGPT | Write one regression test for grant A. Use a closure that records full keys and fails on its second call. Keep production code unchanged. Demonstrate that a caller cannot receive a partial success. Explain how the test would catch both a forbidden read and an accidental retry.
+Assert the original error, no partial successful response and the exact call sequence. The position of an authorized call in that sequence differs from its position in the request list.
 
-Predict the keys that should reach the closure before running the answer on the next page. In particular, identify which request occupies position two in the call log. The position of a request in the original list can differ from its position among authorized reads.
+## Worked answer | Assert the failure and call order
 
-## Worked answer | Check the error and the trace
-
-The test `stops_at_failure` in `src/bin/batch.rs` injects a failure on the second actual read. It uses a recognizable test error to prove that `batch` preserves the original reason.
+`stops_at_failure` in `src/bin/batch.rs` injects a recognizable failure on the second actual read and checks that the caller receives the same reason.
 
 {{rs-short}}
 
-The binding `a` below holds the key for account A. Compare the entire call log including order.
+`a` is the account A key. Compare the complete trace, including order.
 
 {{rs-check}}
 
-Run `cargo test --locked --bin batch stops_at_failure`. A retry would add another call. Reading before checking permission would put B in the trace. Both mistakes can leave the returned error looking correct.
+Run `cargo test --locked --bin batch stops_at_failure`. A retry would add a call. A late permission check would put B in the trace even if the final error appeared correct.

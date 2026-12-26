@@ -7,11 +7,11 @@
   "distribution": {
     "name": "books",
     "channel": "reference",
-    "version": null,
+    "version": "0.4.0",
     "entry": "AGENTS.md"
   },
   "decision": {
-    "when": "Readers and coding agents need the same short path from a question to an executable claim. Pick the chapter that answers the current question.",
+    "when": "Find a versioned chapter and runnable example for an Item key, record operation or storage boundary.",
     "skip": "If the issue is solely a changed export, read the exact package declaration and its tests first.",
     "boundary": "Pin the edition and source revision together. A passage from an earlier edition cannot stand in for a current runtime check."
   },
@@ -20,7 +20,7 @@
       "scripts/lookup.py",
       "docs/routes.json"
     ],
-    "approach": "Run the local topic lookup with the selected question. Read only the relevant passage initially. Verify its command against the source revision in that edition and cite the chapter.",
+    "approach": "Run the local topic lookup, read the matching chapter and verify the operation in the pinned example before citing its result.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
   },
   "exercise": {

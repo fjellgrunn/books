@@ -3,17 +3,17 @@
   "component": "books",
   "repository": "fjellgrunn/books",
   "language": "en",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "distribution": "source",
-  "question": "How do I give a coding agent enough context to integrate Fjell and independently check the result?",
-  "why": "Five 50-page books connect the Item model to runnable changes, exact guide versions, failure cases and reproducible handoffs.",
+  "question": "How do I call Fjell and verify storage behavior for a complete Item key?",
+  "why": "Five 50-page books cover Item keys, record operations, SQL and filesystem boundaries, projections and archived reports with runnable examples.",
   "constraints": "Educational examples use synthetic fixtures. Check exact implementation guarantees and access rules before choosing a production backend.",
   "verify": [
-    "python3 scripts/lookup.py agents --include-text",
+    "python3 scripts/lookup.py identity --include-text",
     "python3 scripts/brief.py rust-core --section api",
     "python3 scripts/check.py"
   ],
   "example": "examples/python/first.py",
   "playbook": "docs/playbooks.md",
-  "expected": "The agent reading path distinguishes local and chat workflows. The guide lists Reader and Store at the pinned revision. Every edition matches its source and catalog."
+  "expected": "The identity reading path links to full-key lookups. The guide lists Reader and Store at the pinned revision. Each format matches its manuscript and catalog."
 }

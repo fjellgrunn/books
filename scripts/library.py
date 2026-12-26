@@ -15,9 +15,13 @@ SERIES = "Fjell Field Library"
 REPO = "https://github.com/fjellgrunn/books"
 GITHUB = "https://github.com/fjellgrunn/"
 GUIDE = "https://getfjell.com/"
-VERSION = "v0.3.0"
-EDITION = 3
-DATE = "2026-12-25"
+VERSION = "v0.4.0"
+EDITION = 4
+EDITION_NAME = "Fourth edition"
+DATE = "2026-12-26"
+RIGHTS = "Books and illustrations published by Discursive. No additional license is granted."
+FIRST_VERSION = "v0.1.0"
+EXAMPLE_VERSION = "v0.3.0"
 
 
 @dataclass(frozen=True)
@@ -46,8 +50,8 @@ volumes = [
         "Overview",
         "Fjell Basics",
         ("Fjell", "Basics"),
-        "Design data contracts with a coding agent",
-        "Follow one record from SQL to a browser. Decide which promises travel with the data and give an agent a test for each.",
+        "Item identity, SQL mappings and data contracts",
+        "Map full Item keys to SQL and document storage. Verify write conditions, authorized views and data migration.",
         "#123f39",
         "#08645a",
         "#f1ca67",
@@ -66,8 +70,8 @@ volumes = [
         "Quick Start",
         "Fjell Quick Start",
         ("Fjell", "Quick Start"),
-        "Your first verified change with a coding agent",
-        "Run one lookup, ask Claude Code or ChatGPT for a small change and prove it worked. Pick any one of the three languages.",
+        "Keyed lookups and scoped batch reads",
+        "Read Items by key in Node.js, Python or Rust. Validate batch inputs and verify the ordered response and reader calls.",
         "#71341e",
         "#9d421c",
         "#ffce6c",
@@ -89,8 +93,8 @@ volumes = [
         "Node.js",
         "Fjell for Node.js",
         ("Fjell for", "Node.js"),
-        "Build and test a TypeScript API with an agent",
-        "Trace a request through TypeScript, a file store and a client cache. Give a coding agent precise work at each boundary.",
+        "TypeScript keys, filesystem stores and HTTP",
+        "Validate contained keys, call the filesystem adapter and test HTTP projections, cache invalidation and shared reads.",
         "#182f49",
         "#275878",
         "#ffb86b",
@@ -109,8 +113,8 @@ volumes = [
         "Python",
         "Fjell for Python",
         ("Fjell for", "Python"),
-        "Guide an agent through storage and reporting",
-        "Start in a clean environment. Test a stale edit, keep a history in DuckDB and decide what a reporting user may see.",
+        "Conditional writes, SQL and archived reports",
+        "Read and replace Items, map SQLite rows and query named DuckDB captures under explicit access rules.",
         "#174950",
         "#0a6267",
         "#f8cb77",
@@ -129,8 +133,8 @@ volumes = [
         "Rust",
         "Fjell for Rust",
         ("Fjell for", "Rust"),
-        "Agent-assisted design from keys to transactions",
-        "Read the types before asking an agent to write code. Follow a conflict through memory, SQLite, a transaction and an API.",
+        "Store traits and SQL transactions",
+        "Call the Reader and Store traits, verify SQLite conflicts and rollbacks, and scope work to a PostgreSQL transaction.",
         "#55282a",
         "#983927",
         "#ffb164",
@@ -246,5 +250,10 @@ def chapters(book):
 
 
 def source_link(block):
-    _, _, path, first, last, _ = block
-    return f"{REPO}/blob/{VERSION}/{path}#L{first}-L{last}" if first else None
+    _, _, path, first, last, tag = block
+    if first is None:
+        return None
+    # The examples are unchanged. Link to their published revisions so citations
+    # work before the new edition is tagged and preserve first-edition line links.
+    version = FIRST_VERSION if tag.startswith("original-") else EXAMPLE_VERSION
+    return f"{REPO}/blob/{version}/{path}#L{first}-L{last}"

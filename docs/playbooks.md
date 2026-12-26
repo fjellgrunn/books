@@ -1,6 +1,6 @@
-# Choose one check
+# Reference and verification routes
 
-Run `python3 scripts/lookup.py` in the checkout root. Pick one topic, for example `python3 scripts/lookup.py identity --include-text`. This reads local files and returns the matching pages and source lines.
+Run `python3 scripts/lookup.py` from the fourth-edition checkout root. Use `python3 scripts/lookup.py identity --include-text` to return chapter text and cited source lines for the identity route. Substitute a topic below to locate other operations and tests.
 
 | Question | Topic | What to check |
 | --- | --- | --- |
@@ -17,9 +17,9 @@ Run `python3 scripts/lookup.py` in the checkout root. Pick one topic, for exampl
 
 Cite the book, edition and page. Say which checks you actually ran. Use the [optional exercises](advanced.md) for cross-language exchange, HTTP caching and two independent SQLite writers. The short examples use synthetic data and do not establish production permissions, cache coherence or database isolation.
 
-## Agent workflows
+## Integration and optional agent exercises
 
-Use one path per question. With Python 3.11 or later, `python3 scripts/lookup.py agents --include-text` returns a small packet with chapter text, page numbers and source links. Replace `agents` with a topic below. Run `python3 scripts/brief.py` to identify available component references, then `python3 scripts/brief.py rust-core --section api` or the corresponding component and section.
+Use Python 3.11 or later. `python3 scripts/lookup.py agents --include-text` returns sections for optional coding-agent exercises. Run `python3 scripts/brief.py` to list the pinned component references. Use `python3 scripts/brief.py rust-core --section api` or select another component and section to check its API.
 
 | Topic | Question | Independent check |
 | --- | --- | --- |

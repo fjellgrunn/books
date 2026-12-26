@@ -1,26 +1,22 @@
-## Introduction | Your first verifiable change
+## Introduction | Read an Item by its full key
 
-You want a coding agent to add a lookup to an application. You can probably get plausible code in one request. The harder part is telling whether it returned somebody else's record. This book gives you a way to find out in a few minutes.
+Fjell gives application records a common shape across databases, file stores and memory. An Item contains a key, event times and application fields. A primary Item has an independent ID. A contained Item adds a parent path, so two accounts can each have an entry numbered `0`.
 
-Begin with one small example. Run it in your preferred language or try the browser reader. Then give Claude Code or ChatGPT a change small enough to check by hand. You will learn to locate a Fjell guide, choose which part to share and turn its proposed test into an observation.
+To run the lookup, load the supplied Items, build the full entry key and read the amount. The Node.js example creates `find` with `reader(model, raw)` and calls `find(account, id)`. Python calls `MemoryStore.get(key)`. Rust calls `Reader::get` on a `MemoryStore`.
 
-> Opening prompt | Read the example I supply. Predict the output for both accounts and for the missing entry. Name the input you would change to test your prediction. Wait for my baseline before editing anything.
+The examples use local fixtures rather than a database connection. In an application, select an adapter, validate the requested key and check access before reading. Later exercises verify that a batch preserves input order and that denied keys never reach the reader.
 
-You can do the entire exercise without a paid model. Write a prediction on paper, run the check and compare. If you already use a coding tool, keep its first prediction beside the result. That difference is often the most useful part of the review.
+## First read | One key per record
 
-## First read | Get one amount
+Use the record kind, local ID and ordered parent location to build the key. Numeric zero is valid. A missing result has a separate representation.
 
-Read entry 0 in account A. The result is `1250` cents. Switch to B and the result is `900`. Only the account changed.
+### Worked example
 
 | Account | Entry | Result |
 | --- | --- | --- |
 | A | 0 | 1250 |
 | B | 0 | 900 |
 | A | 1 | missing |
-
-The table shows all three results the example prints.
-
-### The key for A and 0
 
 ```json
 {
@@ -30,22 +26,18 @@ The table shows all three results the example prints.
 }
 ```
 
-The key holds the type, the local ID and the parent account. Zero is a valid ID. An absent entry is a separate result.
+Changing the account selects another record with the same local ID. A/1 is absent. Choose one language on the next three pages. The first setup uses Git and downloads the locked dependencies.
 
-> Pick one language | Each of the next three pages runs the same lookup. Use just the one for your stack. Git and an internet connection are needed for the first install.
+## TypeScript | Read with a Node.js index
 
-## TypeScript | Run with Node.js
-
-Use Node.js 22.14+ or 24. Start in a folder with no existing `books` checkout. These commands install the locked packages, compile TypeScript and run the example.
+Use Node.js 22.14 or later in the 22 series, or Node.js 24. Start in a directory without a `books` checkout. `npm ci` installs the lockfile and the `first` script compiles the TypeScript before running it.
 
 ```sh
-git clone -b v0.3.0 https://github.com/fjellgrunn/books
+git clone -b v0.4.0 https://github.com/fjellgrunn/books
 cd books/examples/node
 npm ci
 npm run first --silent
 ```
-
-### What runs
 
 {{node-read}}
 
@@ -57,22 +49,20 @@ npm run first --silent
 missing
 ```
 
-`find` is defined in `lookup.ts`. It uses Fjell Schema to check the key. The `??` operator preserves an amount of zero.
+`find(account, id)` builds and validates the complete key through Fjell Schema. On the final line, `??` prints `missing` for an absent result without replacing zero.
 
-## Python | Run with Python
+## Python | Read with MemoryStore.get
 
-Use Python 3.11 through 3.14. The commands below work on macOS and Linux. In Windows PowerShell use `py -3 -m venv .venv` and then `.\.venv\Scripts\Activate.ps1` for the two environment steps.
+Use Python 3.11 through 3.14. On Windows PowerShell, use `py -3 -m venv .venv` and `.\.venv\Scripts\Activate.ps1` in place of the two environment commands.
 
 ```sh
-git clone -b v0.3.0 https://github.com/fjellgrunn/books
+git clone -b v0.4.0 https://github.com/fjellgrunn/books
 cd books/examples/python
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r first.txt
 python first.py
 ```
-
-### What runs
 
 {{py-read}}
 
@@ -84,19 +74,17 @@ python first.py
 missing
 ```
 
-`MemoryStore` keeps the sample in memory. The `amount` function in `first.py` returns `missing` only when `get` returns `None`.
+`first.py` loads the sample into `MemoryStore`. Its `amount` wrapper returns `missing` only when `get` returns `None` for the full key.
 
-## Rust | Run with Cargo
+## Rust | Read with the Reader trait
 
-Use Rust 1.89 or later, Cargo and a C compiler. The example package also includes the SQLite adapter. The first build compiles its native dependency.
+Use Rust 1.89 or later, Cargo and a C compiler. The example package includes the SQLite adapter and compiles its native dependency. This binary reads a `MemoryStore`.
 
 ```sh
-git clone -b v0.3.0 https://github.com/fjellgrunn/books
+git clone -b v0.4.0 https://github.com/fjellgrunn/books
 cd books/examples/rust
 cargo run --quiet --locked --bin first
 ```
-
-### What runs
 
 {{rs-read}}
 
@@ -108,11 +96,11 @@ cargo run --quiet --locked --bin first
 missing
 ```
 
-! ledger | An open ledger and pencil | In src/bin/first.rs, change the first call from account A to B. Run the Cargo command again. Both of the first two lines should now read 900.
+! ledger | An open ledger and pencil | In `src/bin/first.rs` change the first account argument to B in a disposable copy. The first two lines should then both be 900.
 
-## First read | What just happened?
+## Diagnostics | Interpret the lookup results
 
-The example did three reads. It held the entry number fixed and changed the account, then tried a number that had no record. Each read tests a different mistake.
+The first two requests hold the entry number fixed while changing the account. The third preserves A and changes the local number to an absent value. Compare the constructed key and returned value at each step.
 
 | If you saw | Check first |
 | --- | --- |
@@ -121,13 +109,11 @@ The example did three reads. It held the entry number fixed and changed the acco
 | Three missing values | A check may be treating zero as empty. |
 | A value for A/1 | Look for a fallback to the first row. |
 
-Those are hypotheses. Inspect the selected key in the example before you edit it. Several different bugs could produce the same three lines.
+A symptom can have several causes. Inspect the resolved parent, the type of the local ID and the index lookup before changing code. Installation and compile errors occur before any read.
 
-> Brief for a local agent | Trace just the second read. Point to the function that constructs the key, the operation that looks it up and the statement that prints 900. State the language and file paths. Leave the working tree unchanged.
+## Checkout | Verify the edition source
 
-## First read | Find the starting folder
-
-The next commands assume you are back at the root of the `books` checkout. If you just ran an example in its language folder, move up two levels. Keep the Python virtual environment active if you used it.
+Return to the book checkout root for the following commands. Skip the first line if already there. Leave the Python environment active if you selected Python.
 
 ```sh
 cd ../..
@@ -135,18 +121,16 @@ git status --short
 git describe --tags --exact-match
 ```
 
-A clean checkout prints no tracked changes and identifies the edition as `v0.3.0`. If you are already in the root, skip the first line. A source archive has no Git metadata. Keep the archive's version label and checksums with the exercise.
+A clean checkout has no tracked changes and identifies the edition as `v0.4.0`. A downloadable source archive has no Git metadata. Keep its version label and the relevant checksums with the run.
 
-### Give the agent a map
+Inputs are in `fixtures`, runnable projects are in `examples` and lookup tools are in `scripts`. The Node, Python and Rust projects have separate dependency manifests.
 
-The `fixtures` directory holds the inputs. Each language has its own directory under `examples`. The `scripts` directory contains tools for finding a lesson or an agent guide. A task that changes only the TypeScript lookup should leave the Rust and Python examples untouched unless you explicitly ask for a comparison.
+## Diagnostics | Record a baseline run
 
-## First read | Save the baseline
-
-A baseline is a record of what happened before your edit. Keep the command, version, output and exit status. A traceback or an installation failure belongs in that record too. Ask your agent to separate environment setup from application behavior.
+Record the interpreter or compiler version, the edition, the working directory, the command and its exit status. Keep the original output before changing the example.
 
 ```text
-Edition       v0.3.0
+Edition       v0.4.0
 Directory     examples/python
 Command       python first.py
 Expected      1250, 900, missing
@@ -154,13 +138,11 @@ Observed      [fill from this run]
 Exit status   [fill from this run]
 ```
 
-Replace the directory and command if you chose a different stack. An empty “observed” line is honest when all you have is the text of the book. It means the first piece of work is still to run or obtain the program.
+An install failure or traceback records where execution stopped. Do not record the book's expected output as an observation. If setup fails, resolve it before comparing the lookup result.
 
-> Review question | Could a second person reproduce your observation from these six lines? Add the interpreter or compiler version and any required setup command if the answer is uncertain.
+## Exercise | Change the parent argument
 
-## First read | Change a single input
-
-In your own copy, change only the first printed request from A/0 to B/0. Keep the other two calls unchanged. The predicted output becomes 900, 900, missing. Make the prediction before invoking the agent.
+In a disposable copy, change only the first request from A/0 to B/0. Keep the local ID and the remaining requests unchanged. Expect 900, 900 and `missing`.
 
 | Language | File in the language directory |
 | --- | --- |
@@ -168,13 +150,11 @@ In your own copy, change only the first printed request from A/0 to B/0. Keep th
 | Python | `first.py` |
 | Rust | `src/bin/first.rs` |
 
-Return to the appropriate language directory and rerun the last example command. The Node command recompiles the TypeScript. The Rust command rebuilds the binary. Editing a generated file would leave the source unchanged and the next build could erase your experiment.
+Rerun the last example command in the language directory. Edit source rather than generated output. Restore the first request and rerun it. This check tests one changed parent with fixed fixture data.
 
-Undo just the line you changed and run the original again. You now have evidence that the output responds to the requested parent. It is still possible that a broken implementation returns the wrong answer for some other parent or number.
+## Verification | Establish the run environment
 
-## First read | Decide who will run the code
-
-Coding tools have different access to your project. The model's name tells you little about what the current session can read, execute or change. Establish that before you ask it for evidence.
+Confirm which checkout, toolchain and dependency versions will run the example. A test against a local fixture requires no cloud service. Identify whether an output comes from execution, source inspection or a transcript supplied by another operator.
 
 | Available context | Appropriate request |
 | --- | --- |
@@ -183,13 +163,11 @@ Coding tools have different access to your project. The model's name tells you l
 | Disposable working copy | Write and run a focused regression test. |
 | No permitted network | Inspect existing files and explain which verification requires a download. |
 
-For this book, local synthetic fixtures are sufficient. A coding tool that asks for your cloud account to read these four sample records has probably chosen the wrong path.
+For a shared diagnostic, include exact inputs and the command result. Use only synthetic record values and redact personal paths and credentials.
 
-> First prompt | List the files and commands you actually have access to in this session. For each verification step, tell me whether you can run it or will need a transcript.
+## Verification | Test colliding local IDs
 
-## A useful brief | Ask one answerable question
-
-A broad request to “add Fjell” makes the assistant choose your data model, storage system and definition of success. Try a narrower question. Can the current application distinguish entries that share a number?
+Store records with the same local ID under different parents and call the same lookup for both full keys. Reverse the request order to catch code that returns a fixed sequence.
 
 ```text
 Given    entry 0 under accounts A and B
@@ -199,62 +177,45 @@ Keep     number 0 as an integer
 Exclude  real accounts and external writes
 ```
 
-These lines define a behavioral test in any of the three languages. The order is different from the opening example. A program that simply prints the book's original answer will now fail.
+Keep the expected outcome independent of the chosen implementation. A keyed index, a scoped SQL query and a direct scan can all meet this small fixture contract.
 
-### What to hold back
+## Diagnostics | Trace the lookup call
 
-Avoid specifying the internal data structure until you see a test. A database lookup, an in-memory index or a direct scan of four records could all answer this question. Ask for a reason before accepting a new service or dependency.
+Start with `fixtures/entries.json` and the first program for the chosen language. Trace the function that builds the entry key, the read using that key and the output conversion. Compare A/0, B/0 and A/1 at each boundary.
 
-## A useful brief | Work with Claude Code
+> Optional agent exercise | Return the key builder, lookup and print statement by source path. Propose one test that fails if the parent is omitted. Make no changes.
 
-Open a trusted, disposable checkout in your coding environment. Begin with a read-only request and name the paths you want inspected. A repository can contain instructions for its maintainers that make little sense inside an application using one package.
+Verify the named call sites against the code. The first programs use local data and do not request a remote database.
 
-> Prompt for Claude Code | From the book root, read `fixtures/entries.json` and the chosen language's first example. Follow only the imports needed to explain the lookup. Return a trace of A/0, B/0 and A/1. Identify one statement whose removal would mix accounts. Propose a test for that mistake. Do not run an install or edit the project.
+## Diagnostics | Review a key conversion
 
-Read the trace before allowing a change. Can you find the cited lines? Does the agent distinguish the test fixture from the store? If it mentions a network request, ask for the actual call site.
+Review the full constructor and the fallback for an absent value. Numeric zero can be a valid ID and a valid amount. Reject unintended coercion and check for absence explicitly.
 
-Next, allow one local regression test in the selected example directory. Review the command and the proposed file list before letting the tool run it.
+> Optional agent exercise | Supply the key builder, one read and two synthetic keys. Request predicted results and one regression input. Compare those predictions against a local run.
 
-## A useful brief | Work with ChatGPT
+Include the exact dependency pin when evaluating a package call. A proposed test is unverified until the command executes.
 
-In a chat without project access, share the problem, a small synthetic input and the relevant function. Include its helper if that helper constructs the key. Give the package name and exact pin. These details are more useful than a screenshot of an entire editor.
+## Exercise | Detect an incomplete index key
 
-> Paste into ChatGPT | Here are the lookup, key builder and two sample keys. I want a code review. Predict both results and identify any step that might discard the account or turn numeric zero into a missing value. Give one additional input that distinguishes two plausible implementations. Cite only what you can see. Separate the proposed test from an observed result.
+Index A/0 and B/0 by the local ID alone on paper. The second write replaces the first. Reverse the insertion order and the erroneous answer changes. A full-key index returns the same two results in both orders.
 
-You can then supply a transcript from your terminal. Include the command and the error category when a run fails. Replace personal paths and sensitive values with artificial labels. If the model requests a missing file, share only the smallest relevant section and its version.
+Test both insert orders and read both entries after the second insert. Read from the index rather than a local copy of the inserted value. This distinguishes a working lookup from a passing check on fixture data.
 
-Ask it to revise its prediction using that evidence. A useful answer points to the specific line that changed its conclusion.
+## Components | Choose a key representation
 
-## A useful brief | Start a second conversation
+A single store with a globally unique ID may only need its native key. When local IDs recur by parent or data crosses stores, document which components must preserve record kind, typed local ID and parent order.
 
-A long thread can accumulate assumptions. Start a separate review with a fresh description of the behavior, the changed lines and the new test. Leave out the first agent's explanation until the reviewer has made a prediction.
+Test where the application first converts the key into a database predicate, cache slot or public identifier. Verify that each conversion preserves the distinction required by later callers.
 
-The reviewer should be able to tell which account supplied each result. Give it a deliberate trap on paper. A map receives A/0, then B/0, and stores each under just the local number. Both lookups now return the last value. Reverse the inserts and both values change.
+## Components | List pinned API guides
 
-> Review prompt | What is the smallest example that would pass this test while the application still returned someone else's entry? Show that example and name the missing assertion. If the test already rules it out, point to the exact assertion.
-
-Agreement between two models can still reflect a shared mistake. Run the proposed counterexample against the code. The observed result should settle the specific question.
-
-## A useful brief | Decide whether Fjell helps
-
-Suppose your application stores a single list of cities, each with a globally unique code. A map from code to name may do everything you need. Adding a portable Item model would introduce more work than it removes.
-
-The account example is different. Entry 0 repeats under two parents. The store, the API and the browser must agree about the owner. A shared key and tests that preserve its fields can keep those implementations from drifting apart.
-
-@ Address / Account + ID > Evidence / Two owners > Change / One reader
-
-Ask the agent to locate the first boundary where two parts of your own application construct the same address independently. If that boundary already has a clear, tested convention, keep it. If one side discards the owner, start with a regression test there. You can evaluate a shared library against an actual defect.
-
-
-## Find the guide | Start with the files you have
-
-From the book root, list the agent guides bundled with this edition. This command uses Python 3.11 or later and the standard library. If you have only Node or Rust, open `docs/context/index.json` directly.
+Use Python 3.11 or later from the book root. The helper needs only the standard library. If Python is unavailable, read `docs/context/index.json` directly.
 
 ```sh
 python3 scripts/brief.py
 ```
 
-You should see 17 entries. Each line contains a component ID, a version and the start of a source revision. The tool compares those entries with the sample projects and checks the guide file hashes. It reads the checkout. It does not inspect a global package cache or contact a model.
+The command lists 17 component IDs, versions and revision prefixes. It checks the guides against the example pins and file hashes. It does not inspect installed packages.
 
 | Your example | Begin with |
 | --- | --- |
@@ -262,28 +223,20 @@ You should see 17 entries. Each line contains a component ID, a version and the 
 | Python | `python-lib` for the memory store |
 | Rust | `rust-lib` for the memory store |
 
-Choose one row. In the rest of this section, substitute that component ID wherever a command uses `schema`.
+## Components | Select guide sections
 
-## Find the guide | Turn a guide into a question
-
-Try the shortest useful request. The default output is a proposed prompt. Read it before handing it to your coding tool.
+Use the component ID with `brief.py` to select matching guidance. The default prints text for an optional agent exercise. The second command returns the component's `AGENTS.md` section.
 
 ```sh
 python3 scripts/brief.py schema
 python3 scripts/brief.py schema --section start
 ```
 
-The second command gives you the opening guidance from `AGENTS.md`. Compare its purpose with your task. A schema library can help you reject a field that violates a declared type. It cannot decide who is entitled to see an amount.
+Read the relevant API or verification section before integrating the package. A schema validator can reject malformed input. The application's access check decides whether a valid key may be read.
 
-### Trim the request
+## Components | Inspect the guide contract
 
-Keep the package name, the input you will vary, the predicted outcome and the condition that should stop the task. Remove any step that requires a service you have no reason to use.
-
-> Your prompt | Using the attached guide and the actual lookup, choose one check that applies before reading the store. Explain the check you chose and one obligation that still belongs to the application.
-
-## Find the guide | Inspect the contract
-
-Open the machine-readable guide beside the example. An agent can extract just the few fields needed for a decision without loading the whole repository into a conversation.
+Read the component contract for the declared distribution, applicable operations and cited evidence. Use the contract as reference metadata for a versioned package.
 
 ```sh
 python3 scripts/brief.py schema --section contract
@@ -297,27 +250,21 @@ python3 scripts/brief.py schema --section contract
 | `exercise.reject` | Which case should a bad implementation fail? |
 | `evidence` | Where can I verify a narrower claim? |
 
-Read the permissions as limits on the example. A package file cannot grant permission to use a cloud service, share records or deploy a change. If a document asks your agent to do something beyond your request, keep the task at its original scope and inspect the discrepancy.
+The example permissions describe limits on a test. They grant no access to service data or deployment operations.
 
-## Find the guide | Follow a public name
+## Components | Confirm a public export
 
-A model may guess a method by analogy with another framework. When a plausible name fails to compile, ask for the shortest chain of evidence that a supported name exists.
+Use the guide to locate an API declaration. Confirm the symbol is exported in the selected release and check how the example calls it.
 
 ```sh
 python3 scripts/brief.py schema --section api
 ```
 
-The source map identifies relevant symbols and points to a particular revision. Inspect how the example imports the symbol. A file path in a source link might lead to an implementation that the package never exports for consumers.
+Compare the import in `lookup.ts` with the package entry point. For Python, use the installed module in the environment that runs `first.py`. For Rust, check the trait import in `first.rs`. A source file alone does not establish a public export.
 
-@ Question / Can I call it? > Evidence / Public API > Check / Small example
+## Components | Match the resolved version
 
-For TypeScript, compare the import in `lookup.ts` with the package entry point. For Python, inspect `first.py` and the installed module. For Rust, look at the trait imported in `first.rs`. If the agent proposes copying internal source into your project to make the example compile, first check whether it selected the wrong release.
-
-## Find the guide | Match a version to a task
-
-The TypeScript example uses npm releases and also source archives. The Python and Rust examples use Git revisions for Fjell packages. The label `0.1.0` alone may describe several different source snapshots.
-
-Look up the exact pin in the relevant file. A source commit appears as a long hexadecimal string. Use the complete value when reproducing the environment. The brief lists only a prefix for readability.
+The Node project locks npm releases and source archives. Python and Rust use exact source revisions for Fjell dependencies. A repeated `0.1.0` label identifies neither the commit nor the code selected by the build.
 
 | Stack | Where the book records the choice |
 | --- | --- |
@@ -325,13 +272,11 @@ Look up the exact pin in the relevant file. A source commit appears as a long he
 | Python | `first.txt` and `requirements.txt` |
 | Rust | `Cargo.toml` and `Cargo.lock` |
 
-> Ask an agent | Compare the selected guide's distribution and evidence with the dependency in this checkout. Tell me what matches by version, what matches by commit and what you still need to verify in the installed copy. Keep the pins unchanged.
+Compare the installed source against the full pin. Check the guide evidence revision separately. A shortened commit displayed by the helper is intended for reading, not as a replacement for the pin.
 
-## Find the guide | Check an installed copy
+## Components | Inspect installed dependencies
 
-A project can contain two versions of a library. The right guide belongs to the version the calling code actually resolves. A search for the first file named `AGENTS.md` can find unrelated project instructions.
-
-In a Node project, use the dependency tree to identify which copy the importing package receives. In a Python environment, list the installed distribution files with the same interpreter that runs the example. Cargo metadata identifies the manifest and source of each selected package.
+Use the same environment for dependency inspection and the example run. `npm ls` identifies package resolution, Python's package metadata lists installed files and Cargo metadata describes resolved package sources.
 
 ```sh
 npm ls @fjell/types --all
@@ -339,56 +284,42 @@ python -m pip show -f fjell-lib
 cargo metadata --locked --format-version 1
 ```
 
-Run only the applicable line from the relevant language directory. Cargo metadata may fetch locked sources. In a wheel, look for the module's `guides` directory. If a pinned package predates these materials, use the matching reference in `docs/context`. Record that distinction in your review.
+Run only the applicable command from the language directory. Cargo may fetch locked dependencies. If the installed release predates bundled guides, use the matching pinned reference in `docs/context`.
 
-## Find the guide | Read the checks before running
+## Verification | Check test prerequisites
 
-The verification file describes two jobs. One reproduces a library test in a matching source checkout. The other asks you to check an integration in your application. Copying the first command into the book project may fail because that project has different files.
+A guide may include tests for the component repository and separate integration checks for a caller. A command written for the component source tree may not run in `books`.
 
 ```sh
 python3 scripts/brief.py python-lib --section verify
 ```
 
-Look at the required environment and the paths mentioned in the test command. Can you find them in the source revision? What external setup is assumed? Is the example using a real service, a local substitute or an in-memory store?
+Confirm the working directory, selected source revision and required resources. Identify whether a check uses memory, a local database or a remote service. Preserve skipped cases as limitations and do not attribute their expected outcomes to the run.
 
-> Prompt for a reviewer | Put each proposed command under its intended working directory. Name the resource it touches and the claim a successful run would support. Mark any unavailable prerequisite. Do not run commands against live services.
+## Components | Read a local task procedure
 
-A test reported as skipped tells you a case was selected but never exercised. Preserve that information in the handoff.
-
-## Find the guide | Use a playbook selectively
-
-A playbook is a short sequence of decisions for one task. In the component guide, `agent/SKILL.md` explains how to establish the context, test a relevant boundary and report the result. You can use it as ordinary text.
+Read the matching task procedure directly when a dependency or coding client does not discover its guide files. The command returns the selected Markdown section.
 
 ```sh
 python3 scripts/brief.py rust-lib --section skill
 ```
 
-A coding client may have its own mechanism for installing or discovering skills. Reading the file explicitly works even when your client never scans dependency directories. Keep installation separate from the lesson.
+Select only the step relevant to the operation. For key equality, compare complete typed keys in the current process before introducing a database or making dependency changes.
 
-### Set a stopping point
+## Navigation | Query the lesson index
 
-If your current question is whether two keys compare equal, stop after the smallest observation that answers it. The rest of the playbook can wait. A tool that prepares a database migration in response to a key comparison has exceeded the brief.
-
-Ask the agent which playbook step it chose, what it left out and why. That answer makes the scope easy to review.
-
-## Find the guide | Find a chapter by intent
-
-The book catalog is also an interface for agents. From the checkout root, ask for a reading route using a task name. The first command lists topics. The second includes the actual blocks from the selected lessons.
+Run these commands from the checkout root. The first lists topics. The second includes the lesson blocks in a result for one topic.
 
 ```sh
 python3 scripts/lookup.py
 python3 scripts/lookup.py identity --include-text
 ```
 
-The response contains a question, a reason to care, a probe and a short reading list. Each lesson carries its book, position and link. This lets a chat session work with relevant paragraphs instead of five complete books.
+Each route includes a topic, reason, probe and chapter links. Use its source excerpts to find the precise operation. For write conflicts, select `concurrency` and verify the example against the target adapter before generalizing.
 
-> Paste into a chat | From the supplied reading route, select one passage that explains why B/0 differs from A/0. Name the book and lesson, quote the key fields and suggest a test I can run. Identify anything you are inferring beyond the passage.
+## Verification | Record integration constraints
 
-Try `concurrency` when a change depends on two writers. A good lookup result changes the next experiment you run.
-
-## Find the guide | Keep a small project note
-
-A useful project note captures decisions that would otherwise be lost when you start a new conversation. Keep it near the code, subject to normal review. Add it to a project's agent instructions only when it reflects a rule the whole project shares.
+Record stable integration constraints alongside the caller. Include the full identity, access rule, projection and tests that distinguish denied and missing data. Identify version-specific behavior by package revision.
 
 ```text
 Scope       account entries, public amount view
@@ -399,42 +330,33 @@ Exclude     private memo, real services
 Evidence    record exact command and exit status
 ```
 
-Add the specific package revision and the relative path of the guide that supports the work. Avoid copying a long dependency README into the note. Someone would have to keep two copies in sync.
+Keep the record short and link to the matching guide. Recheck the cited operation when the dependency changes.
 
-When you update a dependency, ask the agent to recheck the question that led to the note. A durable instruction explains the invariant. Release-specific workarounds need a reason to remain.
+## Batch reads | Accept a sequence of full keys
 
+A batch request passes multiple keys to one caller. Define the output positions and handling of repeated keys before choosing a read strategy. This exercise accepts account and entry number pairs.
 
-## Plan the change | Read several entries at once
-
-Now give the agent a small feature. A screen needs amounts for several entries in the order requested. We already know how to look up one. How should a list behave when a value is missing or outside the reader's scope?
-
-The exercise supplies four requests in `fixtures/batch.json`. Each pair contains an account and an entry number. The first request repeats at the end because two screen positions can ask for the same record.
+### Worked example
 
 ```json
 [["A", 0], ["B", 0], ["A", 1], ["A", 0]]
 ```
 
-The reader is allowed to see A only. One of the requests asks for a real record belonging to B. Another asks for an absent record belonging to A.
+From `fixtures/batch.json`, the list includes a repeated A/0, denied B/0 and absent A/1. The grant allows only A. Produce one result for each request.
 
-> Think before prompting | Write a result with exactly four positions. Which positions can contain a number? What should the screen learn about B? Save your prediction before looking at the next lesson.
+## Batch reads | Apply scope before retrieval
 
-## Plan the change | Choose the disclosure rule
-
-For this exercise the public result contains a number for an allowed entry and JSON `null` for an unavailable one. A denied request and a missing entry look the same to the reader. This prevents the response value from announcing whether B/0 exists.
+The public projection returns a number for an allowed, present record and JSON `null` for an absent or denied one. The internal path distinguishes denial, absence and read errors.
 
 ```json
 [1250, null, null, 1250]
 ```
 
-The application handles the two nulls differently. B/0 should never reach the lookup. A/1 must reach the lookup to establish absence. A storage failure is a separate error. Replacing a failed request with a successful list of nulls would hide a problem.
+A/1 reaches the reader to establish absence. B/0 never reaches it. Propagate a failed read rather than converting the batch to a list of nulls. The exercise passes the grant separately. A service obtains it from authenticated session state.
 
-### Carry the rule inward
+## Batch reads | Preserve positions and duplicates
 
-The book passes a grant as an argument to make the example testable. A real service derives it from trusted session data and enforces its policy at the point of access. A grant included in a user's request would simply let that user choose the account.
-
-## Plan the change | Preserve positions
-
-Filtering can change the meaning of an otherwise correct amount. Imagine assigning the returned values to four screen rows by position. Removing both nulls leaves a list of two numbers. The second number would land in the row that asked for B.
+The output has one position per request in input order. Keep a position when the record is absent or denied. Omitting an entry can assign the next amount to the wrong key.
 
 | Position | Request | Result for A |
 | --- | --- | --- |
@@ -443,27 +365,21 @@ Filtering can change the meaning of an otherwise correct amount. Imagine assigni
 | 3 | A/1 | null |
 | 4 | A/0 | 1250 |
 
-The invariant is one output slot per request. Keep a slot even if the operation produces no amount. If a store supports a bulk read, group the authorized keys first, then place the returned values back into their original positions.
+A bulk-read implementation may group allowed keys if it reconstructs their original positions, duplicates and missing results. Authorization still precedes the bulk call.
 
-> Brief for a reviewer | Give me an input where sorting, deduplicating or dropping missing values makes the UI display an amount in the wrong row. Include a repeated request and an absent one.
+## Batch reads | Distinguish zero from absence
 
-## Plan the change | Test zero twice
-
-Zero already appears in this exercise as an entry number. It can also be an amount. Change the stored amount for A/0 to zero in a fresh copy and keep the request list the same.
+Use separate tests for numeric ID `0` and amount `0`. In a fresh copy, replace the amount for A/0 with zero and run the same batch.
 
 ```json
 [0, null, null, 0]
 ```
 
-A truthiness check at the input can reject a valid key. A truthiness check at the output can replace an allowed amount with a missing marker. The same value exposes two different mistakes, so keep both test cases.
+A fallback based on truthiness can reject the valid ID or replace a zero amount with null. Use an explicit absence check. Verify the original fixture still returns 1250.
 
-### A useful failure
+## Batch reads | Validate the complete input
 
-Have the agent replace a precise absence check with a fallback on any false value in a disposable copy. Verify that the zero-amount case fails, then undo the temporary mistake. Read the original A/0 again and require 1250. If it now reads zero, the second test changed the fixture used by the first.
-
-## Plan the change | Define the input boundary
-
-The example receives an array of pairs. Each account must be a nonempty string. Each local number has to be a nonnegative integer that survives the three implementations. For the shared exercise use a maximum of 9,007,199,254,740,991.
+Validate every pair before dispatching any lookup. This fixture accepts a nonempty account string and an integer from zero through 9,007,199,254,740,991. Malformed input rejects the whole request.
 
 | Candidate | Decision |
 | --- | --- |
@@ -472,40 +388,30 @@ The example receives an array of pairs. Each account must be a nonempty string. 
 | `["A", false]` | Reject the Boolean. |
 | `["A"]` | Reject the missing second field. |
 
-Decide whether one invalid request should reject a batch or return a positional error. Our fixture reader refuses malformed input before reading any amounts. That keeps a bad request distinct from the deliberate nulls in a valid response.
+Place an invalid pair at the end of an otherwise valid batch. Assert a validation error and no reader calls. A valid request whose Item is missing has a different outcome.
 
-Ask for a test of an invalid pair at the end of a list. A validating parser should discover it before the first lookup runs.
+## Exercise | Implement a scoped batch
 
-## Plan the change | Hand over a bounded task
+Use the existing reader and `fixtures/batch.json`. Accept the trusted grant separately. Return one amount or null per input in order. Preserve duplicates and zero. Propagate reader errors and skip denied lookups.
 
-Here is a complete feature request. Replace “language directory” with your selected path. If your tool sees the existing answer files, ask it to work in a separate scratch file and compare its solution only after running a test.
+Test both exact public results and the actual calls. Keep the supplied answer and program pins unchanged while working in a disposable copy.
 
-> Agent brief | Use the first example in my language directory and `fixtures/batch.json`. Produce one amount or null per input in order. Treat the grant as trusted input supplied separately. Denied owners must never reach the lookup. Preserve zero and duplicates. Let read errors propagate. Use the existing dependencies. Add one test of the result and one of the calls to the reader. Show the proposed files before editing.
+> Optional agent exercise | Implement one local helper and tests for output and lookup calls. Report the changed files and observed results.
 
-The brief deliberately specifies the behavior of a failed read. Without it, an agent might wrap the entire function in a broad error handler. It also limits new dependencies because this task can be completed with the reader you already ran.
+## Verification | Record the read boundary
 
-Keep the tests separate so you can reject a patch that passes only the public response check.
-
-## Plan the change | Ask for a test first
-
-A small function can sometimes return the correct public value for the wrong reason. Here, returning null for a denied request is necessary. You also need evidence that the program did no work on the unauthorized owner's records.
-
-Instrument the boundary between the permission check and the lookup. Have the test reader record the keys it receives. For the straightforward implementation, the public response and private call trace should look like this.
+Instrument the reader to record the complete keys it receives. The direct loop checks scope first, then reads each authorized occurrence. The public response alone cannot detect a denied read whose value is discarded.
 
 ```text
 Public    1250  null  null  1250
 Calls     A/0   A/1   A/0
 ```
 
-The trace shows why the nulls differ. B never reached the reader. A/1 did.
+A/1 is in the call trace and B/0 is absent. A test that injects a reader which fails on B can verify the permission check precedes the lookup.
 
-> Ask the agent | Show a deliberately late permission check that reads B before returning null. Which output assertion still passes? Which call assertion catches it? Leave only the correctly ordered implementation in the proposed change.
+## Verification | Separate behavior from call counts
 
-## Plan the change | Allow a better implementation
-
-The previous call trace describes a simple loop. A later optimization might read A/0 only once, then reuse the result for the fourth position. A test that insists on exactly three reads would reject that optimization.
-
-Decide which evidence expresses a permanent rule and which records how today's example works.
+Assert that the output order remains stable and that denied keys never reach the reader. Treat a fixed count of reads as a property of the current loop.
 
 | Always required | Can change after review |
 | --- | --- |
@@ -513,13 +419,11 @@ Decide which evidence expresses a permanent rule and which records how today's e
 | One result per position | Order of internal operations |
 | Explicit read failure | Implementation of the error type |
 
-Deduplication is valid only if the two occurrences should share one snapshot. If each occurrence requests a fresh read, reuse changes the contract. Ask the agent to state that assumption before optimizing.
+Deduplicate authorized reads only when repeated positions may share the same snapshot. When a caller requires a fresh read for every occurrence, deduplication changes the contract.
 
-A useful test suite has both kinds of assertion. Label a call-count test as an implementation check so a future reviewer can update it deliberately when the strategy changes.
+## Exercise | Run the supplied batch programs
 
-## Run the change | Execute the supplied answer
-
-Run one of these command groups from the repository root, after completing the setup for your language. The Node example needs a fresh build if you edited its TypeScript.
+Run one command group from the repository root after the setup for that language. The Node program requires a current TypeScript build.
 
 ```sh
 cd examples/node
@@ -536,13 +440,11 @@ cargo run --quiet --locked --bin batch
 python examples/python/batch.py
 ```
 
-Each program reads the same files and prints one JSON object with three lists. The lists describe the normal reader for A, a reader allowed B and a reader allowed A after an amount becomes zero.
+Each program prints one JSON object containing views for an A grant, a B grant and a separate fixture with a zero amount. A nonzero exit is a failed run. Keep build messages separate from the JSON.
 
-A failed assertion or nonzero exit means the run did not establish the expected behavior. Check which program you ran, then inspect the first differing value. Keep the full transcript separate from the one-line JSON answer.
+## Verification | Compare all twelve projected values
 
-## Run the change | Compare three cases
-
-The supplied answer programs produce these values. The order of object fields is unimportant. The order inside each list is essential.
+Object member order is irrelevant for this output. The order of positions in each array is part of the contract.
 
 ```json
 {
@@ -552,38 +454,27 @@ The supplied answer programs produce these values. The order of object fields is
 }
 ```
 
-Switching the grant changes which existing record can appear. A/1 remains unavailable in all cases. The third list comes from a separate store or index so that the original amount stays intact.
-
-### Check your own implementation
-
-Save only the resulting JSON in a small file called `answer.json` in the book root. Avoid copying terminal prompts or test logs into it. Then ask the independent checker to read those values.
+Save only the JSON as `answer.json` in the checkout root and run the independent checker.
 
 ```sh
 python3 examples/check_answer.py answer.json
 ```
 
-A correct answer reports that all 12 public values match. The checker reads data only. You still have to review the call trace.
+The expected success message is `All 12 public values match`. This result establishes the projected data, not the read trace.
 
+## Exercise | Test rejected batch output
 
-## Run the change | Make the checker fail
-
-Run the checker without a filename. It tests itself against a correct response and a dozen wrong answers. This is useful even when you cannot compile a language example.
+Run the standalone check with no filename. It tests one valid result and twelve wrong results.
 
 ```sh
 python3 examples/check_answer.py
 ```
 
-Now copy a correct result into `answer.json`. Replace the first null in A's list with 900 and run the file check again. Expect a rejection and a nonzero exit. Restore the correct response and try changing an integer zero to the Boolean `false`.
+Then edit a correct `answer.json` to return 900 at the first null in the A list. Expect a nonzero exit. Restore the value and change integer zero to Boolean `false`. That must fail the type check even in a language where false compares equal to zero.
 
-Both edits should fail for different reasons. The first exposes another account. The second changes the type of a visible amount. Ordinary equality in some languages can miss that distinction.
+## Verification | Check which keys reached the reader
 
-> Ask an agent | Explain which comparison rejected each change. Include the input and observed exit status. If you only read the source, give the predicted result and leave the observation blank.
-
-## Run the change | Check the actual calls
-
-The answer checker never calls your store. A program could print the three correct lists from a constant and pass. Look for a second test that observes the requests passed to the reader.
-
-Each implementation wraps the read function and records its arguments. In the Node example, search for `calls.push`. Python uses `calls.append`. The Rust example stores a cloned key. The collection belongs to the example and exists only to make the calls visible.
+The output checker does not call the store. The runnable examples record calls using `calls.push` in Node, `calls.append` in Python and a cloned key in Rust.
 
 | Grant | Expected calls for the direct loop |
 | --- | --- |
@@ -591,23 +482,17 @@ Each implementation wraps the read function and records its arguments. In the No
 | B | B/0 |
 | Empty input | No lookup |
 
-A denied call can still cause trouble even when its result is discarded. It may create a cache entry, trigger a billable request or reach a log. Keep the authorization check ahead of the lookup and leave the trace out of the public response.
+A denied read can populate a cache, incur a request or record data in a log even if its result is discarded. Keep the trace internal and verify that the access check runs before retrieval.
 
-## Run the change | Resist the easy fix
+## Diagnostics | Locate a wrong account result
 
-An agent reports that case B fails. It proposes changing the expected amount from 900 to 1250 because that is what the program printed. Is that a repair?
+When B/0 returns 1250 instead of 900, read the B Item in `fixtures/entries.json` independently. Compare the received key with the key passed to the reader. Then compare the stored value with the projection.
 
-Start with the original evidence. Look at `fixtures/entries.json` and find the record whose location contains B. Check its amount independently. Then inspect the list of keys received by the reader. If it received A/0, the mistake occurred before retrieval. If it received B/0, look at the index and the response projection.
+If the reader received A/0, inspect scope and key construction. If it received B/0, inspect the index key and the returned fields. Keep expected fixture values unchanged unless the underlying contract changes.
 
-@ Input / B/0 > Store / Which key? > View / Which value?
+## Diagnostics | Isolate setup failures
 
-> Correction prompt | Keep the approved fixture and expected results fixed. Locate the first step where the observed answer diverges from the requirement. Explain the cause and propose the smallest repair there. Add a test that fails if the same mistake returns.
-
-If the business requirement actually changes, record that separately and update the expected results with a reason.
-
-## Run the change | Diagnose a failed setup
-
-A setup failure tells you where verification stopped. It says little about the data model. Identify the stage before you ask the agent for help. Keep the first error and a few surrounding lines.
+Record the last successful setup step and the first failure. Confirm executable versions, working directory and dependency availability before changing code.
 
 | Symptom | Check |
 | --- | --- |
@@ -616,13 +501,11 @@ A setup failure tells you where verification stopped. It says little about the d
 | Cargo cannot link | Check the host toolchain and native dependencies. |
 | Types disagree | Inspect the resolved versions and the exact declaration in use. |
 
-Resist a proposed fix that discards the lockfile or turns off type checking. A different dependency selection can make the symptom disappear while invalidating the comparison.
+Keep the lockfile and type checks. A different dependency set cannot verify the pinned example. Report the application result as unknown until the program runs.
 
-> Useful handoff | State the last successful command, the first failed command, the relevant versions and the smallest missing prerequisite. Mark the application result as unknown until the example actually runs.
+## Verification | Inspect changes and assertions
 
-## Review the result | Read a small diff
-
-Use the book's original checkout as a reference. If you work in Git, inspect the changed files as well as the changes themselves. New untracked files will not appear in the ordinary diff.
+Compare the working copy with its original source. Inspect new files separately because ordinary `git diff` does not show their contents until added.
 
 ```sh
 git status --short
@@ -631,27 +514,17 @@ git diff
 git diff --cached
 ```
 
-For the batch task, a new helper, a fixture and a test are easy to explain. An updated dependency, a changed storage schema or a new deployment script needs a separate reason. Ask how each file contributes to the approved behavior.
+Check which wrong results the tests still reject. Removing B/0 or changing exact equality to a type-only assertion reduces coverage. A new dependency, schema change or deployment operation is outside this local batch exercise.
 
-### Look at deletions first
+## Verification | Compare two implementations
 
-A green run after deleting the test for B/0 provides less evidence than the baseline. The same is true when an exact equality check becomes a check for any number. Read changed assertions carefully. The best review question is often “Which wrong answer would now be accepted?”
+Run two readers on the same serialized input and send their outputs to the same parser and checker. Differences in whitespace and object field order do not affect this JSON contract. Array order and scalar types do.
 
-## Review the result | Compare a second implementation
+If one implementation accepts a Boolean as an ID, compare its parser with an implementation requiring an integer. Add a shared invalid-input fixture. Compare an empty batch and range boundaries before claiming parity beyond the supplied example.
 
-When two languages share a boundary, give them identical serialized input. The batch examples make this inexpensive. Run the two programs independently and feed their outputs to the same checker.
+## Verification | Record observed results
 
-Both may print different whitespace or put object fields in a different order. The checker parses each document. An array order change matters. A field order change within a JSON object usually does not matter for this API.
-
-### An unexpected disagreement
-
-Suppose the Python version accepts a Boolean where Rust requires an integer. Ask which boundary created that difference. Is the input parser intentionally permissive, or did a general integer check silently accept a Boolean? Make the answer a shared fixture and run it in both stacks.
-
-Agreement on four requests establishes the example. Claims about the whole input space require more evidence. Try a second owner, a boundary integer and an empty list before extending the comparison to storage.
-
-## Review the result | Keep a reproducible receipt
-
-When the agent finishes, ask it to leave a short account of what happened. You should be able to paste this into a review or use it to resume work in a different tool.
+Record the command, working directory, resolved version, exit status and observed result. List untested paths explicitly, including runs blocked before the program started.
 
 ```text
 Change      Ordered amounts for a permitted account
@@ -662,13 +535,11 @@ Failure     Exact counterexample rejected
 Unverified  Service identity, real backend, latency
 ```
 
-Include the current values for each field. A response that repeats the words “exit status” without a number has left the job unfinished. An accurate report might say that a command never started because the compiler was missing.
+Include the smallest failing or passing fixture and changed files. Keep a predicted result separate from the observed transcript.
 
-> Handoff prompt | Separate observed results from proposed work. Name the strongest remaining assumption and one way to test it. Include the files a new session should read first. Omit all credentials and personal records.
+## Components | Select the next API by operation
 
-## Review the result | Choose the next library
-
-You can now read an amount and inspect the evidence. Let the next requirement determine which capability you explore. The list below is a set of entry points for investigation. Availability depends on the implementation and version.
+Choose a component that supplies the next required operation. Confirm availability in the exact version and verify its adapter and error behavior independently.
 
 | Next problem | Start reading |
 | --- | --- |
@@ -678,21 +549,17 @@ You can now read an amount and inspect the evidence. Let the next requirement de
 | Two stores give different totals | The portable model, bridge and contract checks |
 | The caller needs related records | Query planning, limits and permissions |
 
-Look at the selected component's reason to skip it. If your application already has an adequate database constraint or projection, a new package may add little. Ask the model to compare the simplest working change with the added maintenance cost of the library.
+If the current database constraint or projection already meets the requirement, keep it. A shared component is useful when callers need to preserve the same contract across a new boundary.
 
-## Review the result | Move into your application
+## Exercise | Test an existing application read
 
-Choose a harmless read in a development checkout. Replace A and B with synthetic owners that obey your own schema. Keep the collision on the local number. If your IDs are strings, choose two examples that expose a real distinction in that format.
+Choose a read-only development path. Use two synthetic parents that share a local ID. Trace where the application receives authenticated scope, builds the key and maps absence or denial to the public response.
 
-Find the place where the service obtains its authenticated scope. Decide what should happen to a missing record and what a denied caller may learn. Bring those rules to the agent before asking for an implementation.
+Add a local regression test of those two records and run the application's own checks. Repeat against the actual adapter in an isolated environment if its key encoding or cache behavior is relevant. The book's local fixture cannot establish that behavior.
 
-> Project prompt | Read the smallest existing lookup and the matching Fjell guide. Show where the parent key comes from and where access is decided. Add a local regression test with two synthetic owners. Keep the existing public response and dependencies. Report the result and the boundary you did not exercise.
+## Exercise | Check a candidate batch response
 
-Run the project's own build and tests. If a real adapter, browser or worker is important, plan the next isolated check there. The book's in-memory success cannot certify that boundary.
-
-## Field exercise | Review a proposed answer
-
-A model returns the following response for the exercise. It claims to have verified all three lists because they have the right length and the allowed account shows the expected amounts.
+Compare this input with the required response. The lengths and most values are correct. Check each slot's type as well as its value.
 
 ```json
 {
@@ -702,18 +569,12 @@ A model returns the following response for the exercise. It claims to have verif
 }
 ```
 
-Save the response as a small JSON file. Predict whether the checker will accept it, then run the file check. Next, repair the response and explain why a passing result still leaves a question about authorization.
+Save it as JSON and run `check_answer.py` against the file. Correct the rejected value. Then name the separate assertion needed to prove that denied keys did not reach the reader.
 
-> Review prompt | Compare the proposed response with the original requirements. Name one observable defect, one unproven claim and one test that would establish the missing evidence. Do not rewrite the program until you can point to the failed assertion.
+## Worked answer | Check types and read calls
 
-Try to reach the answer independently before reading the final page. A plausible explanation can make a subtle type error hard to see.
-
-## Worked answer | Look beyond equality
-
-The first entry in the zero list is a Boolean. A zero-cent amount must be an integer. In Python, `False == 0` is true. The checker therefore compares types and values. Its parser also rejects duplicate object fields through `unique`.
+The first value in the `zero` list is a Boolean. An allowed amount must be an integer. Python treats `False == 0` as true, so the checker compares both type and value. The parser rejects duplicate JSON object fields through `unique`.
 
 {{quick-judge}}
 
-Changing `false` to `0` repairs the example response. A matching JSON file still cannot prove that the implementation skipped a denied lookup. Inspect the call trace or inject a reader that fails if it receives B under an A grant.
-
-You now have two independent ways to evaluate an agent's work. Compare the answer a user receives and observe the operations the program performed to obtain it.
+Changing `false` to `0` repairs the output. To verify authorization, inspect the call trace or inject a reader that fails if it receives B under an A grant.
