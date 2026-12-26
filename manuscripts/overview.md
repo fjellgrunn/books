@@ -1,39 +1,29 @@
-## Introduction | What an agent needs to know
+## Introduction | Database records and Item keys
 
-A database row, a document in a bucket and a line on a screen can all describe the same payment. How can you tell whether the right payment survived the trip? Ask that question before you ask a coding agent to write an adapter.
+Fjell defines a record model for applications that read and write databases, document stores or files. An Item contains a typed key, event times and application fields. Use a `PItem` for independent identity and a `CItem` when the record's identity includes a parent path.
 
-Fjell gives a record a portable identity. We will work out what that buys us by taking one account entry apart, then by putting a player on two teams. The roster exposes a distinction the account cannot show on its own. The person, the membership and the public view of that membership have different lifetimes.
+Call the chosen adapter with the complete key. For example, the Python memory store reads with `MemoryStore.get(key)`. This volume starts with the equivalent SQLite mapping. Bind the account ID and entry ID in `SELECT`, then decode the JSON Item. The SQLite code uses `sqlite3` directly and requires no Fjell package.
 
-You can read straight through or run the two Python exercises with SQLite. Neither needs a cloud account. Bring the results to Claude Code or ChatGPT and use this opening request.
+The database enforces physical uniqueness and owns committed state. The adapter translates keys and operations. The application supplies authorization, conflict policy and the fields returned by each view.
 
-> First prompt | Identify the record, the person allowed to see it and the smallest wrong answer that could look right. Tell me which assumption needs my decision before you write code.
+## First read | Primary and contained Items
 
-The rest of the book turns that request into tests for a data model, a storage adapter and a migration.
+A `PItem` key contains a kind and a primary ID. A `CItem` key adds the ordered parent locations required to identify the record. A reference to another Item may be stored as a field without becoming part of the containing record's key.
 
-## First read | What is an Item?
+### Worked example
 
-Can you ask a coding agent to move a record from a table to a browser and know the right customer will see it? Start with two rows that expose a wrong answer.
+Account A is a `PItem` of kind `account`. Its entry 0 is a `CItem` of kind `entry`. The same local entry ID is valid in B.
 
 | Account | Entry | Cents |
 | --- | --- | --- |
 | A | 0 | 1250 |
 | B | 0 | 900 |
 
-To read 1250, ask for entry 0 in account A. Asking for entry 0 alone matches both rows.
+Lookup by `0` alone matches both records. Lookup by the complete key for A returns 1250 cents. Event times and the amount are Item data and are not part of the key.
 
-An Item holds a key, event times and your fields. The key lets each store recognize the same record.
+## Structure | Key fields and parent order
 
-A `PItem` has its own key. Account A has the type `account` and the ID `A`.
-
-A `CItem` needs its parent's key as well. Entry 0 belongs to an account. Change the account and you select a different entry.
-
-@ Account / A > Entry / 0 > Cents / 1250
-
-> When this helps | We will trace this lookup, design a team roster and test a migration. A database constraint may already suffice for one table and one reader.
-
-## Structure | Read a key
-
-Here is the complete key for entry 0 in account A. You can store it as JSON.
+The portable entry key serializes the record kind as `kt`, the local ID as `pk` and the ordered parent array as `loc`. Each parent supplies its kind and its location ID `lk`.
 
 ```json
 {
@@ -50,39 +40,31 @@ Here is the complete key for entry 0 in account A. You can store it as JSON.
 | loc | The parents, starting with the nearest |
 | lk | A parent's ID |
 
-Changing `"A"` to `"B"` selects the 900-cent entry. Keep the number `0` as a number. The string `"0"` is a different ID.
+Match both the type and value of each ID. Numeric `0` differs from text `"0"`. If the parent is a statement within an account, list the statement before the account. A separate merchant reference belongs in the payload.
 
-### More than one parent
+## Storage | Map the Item key to SQL
 
-If entries belong to a statement within an account, list the statement first and the account second. Add a merchant as a separate reference if it has its own identity. Check access to it separately.
-
-## Storage | Use the same key in SQL
-
-Use two columns for the entry key. The database can then reject a second entry 0 for A and still accept entry 0 for B.
+Use a composite primary key for the account ID and the entry ID. The listing uses a SQLite `STRICT` table and stores the full JSON document in `body`.
 
 {{sql-create}}
 
-This example keeps each complete Item as JSON in `body`. Both key columns come from the same document.
-
 {{sql-save}}
 
-> Scope | This mapping assumes one parent, a text account ID and an integer entry ID. The table contains only entries. A shared table also needs a way to distinguish record types.
+Derive the columns and body from the same validated Item. This table implies the record kind and accepts one text parent ID and one integer entry ID. A shared table needs an explicit kind discriminator and a mapping for each supported key shape.
 
-## Retrieval | Read the document back
+## Retrieval | Bind the complete SQL key
 
-Include both columns in the query. The question marks are parameters. The example supplies account A and the number 0.
+Bind account and entry as separate parameters. The question marks are SQLite placeholders. This query reads the body for exactly one physical key.
 
 {{sql-select}}
 
-Dropping the account from the query gives two matches. Taking the first one can return someone else's data.
-
 {{sql-count}}
 
-The example checks the entire returned document, including its key and timestamps. It also checks that B's entry is still 900 and A's entry 1 is absent.
+The second query omits the parent and counts two matches. The program also compares the decoded Item including event times, verifies the value for B and checks that A/1 is absent. An SQL execution error is outside the missing-row case.
 
-## Operations | Create, read, update, delete
+## Operations | Store operations and authorization
 
-The key identifies the record. The store determines which operations it can perform safely.
+Translate a caller's intent into an operation with the required return and failure behavior. Enforce constraints at the write boundary, where the database can arbitrate concurrent requests.
 
 | Operation | Result to require |
 | --- | --- |
@@ -91,16 +73,16 @@ The key identifies the record. The store determines which operations it can perf
 | Update | Change 1250 to 1300 only if the stored version still matches the one you read. |
 | Delete | Remove the expected A/0. Keep B/0 intact. |
 
-! overview | Two routes across a river and a bridge | After copying data, read both keys again. A count of two cannot tell you whether their values were swapped.
+! overview | Two routes across a river and a bridge | Compare the decoded payload under each full key after a copy. Matching row counts do not detect exchanged values.
 
-> A key is not a permission | Get the allowed account from the signed-in session before reading the store or cache. Include account, view and access scope in the cache key. Invalidate affected copies after a successful change.
+> Access check | Resolve allowed scope before reading the store or cache. Invalidate affected views after a committed change.
 
-## Try it | Run the SQLite example
+## Exercise | Run the SQLite mapping
 
-Run the table and document checks with Python 3.11 or later and SQLite 3.37 or later. The script uses Python's standard library and a temporary in-memory database.
+Use Python 3.11 or later with SQLite 3.37 or later. The program uses a fresh in-memory database and no third-party package.
 
 ```sh
-git clone -b v0.3.0 https://github.com/fjellgrunn/books
+git clone -b v0.4.0 https://github.com/fjellgrunn/books
 cd books
 python3 examples/python/tables.py
 ```
@@ -113,43 +95,37 @@ B 900
 duplicate rejected
 ```
 
-The last line means the primary key protected the first row. Run the command again to start with a fresh database.
+The duplicate insert raises a constraint error. The check reads both original amounts from the database after the failed write. This program establishes the mapping and tests no remote adapter behavior.
 
-> Next step | The SQL example explains the mapping. To use a Fjell library, open the Quick Start or go directly to the Node.js, Python or Rust book. Each uses these same records.
+## Identity | Keys, revisions and projections
 
-## Identity | What stays the same?
+Compare logical identity with the full key. Compare write versions with the version or precondition defined by the authoritative store. Compare projected fields to tell whether a particular view changed.
 
-The account example gives you three different tests for sameness. Two requests refer to the same entry when their full keys agree. Two snapshots can have the same key and different amounts. Two screens can show the same amount for completely unrelated entries.
+A correction to a private memo can change the stored revision without changing the key or the amount in a public response. A projection comparison cannot verify a write to a field it omits.
 
-| Compare | Question it answers |
-| --- | --- |
-| Full key | Which thing am I looking at? |
-| Revision | Is my copy still current? |
-| Projected value | Did this particular answer change? |
+> Exercise | Change only a private field in synthetic data. Verify the stored revision and exact public response independently.
 
-Suppose you correct a spelling error in the private memo. The stored Item changes. The key stays fixed and a screen that displays cents may look identical. An agent that checks only the rendered amount could mistake a stale record for a successful update.
+## Identity | Independent records
 
-> Ask for evidence | Change only the memo. Identify which comparisons should still pass. Read the stored record and the public view separately, and show how you kept the memo out of the response.
+Use a primary Item when the ID remains valid across changes in related records. Select a stable ID issued within a documented uniqueness scope. A display label can change and may be shared by several records.
 
-## Identity | Choose a primary Item
+### Worked example
 
-Model a league in which a player can play for two teams in a season. Which record should carry the player's name? Begin by asking whether a change in enrollment would force a change in identity.
-
-A player keeps the same ID after leaving a team. In this model a player is a `PItem`. The key contains the kind `player` and the primary ID `p8`. Names change and two people can share one. A display name makes a poor address.
+The roster fixture models a player independently of the player's memberships. A release from one team leaves this key valid.
 
 ```json
 {"kt": "player", "pk": "p8"}
 ```
 
-A league can also have an independent identity. This choice lets the application refer to a player and league separately. It says nothing about who can edit either record.
+The example treats the league as independently identifiable too. The database must enforce the chosen ID scope. An ID issued by one club need not identify the same person elsewhere.
 
-### Check the premise
+## Identity | Contained relationship records
 
-If a club issues numbers that only make sense on its own roster, a club number cannot identify a player across clubs. Ask who issues the ID, how long it lasts and where uniqueness is enforced.
+Use a contained Item when a local ID is allocated within its parent. Put relationship attributes on that record. Keep the target's own key as a reference so multiple contained Items can point to it.
 
-## Identity | Give a membership a home
+### Worked example
 
-The player wears 12 for team A and 31 for team B. There is no single correct value for `player.jersey`. That field describes participation on a particular team during a particular season.
+The roster stores each membership under a team. Each membership keeps its own jersey and references the independently keyed player.
 
 | Team | Member ID | Player and jersey |
 | --- | --- | --- |
@@ -157,51 +133,45 @@ The player wears 12 for team A and 31 for team B. There is no single correct val
 | B | 0 | p8 wears 31 |
 | B | 1 | p9 wears 12 |
 
-Make the membership a `CItem` under the team. The number 0 identifies an enrollment within its parent. A uniform change updates the jersey on that membership while its local number stays fixed.
+Deleting A/0 must leave B/0 and the player intact. Compare both full keys after deleting one membership.
 
-The player key is a reference on each membership. A rename can be read through that reference without rewriting each enrollment.
+## Identity | Ordered parent paths
 
-> Design check | Remove A's enrollment on paper. The player, B's enrollment and the other player who wears 12 must survive. Ask the agent which foreign key, document delete or event could violate that rule.
+A parent may itself be contained. A complete key lists every parent location from nearest to farthest. Construct the path at the application boundary and validate the complete sequence before lookup.
 
-## Identity | Order the parents
+### Worked example
 
-In this model team A can recur each season. A season belongs to one league. The complete membership address therefore needs the team, the season and the league. The closest parent comes first in `loc`.
+The membership key includes team, season and league. A team ID can recur in a different season.
 
 {{roster-address}}
 
-A screen may navigate from league to season to team. The screen walks in the opposite direction to the array in this key. Build the key once at the boundary and let the rest of the code use that order.
+The fixture decoder rejects a reversed array. Reordering object fields has different semantics from reordering `loc` elements.
 
-> Make the error visible | Reverse the array in a copy and ask the decoder for a membership. A strict reader rejects the wrong order. Sorting the parents would destroy the distinction between two different paths. Sorting JSON object fields is a separate operation.
+## Identity | Changes to key fields
 
-## Identity | Trace a transfer
+A change to any key field addresses a different Item. If a move requires closing the original and creating or reusing the destination, define both outcomes in the write policy. Use an atomic operation when partial moves are invalid.
 
-A player moves from A to B halfway through a season. Should the application edit the team field on the existing enrollment? In our model the team appears in the key. Replacing it creates a different address.
+### Worked example
 
-@ Old team / Close A/0 > Player / Keep p8 > New team / Find B/0
+In the roster, a move from A to B preserves p8's player reference. B/0 already exists. Decide whether to reuse it or reject the move. If the application requires one active team per player and season, enforce that rule across teams. A per-team key cannot enforce it.
 
-The table already contains B/0 for p8. Creating it a second time is the wrong operation. The application must decide whether to confirm that membership, reopen a closed one or refuse the transfer. A library cannot infer league rules from record shapes.
+## Identity | Containment and reference indexes
 
-### Ask the domain question first
+A containment key supports lookup by parent. A separate reference can support the reverse query when the store has an index on that reference. Resolving the target may require another authorized read.
 
-May a player participate on both teams at once? If so, closing A might itself be a bug. If exclusivity is required, concurrent changes on two teams have to coordinate on something they share, such as the player and season. A unique constraint within one team cannot enforce that rule.
+### Worked example
 
-## Identity | Separate keys from references
+Find members of B by parent scope. Find every membership for p8 through an index on the player reference. Resolve the display name using the permitted player view. The membership remains the source for its jersey.
 
-Containment answers where a record is identified. A reference says which other record it mentions. A graph can traverse both relationships, so the distinction matters even when two queries return the same names.
+A SQL secondary index can serve the reverse query. A separately maintained document index needs a repair procedure and a documented delay after writes.
 
-| Question | Access path |
-| --- | --- |
-| Who belongs to B? | Select memberships under team B in this season and league. |
-| Where does p8 play? | Search a secondary index on the player reference. |
-| What name may I show? | Resolve a permitted player view for this audience. |
+## Mapping | Composite keys and foreign keys
 
-A table can index the player column. A document store might need a separate query index or a maintained list. That list has its own delay and repair policy. The membership remains authoritative for the jersey.
+Use a composite primary key when multiple columns identify the record. Scope every exact lookup to those columns. Index independent references separately for the queries that use them.
 
-> Ask an agent | Sketch both query directions. Identify the read that becomes expensive with ten thousand teams. Give a bounded alternative and describe how an enrollment change reaches the index. Keep player visibility explicit.
+### Worked example
 
-## Mapping | Put the key in columns
-
-Here is the roster's relational shape. League, season and team identify the parent. The membership number completes the primary key. The player ID can appear more than once.
+The roster schema uses league, season, team and the local membership number. The same player ID can appear in several rows.
 
 ```sql
 CREATE TABLE roster (
@@ -215,53 +185,39 @@ CREATE TABLE roster (
 )
 ```
 
-Reading down a row gives you the fields of a membership. Reading across the primary key gives you its path. The database checks uniqueness even when two writers try to insert the same address.
+This isolated table has no parent or player foreign keys. In a complete schema, reference the appropriate parent and player tables and test the deletion policy before enabling cascades.
 
-In a schema that also stores teams and players, add foreign keys to the actual parent and target tables. Decide what happens on deletion before enabling a cascade. The isolated exercise uses one table, so it cannot prove referential integrity across those other tables.
+## Mapping | Embedded and separate documents
 
-## Mapping | Design the document shape
+Embed contained records only when their size and write frequency fit the parent's limits. One read can return an embedded collection. Concurrent changes to different elements may still contend on one document or revision.
 
-An embedded array of memberships is convenient when the main request always reads the entire team. One document read gives the team and its roster together. Updating two different jerseys may now make both writers contend over the same document.
+Storing one document per contained record allows independent writes. Listing them requires a parent-scoped query, a stable order and a rule for records whose parent has been removed.
 
-A separate document for each membership gives you a smaller write boundary. To show the whole team you need a query and possibly several pages of results. You also need a way to notice a membership whose parent has disappeared.
+Persist the same stable local ID in either representation. Locate an embedded record by this ID rather than its array position.
 
-| Decision | Evidence to request |
-| --- | --- |
-| Embed the roster | Maximum team size, document limit and frequency of overlapping writes |
-| Store each member | Parent query, stable ordering and a check for orphans |
+## Mapping | Validate ID types during conversion
 
-Use the same logical key for both representations. An embedded array position can shift when a member leaves. Persist the member number inside the element and locate it by identity before making a change.
-
-## Mapping | Get the types across
-
-SQL often has one declared type per column. A JSON document can carry a string, a number or a Boolean in the same position. A URL segment starts as text. Moving between those media requires an explicit conversion rule.
+SQL columns have declared types. JSON preserves types and HTTP path components arrive as text. Validate the decoded value before converting it to a storage key.
 
 ```json
 [0, "0", false, null]
 ```
 
-Only the first value belongs in the roster's member number. A permissive conversion can turn several of the others into zero. In Python even a successful integer type check can admit a Boolean unless you distinguish it deliberately.
+The integer-key fixture accepts only the first value. A Python Boolean is an instance of `int`, so check its exact type before accepting it. Keep `0` when testing for absence.
 
-### Decide on a range
+The portable range used here is zero through 9,007,199,254,740,991. For larger integers, agree on a representation before passing the value to JavaScript. Precision already lost in a number cannot be recovered by serializing it as text.
 
-This exercise accepts integers from zero through 9,007,199,254,740,991. JavaScript can represent every integer in that interval exactly. A larger database key can travel as deliberately tagged decimal text under a different contract. Agree on that representation before the value reaches a JavaScript number, because rounding there can already have lost the original digits.
+## Mapping | Compare structured keys locally
 
-## Mapping | Compare structured keys
-
-For this narrow exercise, a deterministic JSON encoding makes a useful local map key. Sorting object fields removes one harmless source of variation. The order of every array remains significant.
+A local map can index a deterministic serialization of a validated key. Sort object fields if required by that local encoding. Preserve scalar types and the order of every array.
 
 {{roster-token}}
 
-The strings `"0"` and `0` remain different in the output. The encoded team is part of the result. Reversing the list of parents changes the result too. These properties matter more here than making the text compact.
+The Python helper distinguishes numeric and text IDs and retains the ordering of `loc`. It does not define a cross-language byte encoding. Use the selected adapter's documented encoding for filenames or database columns and test its collision handling separately.
 
-### Where the shortcut ends
+## Worked example | Round-trip SQL and JSON records
 
-Two languages may spell a number, escape a character or normalize text differently. A byte comparison between independent encoders requires an agreed format and shared test vectors. A JSON string also makes a poor raw file path. Slashes and path length have meaning to the filesystem. Keep this helper local to the Python comparison and choose the adapter's documented encoding for physical names.
-
-
-## Mapping | Verify a round trip
-
-The roster program creates a strict SQLite table, writes the three memberships and exports one JSON document per line. A second reader reconstructs the rows from that file. Run it in the book checkout.
+Verify conversion by reading a serialized export independently and comparing its records to the source under full keys. This program uses SQLite `STRICT` types and one JSON object per output line.
 
 ```sh
 python3 examples/roster.py
@@ -273,39 +229,29 @@ duplicate, missing, swapped and malformed rejected
 A/0 12, B/0 31, unauthorized read denied
 ```
 
-The event times in this particular export are fixed. Its reader checks that exact layout and refuses extra fields. It would reject a live roster with genuine event changes. To adapt it, first identify the fields a real migration must preserve and those it may legitimately transform.
+The fixture has three memberships referencing two players. The verifier checks the fixed event fields and rejects unexpected fields. It is not a general live-record decoder.
 
-> A task for Claude Code | Read `examples/roster.py` and the fixture definitions. Show me the exact line where an independent reader checks the written file. Predict the result of replacing the B jersey before that read. Make no changes yet.
+> Exercise | Change one exported value before the independent read. Identify the comparison that rejects it.
 
-## Mapping | Catch a convincing wrong answer
+## Mapping | Detect swaps and duplicates
 
-Imagine that an exporter swaps two jerseys. It writes three rows. It reports two players. The total of the jersey numbers is unchanged. Every check based on those totals can pass.
+Compare complete payloads by complete key. Swapping two field values preserves counts and their total. The verifier checks the association between each key and its payload.
 
 {{roster-compare}}
 
-Compare the whole payload under each complete key. Constructing a dictionary may silently discard duplicate keys, so compare lengths before trusting the resulting map. In this exercise the export order carries no meaning. A shuffled set of complete documents should pass.
+Indexing can collapse duplicates. Compare the map size with the input size before comparing it with the expected map. Input order does not matter for this test. If a contract requires a ranked response, compare an ordered result or verify persisted ranks.
 
-### Try the opposite rule
+## Storage choices | Write and read authority
 
-What if the output is a ranked lineup? Then the sequence is a business fact. Add a rank field with its own constraints or compare ordered lists. An agent should be able to tell you precisely which change in the requirement invalidated the original test.
+Specify which store accepts a correction and which stores only serve derived copies. A PostgreSQL transaction can commit the authoritative state. An export answers questions about a fixed snapshot. A browser response represents an authorized view at a particular fetch time.
 
-## Storage choices | Decide who owns a fact
+For each derived copy, document its refresh trigger, staleness limit and failure behavior. A timer schedules refresh attempts but cannot bound stale reads during an outage unless old state stops being served.
 
-A storage design starts with authority. Suppose the jersey is edited through a league administration system backed by PostgreSQL. A JSON export feeds a local report and a browser holds a roster for five minutes. All three media can answer a question, but only one accepts a correction.
+If another writer is introduced, define how both writers coordinate or resolve conflicts before accepting writes from both.
 
-| Location | Role in this design |
-| --- | --- |
-| PostgreSQL | Accept the edit and assign a new revision. |
-| Export file | Explain what the roster contained at a known point. |
-| Browser | Show an allowed view and indicate when it was fetched. |
+## Storage choices | Enforce create-only semantics
 
-Ask a coding agent to trace one corrected value through these locations. For each copy, write down the event or request that refreshes it. A five-minute timer bounds when a client tries again. It cannot promise successful delivery during an outage.
-
-> Review point | If a second writer appears, stop and choose how the two systems will agree on conflicting changes.
-
-## Storage choices | Translate the operation
-
-A common method name helps a caller express intent. It can also hide a material difference between two stores. Consider the promise “create this address exactly once if it is free.”
+Require the absence condition where the write is decided. A read followed by an unconditional save allows two callers to observe absence and both attempt a write.
 
 | Medium | Candidate enforcement |
 | --- | --- |
@@ -314,27 +260,21 @@ A common method name helps a caller express intent. It can also hide a material 
 | Filesystem | Claim the path with exclusive creation on a supported filesystem. |
 | Object store | Require an absent object generation on the write. |
 
-A separate read followed by an unconditional write has a gap. Two callers can both observe absence before either saves its value. Put the condition at the point that decides the write.
+Use the chosen backend's supported primitive. Exclusive file creation can prevent a duplicate name without guaranteeing complete content after a crash. Test the visibility of partial content and verify recovery separately from uniqueness.
 
-An exclusive open still leaves questions about incomplete content after a process crash. Ask how readers tell a finished upload from partial output and what happens during recovery. The table suggests mechanisms. Verify the chosen adapter's behavior with its actual driver.
+## Storage choices | Reconcile ambiguous commits
 
-## Storage choices | Compare write outcomes
-
-An API can return the same error text for very different states. A process can know a write failed before sending it. It can also lose the response after the database commits. The second case needs reconciliation.
+Distinguish a verified failure before commit from a lost response after a possible commit. A duplicate on retry proves the address is occupied but does not identify which request took effect.
 
 @ Request / Create A/0 > Store / Commit > Network / Reply lost
 
-Repeating a guarded create may now report a duplicate. That result proves someone owns the address. It does not tell you whether the original request succeeded.
+Persist an operation identifier and sufficient information to compare the requested operation. Where possible, commit the operation record and state change together. Return a prior result only after rechecking access. A repeated identifier with different input is a conflict.
 
-### Make retries observable
+> Exercise | Drop the first response after commit. Verify the stored value and confirm retry does not produce another notification.
 
-Associate a durable operation ID with the intended write and retain a way to compare its meaning. A repeated ID with different input is a conflict. A matching request can return the recorded result if the caller still has access.
+## Storage choices | Guard updates by revision
 
-> Test to request | Let the store commit once and drop the first reply. Repeat the request. Show the stored value, operation record and number of notifications. Explain what the application does if the operation history is unavailable.
-
-## Storage choices | Require the revision you read
-
-Two editors see jersey 12. One sets it to 14 while the other sets it to 17. If the product requires review of a stale edit, include a revision in the condition that guards the change.
+Use a precondition evaluated by the authority when a stale write must fail. This SQL sketch targets a separate schema containing a revision column. Bind values in production code.
 
 ```sql
 UPDATE membership_revision
@@ -344,92 +284,73 @@ WHERE league = 'L' AND season = 2026
   AND revision = 7
 ```
 
-This sketch assumes an extended table with a revision column. It is deliberately separate from the introductory roster table. A real application binds values as parameters.
+One affected row indicates a successful conditional update. Zero rows can mean stale revision, missing record or a failed scope condition. Recheck through an authorized read if policy permits distinguishing them. Wall-clock timestamps alone may not provide a unique or ordered revision.
 
-A single affected row is the successful path. Zero can mean a missing row, a conflicting revision or a scope restriction. Recheck through an authorized read when the distinction matters. Never treat a supplied timestamp as a reliable ordering device without understanding the clock and precision behind it.
+## Storage choices | Deletion and retained history
 
-## Storage choices | Decide what deletion means
+Define deletion independently for authoritative state, active queries and retained history. A hard delete removes the row. A soft delete requires every active query to filter the marker. A separate history may retain a limited view of prior state.
 
-An administrator removes a player from a roster. The public screen should immediately stop listing the membership. A historical result may still need to show who played an earlier match. One call to `delete` cannot answer both questions until you define the views.
+Test a current read, an authorized history read and an older import after deletion. Prevent delayed changes from reintroducing a removed Item. If deletion markers expire, document when replay is safe and how to reconcile older input.
 
-A hard deletion removes the authoritative row. A soft deletion keeps a marker and requires every active-membership query to honor it. A separate history may record just the facts needed for the earlier result.
+> Optional agent exercise | Propose a test that replays a stale update after deletion. Verify the Item is still absent without disclosing its history to a denied caller.
 
-| Test | Expected result under this policy |
-| --- | --- |
-| Current roster | A/0 is absent. B/0 remains. |
-| Authorized match history | Earlier participation remains visible. |
-| Delayed import | An older export cannot revive A/0. |
+## Reading data | Authorize cache hits
 
-Give the agent a late-arriving update as a counterexample. If the deletion marker expires before all copies can catch up, design a reconciliation rule for that interval. Include the team's retention requirements in the decision.
-
-## Reading data | Protect a warm cache
-
-A cache hit can skip expensive work. It must still respect today's access decision. The roster example receives an already determined set of permitted teams. It checks the scope before touching the cache.
+Apply current access checks before reading a cached value. This helper receives a precomputed set of allowed teams and serves the roster fixture's one integer field.
 
 {{roster-view}}
 
-The helper serves one integer and assumes every permitted reader sees the same jersey for a given membership. Its cache lives only for one demonstration. It has no freshness policy.
+The demonstration has no freshness policy. For application views, partition by full key and the relevant projection and access scope. Check revocation before reuse. Prevent old in-flight requests from filling a replacement session after logout.
 
-A real application may have private and public views of the same member. Include the relevant view and visibility scope in the slot. On logout, prevent earlier responses from filling a new session. For revocation, force a fresh decision before returning any cached data. Adding a user ID to a slot alone does not handle changed rights for that user.
+## Reading data | Invalidate dependent reads
 
-## Reading data | Invalidate a family of answers
+A committed update can change the detail response, filtered lists, sorted pages and aggregate results. Identify every cached query that depends on the changed fields.
 
-Changing one jersey can affect an individual entry, the roster sorted by jersey and a report of unused numbers. An agent that deletes only the entry's cached value may leave two believable but stale answers.
+A collection revision can separate old pages from new ones. Cache a page under the revision it read and let old generations expire. Invalidation may reduce hits for unchanged pages within that collection.
 
-| Derived answer | Dependency |
-| --- | --- |
-| Member detail | Full membership key and allowed view |
-| Team page | Team, sort order, page and revision |
-| Available numbers | Occupied numbers across that team |
+> Ordering check | Pause a list read, commit a change, publish the new revision and release the old read. Verify it cannot fill a slot for the new revision.
 
-A simple strategy gives the team a revision that changes with any roster edit. Include that revision when caching lists. Older pages then become unreachable and can expire. The tradeoff is a lower hit rate for unaffected pages.
+## Reading data | Order paginated results
 
-### Check the bad ordering
+Use a total order within the query scope and include all ordering fields in the cursor. A predicate on the first sort field alone can skip remaining rows with the same value.
 
-Start a list read. Commit the jersey change and publish the new revision. Deliver the old read last. Verify that its response cannot populate a slot under the new revision. Use a controlled pause in the test so that the ordering is reproducible.
+### Worked example
 
-## Reading data | Make a page reproducible
-
-A roster with two people wearing number 12 in different teams creates a tie. A query ordered only by jersey leaves the order of those rows undecided. If page one ends on 12, a filter of “greater than 12” can skip another match.
-
-Choose a complete ordering for the query's scope. For one season in one league, sorting by jersey, team and local number distinguishes the three memberships. A cursor must carry all three values or refer to equivalent server state.
+For a fixed league and season, order the fixture by jersey, team and membership number.
 
 ```text
 (12, A, 0)  (12, B, 1)  (31, B, 0)
 ```
 
-With one result per page, the next row after the first tuple must be the second 12.
+At page size one, the second row must still be a 12. Bind a cursor to its filters and authorized scope. To guarantee a consistent scan while rows change, read a fixed snapshot or document movement and repeat behavior.
 
-If rows change during a scan, a stable order alone cannot preserve a snapshot. Use a fixed snapshot when required or state how consumers handle movement and repeats. Bind a cursor to its filters and authorized scope. Test a page size of one, then try the same cursor under different team permissions.
+## Reading data | Batch referenced records
 
+A query for a page of 50 records followed by one lookup per reference can issue 51 store calls. Collect distinct permitted reference keys and use a bounded bulk read if the adapter supports it. Reassemble in the original record order.
 
-## Reading data | Budget the graph traversal
-
-A request for a team's roster asks for membership numbers, jerseys and player display names. The names live on players. A straightforward resolver can issue one query for the roster and another query for every person.
-
-For a page of 50 memberships, that is up to 51 reads at the application-to-store boundary. First collect distinct player keys, then use a permitted bulk read if the adapter supports one. Limit the batch size and rebuild the response in membership order. A player omitted by policy cannot simply shift the other names up one position.
+### Worked example
 
 @ Memberships / A/0, B/0, B/1 > Players / p8, p9 > Results / p8, p8, p9
 
-> Brief for an agent | Return the same ordered records before and after batching. Supply a missing player in the middle, repeat a player key and record how many store calls each query makes. Include the rule used for unavailable names.
+Test a repeated reference and a missing or denied reference in the middle. Verify the unavailable result stays associated with its original position. Measure the calls between the application and store.
 
-## Reading data | Keep the public view small
+## Reading data | Project allowed response fields
 
-The membership record contains a player ID that can link multiple teams. An anonymous spectator needs a jersey number. Returning the stored document gives every consumer a copy of that link and a reason to start depending on it.
+Build the response from an explicit allowlist. Check authorized scope before fetching protected data. A projection that removes known private fields can expose a new field added to the stored schema.
+
+### Worked example
+
+A public roster view may return just this field. The associated player reference need not be exposed.
 
 ```json
 {"jersey": 12}
 ```
 
-Build the response by naming allowed fields. If a private note appears in tomorrow's schema, an allowlist keeps it out of today's endpoint. A copy followed by deletion of known private fields has the opposite default.
+Apply the same visibility rule in REST and GraphQL. Add a synthetic private field and compare exact response and client cache fields, including error cases.
 
-### One rule, two protocols
+## Reading data | Classify read failures
 
-A REST route can return the view directly. A GraphQL resolver can expose the field through a type defined for that audience. Both must obtain the same access decision before reading protected data. Ask the agent to add a harmless synthetic field to the underlying fixture and compare exact response keys for both routes. Include the error path and any client-side store in that check.
-
-## Reading data | Explain a missing result
-
-“Missing” could mean an empty slot, a revoked permission, a stale replica or a failed connection. A caller may deliberately collapse some outcomes to avoid revealing that a record exists. The application still needs enough information to choose what happens next.
+Keep absence, denial, unavailability and invalid stored data distinct inside the application. The public API can intentionally map absence and denial to the same response when disclosure rules require it.
 
 | Internal outcome | Example decision |
 | --- | --- |
@@ -438,13 +359,11 @@ A REST route can return the view directly. A GraphQL resolver can expose the fie
 | Unavailable | Offer a bounded retry and label any permitted stale view. |
 | Invalid data | Stop the conversion and record a safe diagnostic. |
 
-Give the agent four fixtures with the same requested key. Ask it to show both the outward response and the internal action. A connection error that gets cached as “absent” can make a valid record disappear long after the connection recovers.
+Test the same requested key under each condition. A timeout must not become a persistent negative cache entry. Log stable error categories and a correlation ID without recording private payloads.
 
-Use stable error categories and a correlation ID in diagnostics. Raw requests and stored documents can contain fields the operator should never see.
+## Components | Select by operation and evidence
 
-## Selecting components | Start with a decision
-
-A coding model can generate a plausible implementation with too many dependencies if the task starts with a shopping list. State the behavior first. Then look for the smallest set of components that can establish it.
+Start with the guarantees the caller needs. A database constraint alone can enforce uniqueness on one physical table. Add portable keys and codecs when another implementation must preserve the logical identity.
 
 | Requirement | First place to look |
 | --- | --- |
@@ -454,11 +373,11 @@ A coding model can generate a plausible implementation with too many dependencie
 | Guard an operation | Library policy or an application service with explicit access checks |
 | Compare the business result | Contracts and conformance fixtures |
 
-Several pieces of the roster demonstration need no framework at all. The SQLite unique key is a good example. Introduce a shared representation where a second system has to preserve the same identity. Ask the agent to name the burden each new dependency removes and what the application will still own.
+Check validation, policy and adapter behavior independently. A valid Item can still be unauthorized, and a supported method can still have different failure behavior in a different database.
 
-## Selecting components | Read the six files
+## Components | Find a versioned API declaration
 
-A Fjell component guide gives an agent several entry points. Start with a single package. Keep its version or source revision beside the question as you move between files.
+Identify the installed package and resolve the matching public declaration before calling a symbol. Read a direct integration test for an example of valid arguments and error handling.
 
 | File | What to take from it |
 | --- | --- |
@@ -469,11 +388,11 @@ A Fjell component guide gives an agent several entry points. Start with a single
 | `agent/verify.md` | Prerequisites and proposed checks |
 | `agent/SKILL.md` | A task sequence for a coding tool |
 
-Some earlier releases predate these files. Use the companion guide for the matching version and verify it against the package in front of you. A tool may never discover a dependency's Markdown by itself. Tell it which document to read and what decision you expect back.
+Older distributions may not ship the guide files. Use a companion guide only when its version and source references match the relevant API. Runtime exports and behavior still need verification in the selected environment.
 
-## Selecting components | Read a claim against its source
+## Components | Package and evidence revisions
 
-The machine-readable file separates the distribution being described from a revision that supplies an example. The two can legitimately differ after a documentation release. Neither is a substitute for checking what the application actually loads.
+Read the distribution version and the evidence revision independently. A documentation release can describe one package and cite a different source revision. Neither field proves which code the application has loaded.
 
 ```text
 distribution.version       package under review
@@ -482,13 +401,11 @@ evidence.revision           exact source commit
 evidence.path               example or test file
 ```
 
-Ask the agent to open the cited file at the specified revision, find the relevant assertion and restate it without adding any guarantees. A memory store test of duplicate creation describes that store. It says nothing about how a remote service arbitrates simultaneous requests.
+Inspect the assertion at the cited source revision. A duplicate-write test against a memory store cannot establish how a remote database arbitrates independent writers. Reproduce the precondition and relevant failure with the deployed adapter version.
 
-> A useful answer | “This source test covers two sequential writes to the same key. I found no overlapping requests in it. I would keep that test and add a two-writer check against the selected adapter.” A specific limit gives you the next task.
+## Components | Verify the resolved package
 
-## Selecting components | Pick a language deliberately
-
-Equivalent field names make examples easier to compare. The installations and failure modes can still differ. Start with one implementation and use another as an independent reader when the data actually crosses that boundary.
+Use the lockfile and loaded package to identify the implementation. Equivalent Item field names do not imply identical exports, error categories, features or operational guarantees.
 
 | Stack | Ask for this evidence |
 | --- | --- |
@@ -496,25 +413,17 @@ Equivalent field names make examples easier to compare. The installations and fa
 | Python | Selected interpreter, distribution metadata and source pin where applicable |
 | Rust | Cargo package source, active features, compiler and locked revision |
 
-A published npm package, a source preview and an application example have different support expectations. A release number copied from one language cannot identify the corresponding implementation in another.
+Compare parsed values and error meaning when data crosses implementations. Use byte equality only under an explicit encoding contract. A source preview and a published package require different installation and support assumptions.
 
-### Try a comparison
+## Components | Record a reproducible adapter case
 
-Have one reader return B/0 as 900 and another reject a text ID in the numeric contract. Compare the parsed values and error meaning. Error strings and object property order need only agree if you have explicitly made them part of the external contract.
+Provide the complete key, input shape, relevant operation and expected error category when documenting an adapter issue. Include the package revision, backend version and output of the exact command. Use synthetic data that exercises the same boundary.
 
-## Selecting components | Limit the agent's context
+> Optional agent exercise | Supply only the key definition, operation and two observed outcomes. Ask the agent to identify which assertion detects an omitted parent and to list any missing source.
 
-The agent needs the files that affect its decision. For the roster transfer, give it the key definition, one membership example, the transfer rule and the store's conflict test. Defer the browser project until the problem reaches the browser.
+## Components | Query local component guides
 
-A local tool can follow project paths after you authorize read access. A chat session without the checkout needs relevant excerpts. Include the source revision and the command output beside each excerpt so the reader can tell a run from an illustration.
-
-> Paste into ChatGPT | Given this membership key, transfer rule and two store outcomes, find a case where the player is correct but the team is wrong. Predict which assertion would fail. List any fact you had to assume. If a file is missing, name it and stop short of describing its behavior.
-
-Remove service addresses, customer data and tokens from the material you share. An invented membership can expose the same logical mistake.
-
-## Selecting components | Use the local guide reader
-
-The `fjellgrunn/agent-guides` repository is a searchable companion to the per-package files. In a trusted checkout, use Python 3.11 or later. The commands below read local files and need no model account.
+In a trusted checkout of `fjellgrunn/agent-guides`, use Python 3.11 or later. `list` filters entries by language and query. `read` selects a named section. `prompt` emits text for an optional coding exercise.
 
 ```sh
 python3 guide.py list --language python --query item
@@ -522,26 +431,19 @@ python3 guide.py read python-types --section api
 python3 guide.py prompt python-types
 ```
 
-The first command narrows the field. The second points to source definitions. The third prints a proposed request that you can edit before you give it to a model. A prompt cannot tell whether your installed code matches its source.
+The guide reader does not verify installed code. A local MCP client can call `find_fjell` and `read_fjell` for the same source guidance. These tools do not perform writes or migrations.
 
-If your coding client supports a local MCP connection, the same reader offers `find_fjell` and `read_fjell`. A client can retrieve one section without adding every repository to its context. The guide server has no tool for editing an application or running a migration. Keep those permissions separate.
+## Verification | Test each parent dimension
 
+A passing fixture cannot verify a key component that never varies. Add records with the same local ID and nearest parent but different outer parents. Verify the lookup succeeds independently for both addresses.
 
-## Working with agents | Write a brief that can fail
+The roster regression can reuse a team ID and season in two leagues. In a disposable copy, omit the league from the index to verify that the test detects the collision. Restore the complete key and rerun the same check.
 
-“Move the roster to documents” gives the model a destination and leaves most engineering decisions open. A more useful brief states which information must survive and what evidence would make you reject the work.
+## Verification | Test ID collisions and denial
 
-> Task for Claude Code | In a disposable copy, read `examples/roster.py`. Add one local test for two teams with the same name in different leagues. Keep player references independent. First show a failing implementation that omits the league from the address. Then show the smallest fix. Limit edits to the exercise. Return the changed lines, commands and observed results.
+Test two records with identical local IDs under different parents. Read each record from the store after both writes. Check a denied request and repeat the allowed request to detect shared cached data.
 
-Why include the wrong implementation? With just one league in the fixture, a map indexed by season, team and number can pass every lookup. A second league forces the missing dimension into view.
-
-Use a separate copy for the deliberately broken code. The final diff should retain the new test and the repair. Verify that the test still fails if you remove only the repair.
-
-## Working with agents | Review the proposed test
-
-A proposed test inserts A/0, reads A/0 and confirms the jersey. It proves a round trip for one input. It would also pass if the reader always returned the last record written.
-
-Try this sequence before accepting the test.
+### Worked example
 
 | Step | Action | Result to check |
 | --- | --- | --- |
@@ -551,51 +453,31 @@ Try this sequence before accepting the test.
 | 4 | Read B/0 as A only | Denied |
 | 5 | Read allowed B/0 | Still 31 |
 
-Run the sequence again with the order of writes reversed. This catches an index that keeps only the first occurrence as well as one that keeps only the last.
+Reverse insertion order and repeat the sequence. This detects indexes that silently retain either the first or last duplicate local ID. An assertion on a local copy of an input does not exercise the reader.
 
-Ask for the actual assertion on the third step. Checking a value kept in a local variable from step one would never exercise the reader.
+## Verification | Measure concurrent writes
 
-## Working with agents | Distinguish an example from proof
+A concurrency result should specify the adapter, driver, version and transaction setup. Release two independent writers against the same valid key and record their outcomes. Verify committed state independently after both return.
 
-A model may know how an operation is usually implemented. That knowledge helps design an experiment. It cannot report the result of an experiment it has never run.
+A controlled mock tests how the caller maps an error. It cannot decide what a database does across separate connections. Keep predicted outcomes separate from results obtained with the real backend.
 
-### Collect three statements
+## Verification | Locate the source of a conflict
 
-First, state a prediction. “One of the two concurrent creates succeeds.” Second, identify the evidence. “The test released two independent writers together against this version of this driver.” Third, state the observation. “One succeeded, one reported a conflict and the stored value matched the winner.”
+Verify which boundary rejected a duplicate operation. An application validator, adapter primitive and database constraint can report similar failures. A malformed second request proves nothing about conflict handling for valid data.
 
-A single-connection mock might force the same sequence every time. That can be useful for testing error translation. It leaves the behavior of independent writers unresolved.
+Create one record, then submit a second valid create with the same key and different payload. Record the error category, read the original from the authority and inspect side effects. Include version and transaction scope with the result.
 
-> Review in a fresh chat | Read these command transcripts and the adapter test. List the strongest claim each result supports. Identify the first claim in the proposed release note that goes beyond the evidence. Tell me which test would close that gap.
+## Migration | Validate a fixed export
 
-## Working with agents | Handle a disagreement
-
-Suppose an issue says that duplicate creates overwrite the first value. The guide requires rejection. The installed adapter returns an error. Which statement should the integration rely on?
-
-Start with version and scope. The issue may describe an earlier release. The guide may describe a desired application outcome. The error may come from a validation step before the adapter sees the request. Each statement can be accurate in its own context.
-
-### Narrow the experiment
-
-Create one valid membership. Change only the jersey on the second valid request to the same key. Verify where it failed and read the original back from the authority. Check for unexpected side effects on the second attempt.
-
-Return a short record of the dependency version, inputs, attempted operation, observed error category and value after the failure. If the required guarantee still lacks evidence, leave that integration unapproved and use the small example as a regression case.
-
-## Migration | Rehearse on a bounded export
-
-A real transfer has a time dimension. A long-running scan can pick up a mix of old and new records. Before asking an agent to implement a copier, decide which point in time the export is supposed to describe.
-
-For an initial rehearsal, make a fixed synthetic export with a complete key, revision and payload for each entry. Include one duplicate and one unknown parent kind in a separate invalid file. Keep the source unchanged and use an empty disposable destination.
+Decide which source snapshot the export represents. A long scan without snapshot isolation may contain old and new revisions. Start with a bounded synthetic export and an empty disposable destination.
 
 @ Source / Fixed export > Stage / Validate keys > Compare / Read back
 
-Record which input produced each accepted destination record. For a rejected row, retain a safe reason and a source position so you can reproduce it locally. A skipped row should be visible in the final counts.
+Record one disposition per input. Keep safe diagnostics for duplicates, malformed IDs and unknown parent kinds. Read back accepted records and compare full key and payload. Confirm that rejected records never reached the destination.
 
-> Acceptance rule | Every input has exactly one disposition. Every accepted record has the expected key and content. No rejected record appears in the destination.
+## Migration | Resume committed batches safely
 
-## Migration | Resume after interruption
-
-Assume the copier commits a batch of documents and crashes before it records the next input position. A restart replays the batch. Overwriting every existing document would erase a legitimate change made after the original import.
-
-Use the source's stable item ID and revision, together with a durable import record where available. Classify a collision before deciding what to do.
+A checkpoint can lag a committed batch. Replaying it must not overwrite a more recent destination change. Classify existing data using a stable source identifier and comparable revisions. Unrelated wall clocks do not provide comparable revision numbers.
 
 | Existing destination | Possible action |
 | --- | --- |
@@ -603,56 +485,32 @@ Use the source's stable item ID and revision, together with a durable import rec
 | Newer destination revision | Preserve it and report a conflict. |
 | Same revision and different content | Stop that key for investigation. |
 
-Such comparisons require revisions with a defined relationship. Two unrelated clocks do not supply one.
+Force interruption just after commit and before checkpoint. Compare a clean run and a resumed run, including operation records and externally visible events.
 
-Have the agent force the interruption immediately after commit. Compare a clean run with the resumed one. Include operation records and notifications in the comparison so that repeated effects cannot hide behind a correct final value.
+## Migration | Compare projected results
 
-## Migration | Compare the answers users see
+Conversion tests compare records. Query tests verify scope, filters, ordering and projection. A store may distinguish absent fields from explicit null, which can change the active-record set even when the underlying values moved correctly.
 
-A migration can preserve individual records yet change which players appear on a screen. For example, one store might treat a missing deletion time differently from an explicit null. A filter for active memberships can then select a different set.
+For the roster fixture, compare exact permitted player IDs, both memberships with jersey 12 and the ordered second page. Include absent and denied reads. Determine expected results from the policy and an independently reviewed fixture rather than deriving both sides from the converter.
 
-Keep a small suite of business questions alongside the conversion tests. Apply each question to a fixed source snapshot and to the reconstructed destination.
+## Migration | Define a reversible read cutover
 
-| Question | Comparison |
-| --- | --- |
-| Which players can A see? | Exact permitted IDs and display fields |
-| Who wears 12? | Both memberships, each under its own team |
-| Which team is missing? | Same absence and disclosure policy |
-| Does page two repeat page one? | Ordered sequence across the boundary |
+Keep the original store authoritative while comparing permitted responses from a disposable destination. Document snapshot position and replication delay before interpreting differences. A read rollback remains viable while the original stays current.
 
-Fjell's contract tools can help record expected answers. Derive them from the rule or an independently reviewed fixture. If the same flawed converter generates both the expected and actual results, the comparison cannot find its own mistake.
+Once the destination accepts exclusive writes, reverting requires capture and reconciliation of those writes. Test the cutover by forcing a failed comparison and confirming the original reader still serves the expected data. Keep operational approval separate from the test.
 
-## Migration | Plan a reversible handoff
+## Exercise | Project memberships by reference
 
-During a comparison run, let the existing store answer requests. In an isolated environment only, send a copy of selected synthetic reads to the new store. Compare the approved responses after accounting for any documented replication delay.
+Build a read-only grouping by player for one league and season. Filter by permitted membership scope before grouping. Preserve each membership and its own jersey while listing each player once.
 
-A reversible read switch is relatively simple while the original store remains authoritative and current. Once writes go only to the destination, a switch back could lose them. Decide how to capture and reconcile those changes before allowing the first such write.
+### Expected fixture result
 
-### Rehearse the decision
+With both teams allowed, p8 has A/12 and B/31 and p9 has B/12. With A only, p8 has A/12 and p9 is absent. Test shuffled input and an empty season. Do not modify source documents.
 
-Have the agent produce a runbook for a disposable environment. Include the last consistent source position, a read comparison, the point at which the switch stops being reversible and who can authorize it. Inject a failed comparison and verify that the old reader still serves the expected result.
+## Worked answer | Filter records before grouping
 
-A successful rehearsal answers a technical question. It grants no permission to move customer records or change a live service.
-
-## Field exercise | Design a second reader
-
-Extend the roster exercise with a read-only list of players for one league and season. A player who belongs to two teams should appear once, with each team and jersey preserved as a separate membership. Limit the input to memberships the caller may see.
-
-### Predict the answer
-
-For both teams, p8 has A/12 and B/31. Player p9 has B/12. For an A-only reader, p8 has just A/12. Neither p9 nor the existence of a second jersey for p8 belongs in that result.
-
-> Hand this to an agent | Implement the projection over the decoded rows. Test both scopes, a shuffled input and an empty season. Prove the result is independent of the order of the input. Keep the stored documents unchanged. Explain which key groups people and which key distinguishes memberships.
-
-The grouping key, storage key and access decision answer three different questions. Once you can state each one and test the differences, you can ask another implementation to produce the same view.
-
-
-## Worked answer | Filter before grouping
-
-The first decision is which rows the reader may use. Grouping by player first could let B's data ride along when a second step selects the group containing A. Instead, filter individual memberships before creating the groups.
+Apply scope and access to each membership before grouping on the independent player reference. Filtering groups after they have been assembled can expose an unauthorized membership alongside an authorized one.
 
 {{roster-solution}}
 
-Run `python3 examples/roster_answer.py` from the checkout. The test visits all six input orders and uses a second league to check the scope. It assumes the caller already has permission to see the selected player IDs. For an anonymous audience, choose an approved display identifier instead.
-
-> Review the answer | The roster's keys distinguish memberships. The player reference groups them. The policy limits what each group can contain. None of those jobs requires changing a stored document.
+Run `python3 examples/roster_answer.py` in the checkout. It checks all six input orders, two scopes and an empty season. It also uses another league to verify the filter. The fixture assumes permitted visibility of player IDs. Use an approved identifier for other audiences.

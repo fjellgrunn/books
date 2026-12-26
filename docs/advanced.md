@@ -1,8 +1,8 @@
 # Optional exercises
 
-These projects use larger datasets and separate fixtures. You can read all five books without them.
+These optional tests cover filesystem writes, scoped HTTP requests, SQL mappings, named captures and exchange between language implementations.
 
-Start at the root of the [v0.3.0 checkout](https://github.com/fjellgrunn/books/tree/v0.3.0). Pick one stack. Git and a network connection are required for initial dependency installation. The examples use local fixtures, temporary storage and loopback networking. Keep the lockfiles. The manifests distinguish stable npm packages from Fjell source releases and preview revisions.
+Start at the root of the [v0.4.0 checkout](https://github.com/fjellgrunn/books/tree/v0.4.0). Git and a network connection are required for initial setup. The examples use local fixtures, temporary storage and loopback networking. Keep the lockfiles and exact revisions. The [v0.3.0 checkout](https://github.com/fjellgrunn/books/tree/v0.3.0) retains the third edition and the same example sources.
 
 ## Node.js 22.14+ or 24 and TypeScript
 
@@ -53,7 +53,7 @@ cargo run --locked --bin batch
 
 After the steps above, return to the repository root with the Python environment active and run `python examples/relay.py`. Each writer sends the same ledger packet to all three readers. All nine paths must agree on entry 0 and a total of −3,550 USD minor units. They must also reject the packet for entry 1 and for entry 0 in another account.
 
-## Evaluate an agent's answer
+## Verify the ordered batch response
 
 From the root of the checkout, use a new scratch file for the JSON produced by the proposed batch reader. Keep credentials and customer data out of the fixture.
 

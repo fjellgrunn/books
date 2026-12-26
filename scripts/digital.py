@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 import uuid
+from datetime import date
 from html import escape
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
@@ -14,11 +15,14 @@ from library import (
     AUTHOR,
     DATE,
     EDITION,
+    EDITION_NAME,
+    FIRST_VERSION,
     FONTS,
     GUIDE,
     OUT,
     PUBLISHER,
     REPO,
+    RIGHTS,
     ROOT,
     SERIES,
     VERSION,
@@ -130,14 +134,15 @@ def sources(book):
         "<li>"
         + anchor(
             "https://github.com/fjellgrunn/agent-guides",
-            "Component guide reader and agent prompts",
+            "Component API and verification guides",
         )
         + "</li>"
     )
     repo = anchor(REPO + "/tree/" + VERSION, "books repository at " + VERSION)
-    return f"""<p>All examples use synthetic data. Use the {repo} for exact source and dependency revisions. Review source releases and previews separately before adopting them.</p>
+    return f"""<p>All examples use synthetic data. Use the {repo} for the manuscripts, runnable examples and lockfiles. Listings cite the tagged versions of the unchanged examples.</p>
 <ul class="links">{entries}</ul>
-<p class="credit">{quote(AUTHOR)} · Published by {PUBLISHER} · Third edition, 2026</p>"""
+<p class="credit">{quote(AUTHOR)} · Published by {PUBLISHER} · {EDITION_NAME} · {DATE}</p>
+<p>{RIGHTS}</p>"""
 
 
 def make_assets():
@@ -211,7 +216,7 @@ def render_web(book, pages):
         book.id
     ]
     archive = "".join(
-        f'<div class="old" id="chapter-{i}"><p>First edition · {quote(row["title"])} · page {row["page"]}. <a href="{REPO}/releases/download/v0.1.0/{book.name}.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div>'
+        f'<div class="old" id="chapter-{i}"><p>First edition · {quote(row["title"])} · page {row["page"]}. <a href="{REPO}/releases/download/{FIRST_VERSION}/{book.name}.pdf">Download the original PDF</a> or <a href="#task-1">start the new edition</a>.</p></div>'
         for i, row in enumerate(old, 1)
     )
     demo = book.id in {"overview", "quickstart"}
@@ -226,6 +231,9 @@ def render_web(book, pages):
 <meta name="description" content="{escape(book.intro)}"/>
 <meta name="author" content="{escape(AUTHOR)}"/>
 <meta name="publisher" content="{PUBLISHER}"/>
+<meta name="dcterms.identifier" content="{identifier(book)}"/>
+<meta name="dcterms.issued" content="{DATE}"/>
+<meta name="dcterms.rights" content="{escape(RIGHTS)}"/>
 <link rel="canonical" href="{path}"/>
 <meta property="og:title" content="{escape(book.title)}"/>
 <meta property="og:description" content="{escape(book.subtitle)}"/>
@@ -250,7 +258,7 @@ def render_web(book, pages):
 <div class="title"><p class="kicker">{SERIES} <span>/</span> {book.number} <span>/</span> {quote(book.area)}</p>
 <h1>{quote(book.title)}</h1>
 <p class="subtitle">{quote(book.subtitle)}</p>
-<p class="author">By <strong>{quote(AUTHOR)}</strong> · Published by <strong>{PUBLISHER}</strong></p>
+<p class="author">By <strong>{quote(AUTHOR)}</strong> · Published by <strong>{PUBLISHER}</strong> · {EDITION_NAME}</p>
 <div class="actions"><a class="read" href="#introduction">Start reading ↓</a>
 <a class="example" href="#task-1">First example ↓</a>
 <a href="../pdf/{book.name}.pdf?v={EDITION}" download="">PDF ↓</a>
@@ -290,7 +298,8 @@ def xhtml(title, body):
 
 def put(z, path, source, method=ZIP_DEFLATED):
     data = source if isinstance(source, bytes) else source.encode()
-    item = ZipInfo(path, (2026, 12, 25, 0, 0, 0))
+    issued = date.fromisoformat(DATE)
+    item = ZipInfo(path, (issued.year, issued.month, issued.day, 0, 0, 0))
     item.create_system = 3
     item.external_attr = 0o100644 << 16
     z.writestr(item, data, compress_type=method, compresslevel=9)
@@ -304,7 +313,7 @@ def render_epub(book, pages):
     title = f"""<section epub:type="titlepage"><p class="over">{SERIES} / {book.number} / {quote(book.area)}</p>
 <h1>{quote(book.title)}</h1><p class="subtitle">{quote(book.subtitle)}</p>
 <p>By {quote(AUTHOR)}</p>
-<p>Third edition · Published by {PUBLISHER} · 2026</p>
+<p>{EDITION_NAME} · Published by {PUBLISHER} · {DATE}</p>
 <p>{quote(book.intro)}</p></section>"""
     entries = [(p.id + ".xhtml", p.title) for p in pages] + [
         ("sources.xhtml", "Sources and further reading")
@@ -360,6 +369,7 @@ def render_epub(book, pages):
 <dc:description>{quote(book.intro)}</dc:description>
 <dc:subject>Fjell · {quote(book.area)}</dc:subject>
 <dc:date>{DATE}</dc:date>
+<dc:rights>{RIGHTS}</dc:rights>
 <meta property="dcterms:modified">{DATE}T00:00:00Z</meta>
 <meta property="belongs-to-collection" id="s">{SERIES}</meta>
 <meta refines="#s" property="collection-type">series</meta>

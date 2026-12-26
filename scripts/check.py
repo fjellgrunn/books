@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import uuid
 import xml.etree.ElementTree as ET
 from textwrap import dedent
 from urllib.parse import urlparse
@@ -13,9 +14,17 @@ from bs4 import BeautifulSoup
 from digital import identifier, render_block
 from library import (
     AUTHOR,
+    DATE,
+    EDITION,
+    EDITION_NAME,
+    EXAMPLE_VERSION,
+    FIRST_VERSION,
     OUT,
     PUBLISHER,
+    REPO,
+    RIGHTS,
     ROOT,
+    VERSION,
     chapters,
     excerpts,
     source_link,
@@ -63,6 +72,11 @@ def check_epub(book, pages):
         assert package.findtext(".//{*}publisher") == PUBLISHER
         assert package.findtext(".//{*}identifier") == identifier(book)
         assert package.findtext(".//{*}title") == book.title
+        assert package.findtext(".//{*}date") == DATE
+        assert package.findtext(".//{*}rights") == RIGHTS
+        assert package.findtext(".//{*}meta[@property='dcterms:modified']") == (
+            DATE + "T00:00:00Z"
+        )
         assert (
             z.read("EPUB/cover.jpg")
             == (OUT / "cover" / (book.id + ".jpg")).read_bytes()
@@ -82,6 +96,14 @@ def check_epub(book, pages):
             "EPUB/package.opf",
             *("EPUB/" + p for p in mf.values()),
         }
+        nav = ET.fromstring(z.read("EPUB/nav.xhtml"))
+        toc = nav.find(".//{*}nav[@id='toc']")
+        assert toc is not None
+        assert [(a.get("href"), a.text) for a in toc.iterfind(".//{*}a")] == [
+            *((p.id + ".xhtml", p.title) for p in pages),
+            ("sources.xhtml", "Sources and further reading"),
+        ]
+        assert EDITION_NAME in z.read("EPUB/title.xhtml").decode()
         for href in paths:
             doc = ET.fromstring(z.read("EPUB/" + href))
             for el in doc.iter():
@@ -102,6 +124,12 @@ def verify():
     assert AUTHOR == "Timothy O'Brien" and PUBLISHER == "Discursive"
     docs = json.loads((OUT / "catalog.json").read_text())
     assert (docs["author"], docs["publisher"]) == (AUTHOR, PUBLISHER)
+    assert EDITION == 4 and VERSION == "v0.4.0"
+    assert (docs["edition"], docs["published"], docs["source"]) == (
+        EDITION,
+        DATE,
+        f"{REPO}/tree/{VERSION}",
+    )
     assert [b.id for b in volumes] == [
         "overview",
         "quickstart",
@@ -110,6 +138,13 @@ def verify():
         "rust",
     ]
     assert len(docs["volumes"]) == 5
+    ids = {v["identifier"] for v in docs["volumes"]}
+    assert len(ids) == 5
+    assert not ids & {
+        uuid.uuid5(uuid.NAMESPACE_URL, f"{REPO}/{prior}/{book.id}").urn
+        for prior in ("v0.1.0", "v0.2.0", "v0.3.0")
+        for book in volumes
+    }
     sums = (OUT / "SHA256SUMS").read_text().splitlines()
     assert len(sums) == 10
     snippets = excerpts()
@@ -142,11 +177,21 @@ def verify():
         assert soup.h1.get_text() == book.title
         assert soup.select_one("meta[name=author]")["content"] == AUTHOR
         assert soup.select_one("meta[name=publisher]")["content"] == PUBLISHER
+        for key, value in {
+            "identifier": record["identifier"],
+            "issued": DATE,
+            "rights": RIGHTS,
+        }.items():
+            assert soup.select_one(f"meta[name='dcterms.{key}']")["content"] == value
+        assert EDITION_NAME in soup.select_one(".author").text
         assert len(soup.select("#contents li")) == len(pages) + 1
         assert not soup.select("[onclick],[onload],script:not([src])")
         pdf = PdfReader(OUT / record["files"]["pdf"]["href"])
-        assert pdf.metadata.author == AUTHOR and pdf.metadata.creator == PUBLISHER
-        assert PUBLISHER in pdf.metadata.subject and book.title in pdf.metadata.title
+        meta = pdf.metadata
+        assert meta is not None and meta.author == AUTHOR and meta.creator == PUBLISHER
+        assert PUBLISHER in (meta.subject or "") and book.title in (meta.title or "")
+        assert EDITION_NAME in (meta.subject or "") and RIGHTS in (meta.subject or "")
+        assert meta.creation_date is not None and meta.creation_date.date().isoformat() == DATE
         assert len(pdf.pages) == len(pdf.outline) == record["pages"]
         expected = [
             book.title,
@@ -211,9 +256,15 @@ def verify():
                     original = (ROOT / path).read_text().splitlines()[first - 1 : last]
                     assert code == dedent("\n".join(original)).strip("\n")
                     link = source_link(block)
+                    tag_version = (
+                        FIRST_VERSION if tag.startswith("original-") else EXAMPLE_VERSION
+                    )
+                    assert link == f"{REPO}/blob/{tag_version}/{path}#L{first}-L{last}"
                     assert link in links and section.find("a", href=link)
-                    refs.append(hashlib.sha256(code.encode()).hexdigest())
-            assert refs == [item["sha256"] for item in info["excerpts"]]
+                    refs.append(
+                        {"title": path, "url": link, "sha256": hashlib.sha256(code.encode()).hexdigest()}
+                    )
+            assert refs == info["excerpts"]
         check_epub(book, pages)
         print(book.title, "passed all three editions")
     assert len(snippets) == 65
@@ -225,7 +276,6 @@ def verify():
         for section in ("prompt", *brief.FILES):
             assert brief.excerpt(key, section).strip()
     assert count == 230
-    assert docs["edition"] == 3 and docs["source"].endswith("/tree/v0.3.0")
     early = json.loads((ROOT / "docs/first-edition.json").read_bytes())
     assert len(early["excerpts"]) == 43
     assert {

@@ -1,7 +1,7 @@
 {
   "adoption": {
     "question": "When does a shared key help?",
-    "why": "A table, a document and your API may all have to find the same entry. One local number can identify several records.",
+    "why": "SQL predicates, document keys and API arguments must preserve the dimensions of logical identity across boundaries.",
     "probe": "List where you read the record. If one database constraint already solves the problem, stop before adding dependencies.",
     "chapters": [
       "overview/1",
@@ -108,8 +108,8 @@
   },
   "agents": {
     "question": "What should I give Claude Code or ChatGPT?",
-    "why": "The same task needs different evidence when the tool has no terminal or repository access.",
-    "probe": "Ask for a prediction about entry zero and one failure case before editing. Check both on synthetic data.",
+    "why": "Optional agent exercises use public declarations, synthetic inputs and traces rather than live application data.",
+    "probe": "Provide the key constructor and lookup. Check a repeated local ID under two parents and separate predicted from observed results.",
     "chapters": [
       "quickstart/0",
       "quickstart/9",
@@ -144,7 +144,7 @@
   },
   "roster": {
     "question": "How do I distinguish a current registration from a historical appearance?",
-    "why": "Team, season and match have different lifetimes. A player reference alone cannot recover historical facts.",
+    "why": "Independent records, contained relationships and completed events have different keys and lifetimes.",
     "probe": "Correct Harbor to 17. Verify Summit and the recorded match remain at 7. Recheck the player references.",
     "chapters": [
       "overview/9",

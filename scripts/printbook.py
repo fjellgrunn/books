@@ -11,10 +11,13 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from library import (
     ART,
     AUTHOR,
+    DATE,
+    EDITION_NAME,
     FONTS,
     OUT,
     PUBLISHER,
     REPO,
+    RIGHTS,
     SERIES,
     VERSION,
     source_link,
@@ -82,8 +85,9 @@ class Press:
         self.c.setTitle(book.title + " | " + SERIES + " " + book.number)
         self.c.setAuthor(AUTHOR)
         self.c.setCreator(PUBLISHER)
-        self.c.setSubject(book.subtitle + ". Published by " + PUBLISHER + ".")
+        self.c.setSubject(f"{book.subtitle}. {EDITION_NAME}. {RIGHTS}")
         self.c.setKeywords("Fjell, " + book.area + ", " + PUBLISHER + ", " + AUTHOR)
+        self.c.setDateFormatter(lambda *_: f"D:{DATE.replace('-', '')}000000Z")
         self.c.setViewerPreference("DisplayDocTitle", "true")
         self.live = True
         self.heights = []
@@ -240,7 +244,7 @@ class Press:
         self.box(0, 542, W, 4, b.spot)
         self.text(M, 588, AUTHOR, "Heading", 24, WHITE, tracking=-0.5)
         self.text(
-            M, 617, "THIRD EDITION     /     2026", "Strong", 9, b.spot, tracking=1.2
+            M, 617, f"{EDITION_NAME.upper()}     /     {DATE}", "Strong", 9, b.spot, tracking=1.2
         )
         self.text(W - M, 615, PUBLISHER, "Strong", 15.5, WHITE, "right", -0.4)
         self.link("#contents", 0, 0, W, H)
@@ -579,7 +583,7 @@ class Press:
             y += 45
         self.line(M, y, W - M, y)
         y += 17
-        blurb = f"Run the synthetic examples at tag {VERSION}. Check the lockfiles for exact versions. For API maps, prompts and verification steps, see github.com/fjellgrunn/agent-guides."
+        blurb = f"Run the synthetic examples at tag {VERSION}. Check the lockfiles for exact versions. Listings cite the tagged versions of the unchanged examples. Find API and verification guides at github.com/fjellgrunn/agent-guides."
         y += self.paragraph(blurb, M, y, LINE, "DM", 10.85, 14.3, SOFT)
         self.link("https://github.com/fjellgrunn/agent-guides", M, y - 28, LINE, 28)
         self.text(
@@ -591,11 +595,12 @@ class Press:
         self.text(
             M,
             575,
-            "Fjell Field Library   /   Third edition   /   2026",
+            f"{SERIES}   /   {EDITION_NAME}   /   {DATE}",
             "DM",
             10.6,
             SOFT,
         )
+        self.paragraph(RIGHTS, M, 588, LINE, "DM", 8.6, 11, SOFT)
         self.c.showPage()
 
     def produce(self, pages):

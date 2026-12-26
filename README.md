@@ -1,27 +1,27 @@
 # Fjell Field Library
 
-**Timothy O'Brien** · Published by **Discursive** · Third edition · Five 50-page books
+**Timothy O'Brien** · Published by **Discursive** · Fourth edition (v0.4.0) · 2026-12-26 UTC · Five 50-page books
 
-Start with a question, give a coding agent a small slice of evidence and make its answer testable. Every volume opens with an introduction and develops one set of concepts through 45 practical lessons. Read the introductions in order or pick a [reading path](docs/playbooks.md) for the task in front of you.
+Fjell defines Item keys and record contracts for applications that use databases, document stores or files. An Item contains a typed key, event metadata and application fields. A primary Item has an independent ID. A contained Item adds an ordered parent path. The adapter maps that logical key to its physical storage. The application supplies access policy, projections and transaction scope.
 
-[Try the lookup in your browser](https://getfjell.com/library/html/quickstart.html#task-1). Entry `0` holds `1250` cents in account A and `900` in account B. You need both the account and the entry number to find the right amount.
+Build the complete key before reading an Item. In Python, `Key("account", "A").child("entry", 0)` supplies a key for `MemoryStore.get`. In Rust, build it with `Key::new` and `child`, then call `Reader::get`. The Node.js lookup validates and indexes Items with `@fjell/schema`. Its file exercise calls `library.operations.get(key)` on `@fjell/lib-fs`. [Try the browser lookup](https://getfjell.com/library/html/quickstart.html#task-1) or choose a [reading path](docs/playbooks.md).
 
 ## Pick one book
 
-| Book | What you'll do | Download |
+| Book | Reference and exercises | Checkout downloads |
 | --- | --- | --- |
-| [Fjell Quick Start](https://getfjell.com/library/html/quickstart.html#introduction) | Ask Claude Code or ChatGPT for a scoped batch reader. Challenge the result with twelve values and a trace of actual reads. | [PDF](output/pdf/fjell-quickstart.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-quickstart.epub) |
-| [Fjell Basics](https://getfjell.com/library/html/overview.html#introduction) | Take a team roster from normalized rows to documents, caches and an API. Rehearse a reversible transfer. | [PDF](output/pdf/fjell-overview.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-overview.epub) |
-| [Fjell for Node.js](https://getfjell.com/library/html/node.html#introduction) | Test a shared GET failure, scope a cache and check what a browser receives. | [PDF](output/pdf/fjell-node.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-node.epub) |
-| [Fjell for Python](https://getfjell.com/library/html/python.html#introduction) | Separate policy from storage. Race two edits and reproduce a DuckDB report. | [PDF](output/pdf/fjell-python.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-python.epub) |
-| [Fjell for Rust](https://getfjell.com/library/html/rust.html#introduction) | Use traits to test stale writers and partial copies. Trace a real PostgreSQL, REST, GraphQL and React stack. | [PDF](output/pdf/fjell-rust.pdf) · [EPUB](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-rust.epub) |
+| [Fjell Quick Start](https://getfjell.com/library/html/quickstart.html#introduction) | Keyed reads and ordered batches with explicit scope. | [HTML](output/html/quickstart.html) · [PDF](output/pdf/fjell-quickstart.pdf) · [EPUB](output/epub/fjell-quickstart.epub) |
+| [Fjell Basics](https://getfjell.com/library/html/overview.html#introduction) | Item identity, SQL and JSON mappings, cache invalidation and migration. | [HTML](output/html/overview.html) · [PDF](output/pdf/fjell-overview.pdf) · [EPUB](output/epub/fjell-overview.epub) |
+| [Fjell for Node.js](https://getfjell.com/library/html/node.html#introduction) | Runtime validation, file-backed Items, HTTP responses and cache behavior. | [HTML](output/html/node.html) · [PDF](output/pdf/fjell-node.pdf) · [EPUB](output/epub/fjell-node.epub) |
+| [Fjell for Python](https://getfjell.com/library/html/python.html#introduction) | Conditional edits, SQLite mappings, DuckDB captures and report authority. | [HTML](output/html/python.html) · [PDF](output/pdf/fjell-python.pdf) · [EPUB](output/epub/fjell-python.epub) |
+| [Fjell for Rust](https://getfjell.com/library/html/rust.html#introduction) | Store traits, SQLite conflicts and rollback, PostgreSQL integration. | [HTML](output/html/rust.html) · [PDF](output/pdf/fjell-rust.pdf) · [EPUB](output/epub/fjell-rust.epub) |
 
-## Give your agent a starting point
+## Find a component API or test
 
-In a local coding tool, point at [AGENTS.md](AGENTS.md). For a chat without project access, attach one guide, the relevant public declaration and a small fixture. The web reader has **Copy prompt** buttons. The following commands use Python 3.11+ and the standard library from the checkout root.
+The following commands use Python 3.11 or later and the standard library from the checkout root. Use `--include-text` for the selected chapters and `--section api` for the component declarations.
 
 ```sh
-python3 scripts/lookup.py agents --include-text
+python3 scripts/lookup.py identity --include-text
 python3 scripts/brief.py
 python3 scripts/brief.py rust-lib-sql --section api
 python3 scripts/brief.py python-lib
@@ -29,12 +29,12 @@ python3 scripts/brief.py python-lib
 
 The [edition snapshot](docs/context/index.json) pairs 17 direct Fjell dependencies with their guide files and hashes. The helper checks versions and pinned revisions before returning a prompt. For a different dependency or version use the [component guide reader](https://github.com/fjellgrunn/agent-guides) and inspect the installed manifest.
 
-> Read the matching component guide and the caller. Give me one reason to use this component and one reason to skip it. Before changing code, propose a test that would fail if two teams shared the same registration by mistake. Name the exact command and the smallest input. Distinguish predicted behavior from what you verified.
+The books include optional coding-agent exercises. See [AGENTS.md](AGENTS.md) for local use. The web reader can copy exercise instructions without contacting an external service.
 
 ## Run the first example
 
 ```sh
-git clone -b v0.3.0 https://github.com/fjellgrunn/books
+git clone -b v0.4.0 https://github.com/fjellgrunn/books
 cd books
 ```
 
@@ -85,7 +85,9 @@ From the checkout root, `python3 examples/python/tables.py` runs the [JSON and S
 
 [Optional exercises](docs/advanced.md) include the original roster, HTTP, two-writer and cross-language examples. All fixtures are synthetic.
 
-[All downloads](https://github.com/fjellgrunn/books/releases/tag/v0.3.0) · [Second edition](https://github.com/fjellgrunn/books/releases/tag/v0.2.0) · [First edition](https://github.com/fjellgrunn/books/releases/tag/v0.1.0) · [Reading paths for agents](docs/playbooks.md)
+[Fourth edition release](https://github.com/fjellgrunn/books/releases/tag/v0.4.0) · [Third edition](https://github.com/fjellgrunn/books/releases/tag/v0.3.0) · [Second edition](https://github.com/fjellgrunn/books/releases/tag/v0.2.0) · [First edition](https://github.com/fjellgrunn/books/releases/tag/v0.1.0)
+
+Third-edition EPUBs remain available for [Quick Start](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-quickstart.epub), [Basics](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-overview.epub), [Node.js](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-node.epub), [Python](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-python.epub) and [Rust](https://github.com/fjellgrunn/books/releases/download/v0.3.0/fjell-rust.epub).
 
 
 ## Rebuild the books
@@ -105,7 +107,7 @@ When changing the browser example, run `npm ci` and `npm run reader` from `examp
 
 For a browser check, install `playwright==1.66.1` and run `python -m playwright install chromium` or set `FJELL_BROWSER_CHROMIUM` to a local Chrome executable. Run `python scripts/check_reader.py`. It serves the output on loopback and checks the example and the old bookmarks with and without JavaScript.
 
-Each edition uses the same [manuscripts](manuscripts) and extracts its listings from the checked-in examples. The [workflow](.github/workflows/check.yml) checks the distributed files, validates EPUB with EPUBCheck, rebuilds every edition, and runs the programs. For downloads, put the ten PDF and EPUB files next to [SHA256SUMS](output/SHA256SUMS) and run `sha256sum --check --strict SHA256SUMS`. The full [catalog](output/catalog.json) also has page counts, file digests, chapter links and references.
+The three formats use the same [manuscripts](manuscripts). Listings are extracted from the unchanged checked-in examples. Original listings link to `v0.1.0`. Later listings link to `v0.3.0`. The [workflow](.github/workflows/check.yml) checks the distributed files, validates EPUB with EPUBCheck, rebuilds the books and runs the programs. Put the ten PDF and EPUB files next to [SHA256SUMS](output/SHA256SUMS) and run `sha256sum --check --strict SHA256SUMS`. The [catalog](output/catalog.json) records edition IDs, page counts, file digests, chapter links and source references.
 
 Rebuilding the editions uses Pillow 13.0.0. The [ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) had no patched version on PyPI during verification. The press processes only the supplied artwork and uses no ImageMath operations. Keep inputs trusted and review the dependency before a new build. Reading the distributed editions needs no Python packages.
 
